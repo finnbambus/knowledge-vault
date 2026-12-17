@@ -4,11 +4,7 @@ This is a study vault (Obsidian): course notes of past and current degrees, inte
 
 ## The student
 
-<!-- The tutor skills read this section: who they are teaching and how. Fill it in. -->
-- Name and how to address them: <name>, <pronouns>.
-- Studies: <degree(s), field, years>.
-- Thesis or main project: <topic>, if any; the tutor connects cards to it.
-- Field angle: <the kind of examples and outside research that fit, e.g. agencies and journals of the field>.
+Who the student is (name, pronouns, studies, field, thesis, research angle) is in `_meta/kv-config.json`, set in the plugin's onboarding and its settings tab. The tutor skills read it from there.
 
 ## Layout
 

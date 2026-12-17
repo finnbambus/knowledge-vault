@@ -17,8 +17,8 @@ Turns an Obsidian vault into a study companion: a library of everything you stud
 | `claude/agents/`, `claude/settings.json`, `claude/install.sh` | The `researcher` subagent and the permission rules the tutor needs. | `.claude/agents/`, `_meta/claude/` |
 | `process/WORKFLOW.md` | How `/process` turns a lecture into topic cards. | `_meta/process/` |
 | `knut-terminal/` | A Claude Code plugin that shows the running session above the prompt. | `_meta/knut-terminal/` |
-| `vault-template/` | `Dashboard.md`, `Study.md`, `Pocket.md`, the Dailies notes and a `CLAUDE.md` to fill in. | vault root (only if missing) |
-| `config.example.json` | Your personal settings (see below). | `_meta/kv-config.json` (only if missing) |
+| `vault-template/` | `Dashboard.md`, `Study.md`, `Pocket.md`, the Dailies notes and a starter `CLAUDE.md`. | vault root (only if missing) |
+| `config.example.json` | What `_meta/kv-config.json` looks like (the onboarding writes the real one). | not copied |
 
 ## Install into a vault
 
@@ -35,7 +35,9 @@ Files are copied rather than linked, so a synced vault (phone included) gets rea
 
 ## Your settings: `_meta/kv-config.json`
 
-Everything personal stays in the vault, never in this repo:
+On first start the plugin opens a short onboarding (name, studies, review areas) and writes this file. Change it later under **Settings → Knowledge vault tools**, or run the command *Set up Knowledge Vault (onboarding)* again. Everything personal stays in the vault, never in this repo:
+
+- `pronouns`, `student` (`studies`, `field`, `thesis`, `angle`): what the tutor skills know about you.
 
 - `name`, `author`: the dashboard greeting and the thesis title page.
 - `degreeLabels`: the labels under the B.Sc. and M.Sc. gauges on the Review tab.
@@ -43,7 +45,7 @@ Everything personal stays in the vault, never in this repo:
 - `categories`: the review areas on the Review tab (`name`, `courses`, optional `match` regex on card titles).
 - `domains`, `stopwords`: how `connect.py` groups courses when it looks for links between cards.
 
-Who the tutor is teaching (name, field, degrees, thesis) goes in the vault's `CLAUDE.md`, section **The student**.
+Who the tutor is teaching (name, pronouns, studies, field, thesis, research angle) is in the same file, under `name`, `pronouns` and `student`.
 
 ## Working on the code
 

@@ -2283,7 +2283,7 @@ function render() {
   // the ticker can be switched off per tab in the plugin settings: the strip stays as a blank placeholder, so the
   // header keeps its spacing and the switch animation still plays over it
   root.classList.toggle("kv-ticker-off", window.knut?.settings?.tickers?.[TAB] === false);
-  window.__kvDashRerender = () => { if (root.isConnected) render(); }; // the plugin settings redraw the dashboard
+  window.__kvDashRerender = async (reloadConfig) => { if (reloadConfig) await loadKV(); if (root.isConnected) render(); }; // the plugin settings redraw the dashboard
   // the tab switcher: one pill slides to the chosen tab, then only the page below changes (the header row stays put)
   const tabs = el("div", "kv-seg kv-tabs", head);
   const ind = el("span", "kv-tab-ind is-still", tabs);
@@ -3183,11 +3183,18 @@ function dotBurst(target) {
   requestAnimationFrame(step);
 }
 
+// _meta/kv-config.json: written by the plugin's onboarding and settings tab
+async function loadKV() {
+  try { KV = JSON.parse(await app.vault.adapter.read("_meta/kv-config.json")) || {}; } catch (e) { KV = {}; }
+  CATEGORIES = (KV.categories || []).filter((c) => c && c.name).map((c) => {
+    let re = null; try { re = c.match ? new RegExp(c.match, "i") : null; } catch (e) {}
+    return [c.name, c.courses || [], re];
+  });
+}
 let CFG = null;
 (async () => {
   try { CFG = JSON.parse(await app.vault.adapter.read("_meta/dashboard/current.json")); } catch (e) { CFG = null; }
-  try { KV = JSON.parse(await app.vault.adapter.read("_meta/kv-config.json")) || {}; } catch (e) { KV = {}; }
-  CATEGORIES = (KV.categories || []).map((c) => [c.name, c.courses || [], c.match ? new RegExp(c.match, "i") : null]);
+  await loadKV();
   try { window.__kvPrevState = JSON.parse(await app.vault.adapter.read("_meta/dashboard/state.json")); } catch (e) {}
   render();
 })();

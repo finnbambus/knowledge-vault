@@ -5,7 +5,7 @@
  *    The properties panel is hidden; the files stay plain markdown.
  * 2. The daily-note ribbon button, command and hotkey open the most recent tutor session note instead.
  */
-const { Plugin, MarkdownView, Notice, setIcon, debounce, PluginSettingTab, Setting, FuzzySuggestModal, EditorSuggest, prepareFuzzySearch, editorInfoField, Menu, TFile, parseYaml } = require("obsidian");
+const { Plugin, MarkdownView, Notice, setIcon, debounce, PluginSettingTab, Setting, Modal, FuzzySuggestModal, EditorSuggest, prepareFuzzySearch, editorInfoField, Menu, TFile, parseYaml } = require("obsidian");
 const SLIDE_EXT = ["pdf", "pptx", "ppt", "key", "odp"];
 let CM = null; // CodeMirror (for the capture dots in editing view); Obsidian provides it
 try { CM = { view: require("@codemirror/view"), state: require("@codemirror/state") }; } catch (e) {}
@@ -168,6 +168,7 @@ class KnutSettingTab extends PluginSettingTab {
   display() {
     const { containerEl } = this, k = this.plugin.knut;
     containerEl.empty();
+    kvSettings(containerEl, this.plugin);
     containerEl.createEl("h3", { text: "Knut" });
     new Setting(containerEl).setName("Motion").setDesc("Full: tilt on hover and scroll, foil moves, transitions. Calm: tilt on hover and transitions only. Still: nothing moves.")
       .addDropdown((d) => d.addOptions({ full: "Full", calm: "Calm", still: "Still" }).setValue(k.settings.motion).onChange(async (v) => { k.settings.motion = v; await k.save(); }));
@@ -226,6 +227,176 @@ class KnutPalette extends FuzzySuggestModal {
     if (it.hint) el.createSpan({ cls: "knut-pal-hint", text: it.hint });
   }
   onChooseItem(it) { this.onPick(it); }
+}
+
+// ================================================================ personal settings: _meta/kv-config.json
+// Everything personal (name, degrees, review areas, what the tutor knows about the student) lives in this one file in
+// the vault, never in the code. The onboarding writes it the first time; the settings tab edits it afterwards.
+// The dashboard, the scripts (tutor.py, note_tool.py, connect.py) and the tutor skills read it.
+const KV_CONFIG = "_meta/kv-config.json";
+const KV_DEFAULTS = () => ({
+  name: "", author: "", pronouns: "",
+  student: { studies: "", field: "", thesis: "", angle: "" },
+  degreeLabels: { "B.Sc.": "", "M.Sc.": "" },
+  degreeOrder: [], categories: [], domains: {}, stopwords: [],
+});
+function kvNormalize(c) {
+  const d = KV_DEFAULTS(), o = Object.assign(d, c || {});
+  o.student = Object.assign(KV_DEFAULTS().student, (c && c.student) || {});
+  o.degreeLabels = Object.assign(KV_DEFAULTS().degreeLabels, (c && c.degreeLabels) || {});
+  for (const k of ["degreeOrder", "categories", "stopwords"]) if (!Array.isArray(o[k])) o[k] = [];
+  if (!o.domains || typeof o.domains !== "object" || Array.isArray(o.domains)) o.domains = {};
+  return o;
+}
+const kvLines = (t) => String(t || "").split(/\n|,/).map((x) => x.trim()).filter(Boolean);
+const kvSlug = (t) => String(t || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+
+// what the vault already holds, so the onboarding can offer it: degree folders and course notes
+function kvDetect(app) {
+  const degrees = [], courses = new Set();
+  const root = app.vault.getAbstractFileByPath("Degrees");
+  if (root && root.children) for (const f of root.children) if (f.children) degrees.push(f.name);
+  for (const f of app.vault.getMarkdownFiles()) {
+    if (!f.path.startsWith("Degrees/")) continue;
+    const fm = app.metadataCache.getFileCache(f)?.frontmatter;
+    if (fm && fm.type === "course") courses.add(f.basename);
+  }
+  return { degrees: degrees.sort(), courses: [...courses].sort((a, b) => a.localeCompare(b)) };
+}
+
+// one editor for a list of named course groups: review areas (with an optional title pattern) and linking domains
+function areaEditor(container, list, { courses, withMatch, onChange, addLabel }) {
+  const wrap = container.createDiv({ cls: "kv-cfg-areas" });
+  const draw = () => {
+    wrap.empty();
+    list.forEach((a, i) => {
+      const box = wrap.createDiv({ cls: "kv-cfg-area" });
+      new Setting(box).setName("Name")
+        .addText((t) => t.setPlaceholder("e.g. Statistics").setValue(a.name || "").onChange((v) => { a.name = v.trim(); onChange(); }))
+        .addExtraButton((b) => b.setIcon("trash").setTooltip("Remove").onClick(() => { list.splice(i, 1); onChange(); draw(); }));
+      const cs = new Setting(box).setName("Courses").setDesc("One per line, exactly as the course notes are named.");
+      cs.addTextArea((t) => { t.setValue((a.courses || []).join("\n")).onChange((v) => { a.courses = kvLines(v); onChange(); }); t.inputEl.rows = 3; });
+      if (courses && courses.length) {
+        const chips = box.createDiv({ cls: "kv-cfg-chips" });
+        for (const c of courses) {
+          const on = () => (a.courses || []).includes(c);
+          const chip = chips.createEl("button", { cls: "kv-cfg-chip" + (on() ? " is-on" : ""), text: c });
+          chip.addEventListener("click", (e) => {
+            e.preventDefault();
+            a.courses = on() ? a.courses.filter((x) => x !== c) : [...(a.courses || []), c];
+            onChange(); draw();
+          });
+        }
+      }
+      if (withMatch) new Setting(box).setName("Also cards whose title matches").setDesc("Optional pattern (regular expression), e.g. climat|warming.")
+        .addText((t) => t.setValue(a.match || "").onChange((v) => { a.match = v.trim() || undefined; onChange(); }));
+    });
+    new Setting(wrap).addButton((b) => b.setButtonText(addLabel || "Add").onClick(() => { list.push({ name: "", courses: [] }); onChange(); draw(); }));
+  };
+  draw();
+}
+
+class KvOnboarding extends Modal {
+  constructor(app, plugin, cfg) {
+    super(app); this.plugin = plugin; this.cfg = kvNormalize(cfg); this.step = 0; this.det = kvDetect(app);
+    if (!this.cfg.degreeOrder.length) this.cfg.degreeOrder = [...this.det.degrees].reverse();
+    this.sameAreas = !Object.keys(this.cfg.domains).length;
+  }
+  onOpen() { this.modalEl.addClass("kv-onboarding"); this.draw(); }
+  draw() {
+    const { contentEl: c } = this, cfg = this.cfg, S = cfg.student;
+    c.empty();
+    const steps = ["Welcome", "You", "Your studies", "Review areas", "Done"];
+    c.createDiv({ cls: "kv-ob-steps", text: steps.map((s, i) => (i === this.step ? `● ${s}` : `○ ${s}`)).join("   ") });
+    const h = (t, p) => { c.createEl("h2", { text: t }); if (p) c.createEl("p", { cls: "setting-item-description", text: p }); };
+    if (this.step === 0) {
+      h("Welcome to Knowledge Vault", "A few questions to set the vault up for you: how the dashboard greets you, your degrees, how your cards are grouped, and what the tutor should know about you. It all goes into one file, _meta/kv-config.json. You can skip anything and change it later under Settings → Knowledge vault tools.");
+    } else if (this.step === 1) {
+      h("You");
+      new Setting(c).setName("Your name").setDesc("The dashboard greets you with it, and the tutor uses it.")
+        .addText((t) => t.setValue(cfg.name).onChange((v) => { cfg.name = v.trim(); }));
+      new Setting(c).setName("Pronouns").setDesc("How the tutor refers to you, e.g. she/her, he/him, they/them.")
+        .addText((t) => t.setValue(cfg.pronouns).onChange((v) => { cfg.pronouns = v.trim(); }));
+      new Setting(c).setName("Author name for the thesis").setDesc("On the title page of the thesis PDF. Empty: your name.")
+        .addText((t) => t.setValue(cfg.author).onChange((v) => { cfg.author = v.trim(); }));
+    } else if (this.step === 2) {
+      h("Your studies");
+      new Setting(c).setName("Bachelor's programme").setDesc("Shown under the B.Sc. gauge on the Review tab.")
+        .addText((t) => t.setValue(cfg.degreeLabels["B.Sc."]).onChange((v) => { cfg.degreeLabels["B.Sc."] = v.trim(); }));
+      new Setting(c).setName("Master's programme").setDesc("Shown under the M.Sc. gauge.")
+        .addText((t) => t.setValue(cfg.degreeLabels["M.Sc."]).onChange((v) => { cfg.degreeLabels["M.Sc."] = v.trim(); }));
+      new Setting(c).setName("Degree folders, newest first").setDesc("Folders in Degrees/ (or the start of their names), one per line. Newer material comes first in lists.")
+        .addTextArea((t) => { t.setValue(cfg.degreeOrder.join("\n")).onChange((v) => { cfg.degreeOrder = kvLines(v); }); t.inputEl.rows = 3; });
+      new Setting(c).setName("Field").setDesc("Your subject, e.g. marine biology. The tutor takes its examples from it.")
+        .addText((t) => t.setValue(S.field).onChange((v) => { S.field = v.trim(); }));
+      new Setting(c).setName("Thesis or main project").setDesc("Optional. The tutor connects cards to it.")
+        .addText((t) => t.setValue(S.thesis).onChange((v) => { S.thesis = v.trim(); }));
+    } else if (this.step === 3) {
+      h("Review areas", "Group your courses into a few areas. Each area becomes a tile on the Review tab, and the tutor uses them to find links between cards across courses. Click a course to add it to an area.");
+      areaEditor(c, cfg.categories, { courses: this.det.courses, withMatch: false, onChange: () => {}, addLabel: "Add an area" });
+    } else {
+      h("All set", "Saved to _meta/kv-config.json. Open the dashboard to start. Everything can be changed under Settings → Knowledge vault tools.");
+    }
+    const nav = new Setting(c);
+    if (this.step > 0 && this.step < 4) nav.addButton((b) => b.setButtonText("Back").onClick(() => { this.step--; this.draw(); }));
+    if (this.step < 3) nav.addButton((b) => b.setButtonText(this.step === 0 ? "Start" : "Next").setCta().onClick(() => { this.step++; this.draw(); }));
+    if (this.step === 3) nav.addButton((b) => b.setButtonText("Save").setCta().onClick(async () => { await this.save(); this.step = 4; this.draw(); }));
+    if (this.step === 4) nav.addButton((b) => b.setButtonText("Open the dashboard").setCta().onClick(() => { this.close(); this.plugin.openDashboard(); }));
+    if (this.step === 0) {
+      nav.addButton((b) => b.setButtonText("Later").onClick(() => this.close()));
+      nav.addButton((b) => b.setButtonText("Skip, don't ask again").onClick(async () => { await this.save(); this.close(); }));
+    }
+  }
+  async save() {
+    const cfg = this.cfg;
+    cfg.categories = cfg.categories.filter((a) => a.name);
+    if (this.sameAreas) cfg.domains = Object.fromEntries(cfg.categories.map((a) => [kvSlug(a.name), a.courses || []]));
+    cfg.onboarded = new Date().toISOString().slice(0, 10);
+    await this.plugin.saveKvConfig(cfg);
+  }
+}
+
+// the personal part of the settings tab: edits _meta/kv-config.json directly
+function kvSettings(containerEl, plugin) {
+  const box = containerEl.createDiv();
+  box.createEl("p", { cls: "setting-item-description", text: "Loading your settings…" });
+  plugin.loadKvConfig().then((raw) => {
+    box.empty();
+    const cfg = kvNormalize(raw), S = cfg.student, det = kvDetect(plugin.app);
+    const save = debounce(() => plugin.saveKvConfig(cfg), 600, true);
+    const text = (name, desc, get, set) => new Setting(box).setName(name).setDesc(desc).addText((t) => t.setValue(get()).onChange((v) => { set(v.trim()); save(); }));
+    const area = (name, desc, get, set, rows = 3) => new Setting(box).setName(name).setDesc(desc)
+      .addTextArea((t) => { t.setValue(get()).onChange((v) => { set(v); save(); }); t.inputEl.rows = rows; });
+    box.createEl("h3", { text: "You" });
+    text("Name", "The dashboard greeting; the tutor addresses you with it.", () => cfg.name, (v) => (cfg.name = v));
+    text("Pronouns", "How the tutor refers to you.", () => cfg.pronouns, (v) => (cfg.pronouns = v));
+    text("Author name for the thesis", "Title page of the thesis PDF. Empty: your name.", () => cfg.author, (v) => (cfg.author = v));
+    box.createEl("h3", { text: "Studies" });
+    text("Bachelor's programme", "Label under the B.Sc. gauge.", () => cfg.degreeLabels["B.Sc."], (v) => (cfg.degreeLabels["B.Sc."] = v));
+    text("Master's programme", "Label under the M.Sc. gauge.", () => cfg.degreeLabels["M.Sc."], (v) => (cfg.degreeLabels["M.Sc."] = v));
+    area("Degree folders, newest first", `One per line (the start of a folder name in Degrees/ is enough). Found: ${det.degrees.join(", ") || "none"}.`,
+      () => cfg.degreeOrder.join("\n"), (v) => (cfg.degreeOrder = kvLines(v)));
+    box.createEl("h3", { text: "For the tutor" });
+    text("Studies", "Degrees and years, in a few words.", () => S.studies, (v) => (S.studies = v));
+    text("Field", "Your subject; the tutor takes its examples from it.", () => S.field, (v) => (S.field = v));
+    text("Thesis or main project", "The tutor connects cards to it.", () => S.thesis, (v) => (S.thesis = v));
+    area("Research angle", "What outside material fits best: angles, agencies, journals of your field.", () => S.angle, (v) => (S.angle = v), 2);
+    box.createEl("h3", { text: "Review areas" });
+    box.createEl("p", { cls: "setting-item-description", text: "Tiles on the Review tab. Click a course to add or remove it." });
+    areaEditor(box, cfg.categories, { courses: det.courses, withMatch: true, onChange: save, addLabel: "Add an area" });
+    box.createEl("h3", { text: "Card linking" });
+    box.createEl("p", { cls: "setting-item-description", text: "How connect.py groups courses when it looks for links between cards." });
+    const doms = Object.entries(cfg.domains).map(([name, courses]) => ({ name, courses }));
+    const syncDoms = () => { cfg.domains = Object.fromEntries(doms.filter((d) => d.name).map((d) => [d.name, d.courses || []])); save(); };
+    areaEditor(box, doms, { courses: det.courses, withMatch: false, onChange: syncDoms, addLabel: "Add a group" });
+    new Setting(box).addButton((b) => b.setButtonText("Copy the review areas here").onClick(() => {
+      doms.splice(0, doms.length, ...cfg.categories.filter((a) => a.name).map((a) => ({ name: kvSlug(a.name), courses: [...(a.courses || [])] })));
+      syncDoms(); containerEl.empty(); plugin.settingTab.display();
+    }));
+    area("Words to ignore when matching titles", "Common words of your field, one per line or comma separated.", () => cfg.stopwords.join("\n"), (v) => (cfg.stopwords = kvLines(v)), 2);
+    new Setting(box).setName("Onboarding").setDesc(`Saved to ${KV_CONFIG}.`)
+      .addButton((b) => b.setButtonText("Run the onboarding again").onClick(() => plugin.openOnboarding()));
+  });
 }
 
 module.exports = class KvTools extends Plugin {
@@ -495,7 +666,11 @@ module.exports = class KvTools extends Plugin {
     };
     k.apply();
     this.registerDomEvent(media, "change", () => k.apply());
-    this.addSettingTab(new KnutSettingTab(app, this));
+    this.settingTab = new KnutSettingTab(app, this);
+    this.addSettingTab(this.settingTab);
+    // first run: no personal settings yet, so offer the onboarding once the vault has loaded
+    this.addCommand({ id: "onboarding", name: "Set up Knowledge Vault (onboarding)", callback: () => this.openOnboarding() });
+    this.app.workspace.onLayoutReady(async () => { if (!(await this.app.vault.adapter.exists(KV_CONFIG))) this.openOnboarding(); });
 
     // fonts and the card back, from the vault (works offline)
     k.urls = [];
@@ -631,6 +806,16 @@ module.exports = class KvTools extends Plugin {
     }).open();
   }
 
+  async loadKvConfig() {
+    try { return JSON.parse(await this.app.vault.adapter.read(KV_CONFIG)) || {}; } catch (e) { return {}; }
+  }
+  async saveKvConfig(cfg) {
+    const ad = this.app.vault.adapter, dir = KV_CONFIG.slice(0, KV_CONFIG.lastIndexOf("/"));
+    if (!(await ad.exists(dir))) await ad.mkdir(dir);
+    await ad.write(KV_CONFIG, JSON.stringify(cfg, null, 2) + "\n");
+    window.__kvDashRerender?.(true);
+  }
+  async openOnboarding() { new KvOnboarding(this.app, this, await this.loadKvConfig()).open(); }
   async openDashboard() {
     const f = this.app.vault.getAbstractFileByPath("Dashboard.md");
     if (!f) { new Notice("Dashboard.md not found in the vault root"); return; }

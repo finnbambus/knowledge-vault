@@ -673,3 +673,12 @@ body {
 
 /* thesis section header (thesis mode) */
 .kv-sec-late { color: var(--text-error); }
+
+/* ---------- onboarding and personal settings (_meta/kv-config.json) */
+.kv-onboarding { width: min(640px, 92vw); }
+.kv-onboarding .kv-ob-steps { font-size: var(--font-ui-smaller); color: var(--text-muted); margin-bottom: 0.5em; letter-spacing: 0.02em; }
+.kv-cfg-area { border: 1px solid var(--background-modifier-border); border-radius: 8px; padding: 0 0.75em; margin: 0.5em 0; }
+.kv-cfg-area .setting-item { border-top: none; }
+.kv-cfg-chips { display: flex; flex-wrap: wrap; gap: 4px; padding-bottom: 0.75em; }
+.kv-cfg-chip { font-size: var(--font-ui-smaller); padding: 2px 8px; height: auto; border-radius: 999px; box-shadow: none; background: var(--background-secondary); color: var(--text-muted); }
+.kv-cfg-chip.is-on { background: var(--interactive-accent); color: var(--text-on-accent); }

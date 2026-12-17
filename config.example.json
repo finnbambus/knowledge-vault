@@ -1,7 +1,13 @@
 {
-  "_comment": "Copy to <vault>/_meta/kv-config.json (deploy.py does it once) and fill in. Everything personal lives here, not in the code.",
   "name": "",
   "author": "",
+  "pronouns": "",
+  "student": {
+    "studies": "",
+    "field": "",
+    "thesis": "",
+    "angle": ""
+  },
   "degreeLabels": {
     "B.Sc.": "Your bachelor's programme",
     "M.Sc.": "Your master's programme"

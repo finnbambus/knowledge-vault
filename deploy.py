@@ -9,7 +9,8 @@
 The code goes to the exact paths the vault uses (plugin folder, _meta/…, .claude/…), so Obsidian,
 Dataview and the phone sync see ordinary files. Nothing here touches your notes or the data files
 the dashboard writes (state.json, results.json, current.json, …): only files that exist in this repo
-are copied. Files from vault-template/ and config.example.json are only created when missing.
+are copied. Files from vault-template/ are only created when missing; the plugin's onboarding writes
+_meta/kv-config.json on first start.
 """
 import argparse
 import filecmp
@@ -37,7 +38,7 @@ CODE = [
     ("knut-terminal", ["_meta/knut-terminal"]),
 ]
 # created once, never overwritten (they are yours to change)
-TEMPLATES = [("vault-template", ""), ("config.example.json", "_meta/kv-config.json")]
+TEMPLATES = [("vault-template", "")]  # _meta/kv-config.json is written by the plugin's onboarding
 SKIP = {".DS_Store", "__pycache__"}
 
 
