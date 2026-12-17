@@ -18,23 +18,20 @@
   ],
   "categories": [
     {
-      "name": "Methods",
+      "name": "Statistics",
       "courses": [
         "Statistics I",
         "Statistics II"
       ]
     },
     {
-      "name": "Climate",
-      "courses": [],
-      "match": "climat|warming|carbon"
+      "name": "Ecology",
+      "courses": [
+        "Ecology",
+        "Field course"
+      ]
     }
   ],
-  "domains": {
-    "methods": [
-      "Statistics I",
-      "Statistics II"
-    ]
-  },
+  "domains": {},
   "stopwords": []
 }

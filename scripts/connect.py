@@ -22,7 +22,10 @@ import note_tool as nt  # noqa: E402
 
 ROOT = Path(".")
 OUT = ROOT / "_meta/connect"
-DOMAINS = nt.config().get("domains", {})   # domain -> course names, from _meta/kv-config.json
+# course groups for link suggestions: the config's own "domains" if set, otherwise the subject areas ("categories")
+DOMAINS = nt.config().get("domains") or {
+    re.sub(r"[^a-z0-9]+", "-", str(a.get("name", "")).lower()).strip("-"): a.get("courses", [])
+    for a in nt.config().get("categories", []) if a.get("name")}
 STOP = set("and the of in on a an to for with by from as at or its their is are be into".split()) | set(nt.config().get("stopwords", []))
 
 

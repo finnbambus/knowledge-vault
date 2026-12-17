@@ -42,8 +42,8 @@ On first start the plugin opens a short onboarding (name, studies, review areas)
 - `name`, `author`: the dashboard greeting and the thesis title page.
 - `degreeLabels`: the labels under the B.Sc. and M.Sc. gauges on the Review tab.
 - `degreeOrder`: degree folder prefixes, newest first (card ordering in the scripts).
-- `categories`: the review areas on the Review tab (`name`, `courses`, optional `match` regex on card titles).
-- `domains`, `stopwords`: how `connect.py` groups courses when it looks for links between cards.
+- `categories` (*Subject areas* in the settings): groups of courses. Each is a tile on the Review tab (`name`, `courses`, optional `match` regex on card titles), and `connect.py` uses them to suggest links between cards.
+- `domains`, `stopwords` (Advanced): separate course groups for link suggestions if you want them (empty = use the subject areas), and words that don't count as a match.
 
 Who the tutor is teaching (name, pronouns, studies, field, thesis, research angle) is in the same file, under `name`, `pronouns` and `student`.
 

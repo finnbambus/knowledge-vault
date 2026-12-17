@@ -677,8 +677,11 @@ body {
 /* ---------- onboarding and personal settings (_meta/kv-config.json) */
 .kv-onboarding { width: min(640px, 92vw); }
 .kv-onboarding .kv-ob-steps { font-size: var(--font-ui-smaller); color: var(--text-muted); margin-bottom: 0.5em; letter-spacing: 0.02em; }
-.kv-cfg-area { border: 1px solid var(--background-modifier-border); border-radius: 8px; padding: 0 0.75em; margin: 0.5em 0; }
-.kv-cfg-area .setting-item { border-top: none; }
-.kv-cfg-chips { display: flex; flex-wrap: wrap; gap: 4px; padding-bottom: 0.75em; }
-.kv-cfg-chip { font-size: var(--font-ui-smaller); padding: 2px 8px; height: auto; border-radius: 999px; box-shadow: none; background: var(--background-secondary); color: var(--text-muted); }
-.kv-cfg-chip.is-on { background: var(--interactive-accent); color: var(--text-on-accent); }
+.kv-cfg-areas .setting-item-description { overflow: hidden; text-overflow: ellipsis; }
+.kv-cfg-advanced { margin-top: 1.5em; }
+.kv-cfg-advanced > summary { cursor: pointer; font-weight: var(--font-semibold); padding: 0.5em 0; }
+.kv-course-picker { width: min(520px, 92vw); }
+.kv-cp-search { width: 100%; margin-bottom: 0.5em; }
+.kv-cp-list { max-height: 50vh; overflow-y: auto; border: 1px solid var(--background-modifier-border); border-radius: 6px; padding: 4px 0; }
+.kv-cp-row { display: flex; gap: 8px; align-items: center; padding: 3px 10px; cursor: pointer; }
+.kv-cp-row:hover { background: var(--background-modifier-hover); }
