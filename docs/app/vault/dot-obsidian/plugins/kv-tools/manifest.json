@@ -1,0 +1,9 @@
+{
+  "id": "kv-tools",
+  "name": "Knowledge vault tools",
+  "version": "1.0.0",
+  "minAppVersion": "1.5.0",
+  "description": "Topic-card view for Topics/, and the daily-note button opens the last tutor session.",
+  "author": "Knowledge Vault contributors",
+  "isDesktopOnly": false
+}

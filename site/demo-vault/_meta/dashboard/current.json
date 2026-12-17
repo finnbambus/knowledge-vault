@@ -1,0 +1,14 @@
+{
+  "degree": "M.Sc. Ecology",
+  "semesterFolder": "Semester 3 (WS 2026-27)",
+  "semester": "2026-WS",
+  "semester_no": 3,
+  "language": "en",
+  "label": "Semester 3 (WS 2026-27)",
+  "start": "{{d-45}}",
+  "end": "{{d+45}}",
+  "thesis": {
+    "folder": "Degrees/M.Sc. Ecology/Thesis",
+    "on": false
+  }
+}

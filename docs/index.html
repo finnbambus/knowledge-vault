@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Doto:wght@700;900&family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app/sim.css">
 <link rel="stylesheet" href="style.css">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='4' fill='%230e0e0d'/%3E%3Cg fill='%23ff6a3d'%3E%3Ccircle cx='5' cy='5' r='1.4'/%3E%3Ccircle cx='11' cy='5' r='1.4'/%3E%3Ccircle cx='5' cy='11' r='1.4'/%3E%3Ccircle cx='8' cy='8' r='1.4'/%3E%3Ccircle cx='11' cy='11' r='1.4'/%3E%3C/g%3E%3C/svg%3E">
 </head>
@@ -18,6 +19,7 @@
 <header class="nav-wrap">
   <nav class="nav glass" aria-label="Main">
     <a class="logo" href="#top" aria-label="Knowledge Vault, back to top">KV</a>
+    <a class="nav-link" href="#cards" data-scramble>Cards</a>
     <a class="nav-link" href="#tour" data-scramble>Tour</a>
     <a class="nav-link" href="#features" data-scramble>Features</a>
     <a class="nav-link" href="#tutor" data-scramble>Tutor</a>
@@ -33,7 +35,7 @@
   <div class="glow glow-b" aria-hidden="true"></div>
   <p class="eyebrow"><span class="num">001 /</span> An Obsidian plugin + a Claude Code tutor</p>
   <h1 class="hero-title"><span class="dot">Study once</span><br><span class="sans">Keep it for good.</span></h1>
-  <p class="lede">Knowledge Vault turns your Obsidian notes into a library you actually remember. Lectures become linked topic cards, a tutor quizzes you from your own words, and everything you studied stays one click away, up to the day you hand in your thesis.</p>
+  <p class="lede">Knowledge Vault turns your Obsidian notes into a card collection you actually remember. Every lecture you process opens a pack of new topic cards that link into the ones you already own. A Claude Code tutor quizzes you from them, and every session leaves its mark on the cards.</p>
   <div class="cta">
     <a class="split" href="#install"><span>Install</span><span><span class="led" aria-hidden="true"></span>Free</span></a>
     <a class="pill glass" href="#tour">▶ Take the tour</a>
@@ -42,27 +44,39 @@
   <div class="ticker" aria-hidden="true"><div class="ticker-track"></div></div>
 </section>
 
+<section id="cards" class="cards-sec">
+  <div class="sec-head">
+    <p class="eyebrow"><span class="num">002 /</span> The cards</p>
+    <h2>Your studies, as a card collection.</h2>
+    <p class="sub">Each topic you meet becomes one card: a few core truths, the lectures it came from and links to the cards it touches. Process a lecture and its cards arrive as a sealed pack. Study them and they change. These are the plugin's own cards, so hover over them.</p>
+  </div>
+  <div class="kv-theme showcase" id="showcase" aria-label="What a card looks like as you study it"></div>
+  <div class="life">
+    <div><span class="num">01</span><h3>Packs</h3><p>Processing a lecture writes new cards and links them to older ones, even from courses years back. They show up on the semester tab as a pack to tear open.</p></div>
+    <div><span class="num">02</span><h3>Stamps</h3><p>Every answer to the tutor puts points on the card, on a 15-point scale, and sets the day it comes back. Studied cards get a sheen on their seal.</p></div>
+    <div><span class="num">03</span><h3>Finishes</h3><p>Star a card and it wears holo foil. Go past your notes with <code>/edge</code> and it gets a foil rim. Cards you care less about fade, ignored ones turn red.</p></div>
+    <div><span class="num">04</span><h3>Links</h3><p>Queues are dealt as hubs and chains of linked cards, so a review always crosses courses. Recaps and deep dives add the links you find on the way.</p></div>
+  </div>
+</section>
+
 <section id="tour" class="tour">
   <div class="sec-head">
-    <p class="eyebrow"><span class="num">002 /</span> The tour</p>
-    <h2>One lecture, all the way through.</h2>
-    <p class="sub">Follow a single lecture from the notes you take in class to a card you still know a year later. The window is a small working copy of the app: click around in it.</p>
+    <p class="eyebrow"><span class="num">003 /</span> The tour</p>
+    <h2>The real app, in your browser.</h2>
+    <p class="sub">The window runs the actual plugin and dashboard on a made-up student's vault. On the right is the tutor: ours is scripted, but it edits the notes the same way the real one does. First the four dashboard tabs, then one lecture all the way to the cards.</p>
   </div>
   <div class="tour-grid">
     <ol class="steps" id="steps"></ol>
     <div class="stage">
       <div class="stage-inner">
-        <div class="win" id="win" aria-label="Demo of Knowledge Vault in Obsidian with the Claude Code tutor">
+        <div class="win" id="win">
           <div class="titlebar">
             <span class="lights" aria-hidden="true"><i></i><i></i><i></i></span>
-            <span class="path" id="winPath"></span>
-            <span class="tb-pill" aria-hidden="true"><span class="spark">✻</span> Claude Code</span>
+            <span class="path" id="winPath">Demo vault · Obsidian</span>
+            <button class="tb-pill" id="reset" type="button">Reset demo</button>
           </div>
-          <div class="win-body">
-            <aside class="tree" id="tree" aria-label="Vault files"></aside>
-            <div class="pane" id="pane" aria-live="polite"></div>
-            <div class="term" id="term" aria-live="polite"></div>
-          </div>
+          <div class="sim-fit" id="simFit"><div id="sim" class="sim-host"></div>
+            <div class="sim-loading" id="simLoading"><span class="spark">✻</span> Loading the demo vault…</div></div>
         </div>
         <div class="cap" id="cap" aria-live="polite"></div>
         <div class="stepper glass" role="group" aria-label="Tour steps">
@@ -78,7 +92,7 @@
 
 <section id="features" class="features">
   <div class="sec-head">
-    <p class="eyebrow"><span class="num">003 /</span> What's inside</p>
+    <p class="eyebrow"><span class="num">004 /</span> What's inside</p>
     <h2>Six parts, one vault.</h2>
   </div>
   <div class="counters">
@@ -107,7 +121,7 @@
 
 <section id="tutor" class="tutor">
   <div class="sec-head">
-    <p class="eyebrow"><span class="num">004 /</span> The tutor</p>
+    <p class="eyebrow"><span class="num">005 /</span> The tutor</p>
     <h2>Type a slash. Start learning.</h2>
     <p class="sub">The tutor runs in Claude Code next to your vault. Hover or tap a command to see what it does.</p>
   </div>
@@ -117,7 +131,7 @@
 
 <section id="install" class="install">
   <div class="install-in">
-    <p class="eyebrow"><span class="num">005 /</span> Install</p>
+    <p class="eyebrow"><span class="num">006 /</span> Install</p>
     <h2>Two commands. Then open the dashboard.</h2>
     <div class="install-grid">
       <div class="shell" aria-label="Install commands">
@@ -144,6 +158,8 @@
   <a href="https://github.com/finnbambus/knowledge-vault">Source on GitHub</a>
 </footer>
 
+<script src="app/sim.js"></script>
+<script src="app/tutor.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

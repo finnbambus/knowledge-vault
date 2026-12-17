@@ -1,0 +1,5 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="sim.css">
+<style>html,body{margin:0;height:100%;background:#111}#w{position:absolute;left:0;top:0;width:1120px;height:720px;--sim-right:340px}</style></head>
+<body><div id="w"></div><script src="sim.js"></script><script src="tutor.js"></script>
+<script>const q=new URLSearchParams(location.search);KVSim.boot({ base: "vault/", host: document.getElementById("w"), side: q.get("side")==="1" }).then(async (s) => { window.sim = s; window.tutor = KVTutor(s); await s.open(q.get("open") || "Dashboard.md"); document.title = "ready"; }).catch(e => { console.error(e); document.title = "fail " + e; });</script>
+</body></html>

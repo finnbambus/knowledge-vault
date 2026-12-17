@@ -1,4 +1,4 @@
-// Knowledge Vault product page: ticker, nav scramble, the guided demo, counters, tutor commands.
+// Knowledge Vault product page: ticker, nav scramble, the card showcase, the live demo tour, counters, tutor commands.
 // Plain JavaScript, no build step (same as the plugin).
 (() => {
   "use strict";
@@ -59,253 +59,158 @@
     a.addEventListener("mouseleave", () => { clearInterval(timer); a.textContent = word; });
   });
 
-  // ------------------------------------------------------------ demo vault
-  const TREE = [
-    ["d", "Semester"], ["f", "Population Ecology", "course"], ["f", "L07 Density dependence", "lecture"],
-    ["d", "Library"], ["f", "Logistic growth", "lg"], ["f", "Carrying capacity", "cc"], ["f", "Exponential growth", "eg"], ["f", "Fisheries yield", "fy"],
-    ["d", "Dailies"], ["f", "Magnitidal", "mag"],
-    ["d", "Thesis"], ["f", "Thesis", "thesis"], ["f", "Sections", "sections"],
-    ["d", "·"], ["f", "Dashboard", "dash"], ["f", "Pocket", "pocket"],
-  ];
-  const state = { answered: false, confOn: 9, est: null, pocket: false, built: false, node: "lg" };
-
-  const conf = n => `<div class="conf" aria-label="Confidence ${n} of 15">${Array.from({ length: 15 }, (_, i) => `<i class="${i < n ? "on" : ""}"></i>`).join("")}<span>${n} / 15</span></div>`;
-
-  const lectureNote = digest => `
-    <h4 class="n-h">L07 · Density dependence</h4>
-    <div class="n-meta"><span class="chip o">Population Ecology</span><span class="chip">Lecture 07</span><span class="chip">slides p. 1–24</span></div>
-    <div class="n-sec">Notes</div>
-    <ul class="n-ul">
-      <li>growth slows near K (why??)</li>
-      <li>dN/dt = rN (1 − N/K)</li>
-      <li>max growth at K/2 → fisheries!</li>
-      <li>K set by births? ask</li>
-    </ul>
-    ${digest ? `<div class="n-sec">Digest · theme 1 of 3</div>
-    <div class="digest line"><p>Growth slows because every extra individual leaves less food and space for the rest, so each one adds fewer offspring.</p>
-    <div class="fix">K is where <s>births stop</s> births equal deaths.</div></div>` : ""}`;
-
-  const card = () => `
-    <h4 class="n-h">Logistic growth</h4>
-    <div class="n-meta"><span class="chip o">Ecology</span><span class="chip">Population Ecology · L07</span><span class="chip t">new</span></div>
-    <div class="n-sec">Core truths</div>
-    <ol class="n-ol">
-      <li>Per-capita growth falls in a straight line as N rises toward K.</li>
-      <li>The curve is S-shaped: fastest growth at K/2.</li>
-      <li>At K, births equal deaths.</li>
-    </ol>
-    <div class="n-sec">Links</div>
-    <div class="links"><span class="chip o">Carrying capacity</span><span class="chip o">Exponential growth</span><span class="chip t">Fisheries yield</span><span class="chip">Nonlinear regression</span></div>
-    ${conf(0)}`;
-
-  const NODES = {
-    lg: [150, 92, "#ff6a3d", "Logistic growth", "The curve is S-shaped: fastest growth at K/2."],
-    cc: [72, 44, "#ff6a3d", "Carrying capacity", "K is the population size the habitat can hold for good."],
-    eg: [62, 146, "#ff6a3d", "Exponential growth", "With unlimited resources, growth is proportional to N."],
-    fy: [248, 42, "#7fc4b2", "Fisheries yield", "Harvesting at K/2 gives the largest catch that lasts."],
-    pp: [246, 150, "#ff6a3d", "Predator–prey cycles", "Predator peaks lag prey peaks by a quarter cycle."],
-    nr: [150, 186, "#e8c66a", "Nonlinear regression", "Fit r and K to counts with least squares."],
-    mr: [292, 98, "#c3a6ec", "Metabolic rate", "Rate scales with body mass to the power 3/4."],
+  // ------------------------------------------------------------ the live demo: the real plugin and dashboard in a simulated Obsidian
+  const LECT = "Degrees/M.Sc. Ecology/Semester 3 (WS 2026-27)/Population Ecology/Population Ecology L08 - Harvesting.md";
+  let sim = null, tutor = null, booting = null;
+  const thesis = async (on) => {
+    const t = sim.read("_meta/dashboard/current.json"); if (!t) return;
+    const c = JSON.parse(t); if (!!c.thesis?.on === on) return;
+    c.thesis = { ...(c.thesis || {}), on }; await sim.write("_meta/dashboard/current.json", JSON.stringify(c, null, 2));
   };
-  const EDGES = [["lg", "cc"], ["lg", "eg"], ["lg", "fy", 1], ["lg", "pp"], ["cc", "fy"], ["lg", "nr"], ["pp", "mr"], ["eg", "nr"], ["fy", "mr"]];
-  const graph = () => {
-    const e = EDGES.map(([a, b, hot]) => `<line class="e${hot ? " hot" : ""}" x1="${NODES[a][0]}" y1="${NODES[a][1]}" x2="${NODES[b][0]}" y2="${NODES[b][1]}"/>`).join("");
-    const n = Object.entries(NODES).map(([k, [x, y, c, t]]) => `<g class="node${k === state.node ? " sel" : ""}" data-node="${k}" tabindex="0" role="button" aria-label="${t}">
-      <circle cx="${x}" cy="${y}" r="${k === "lg" ? 9 : 6}" fill="${c}"/><text x="${x}" y="${y + (y > 120 ? 19 : -12)}" text-anchor="middle">${t}</text></g>`).join("");
-    const [, , , t, truth] = NODES[state.node];
-    return `<h4 class="n-h">Library</h4>
-      <div class="n-meta"><span class="chip">412 cards</span><span class="chip">1 083 links</span><span class="chip">click a card</span></div>
-      <svg class="graph" viewBox="0 10 330 196">${e}${n}</svg>
-      <div class="legend"><span><b style="background:#ff6a3d"></b>Ecology</span><span><b style="background:#7fc4b2"></b>Resource management</span><span><b style="background:#c3a6ec"></b>Physiology</span><span><b style="background:#e8c66a"></b>Statistics</span></div>
-      <div class="fix" id="truth"><b>${t}</b> · ${truth}</div>`;
-  };
+  const tab = async (k) => { await thesis(false); await sim.dashTab(k); };
+  const cardPath = (t) => `Topics/${t}.md`;
+  const run = (cmd) => `<button class="try" type="button" data-run="${cmd}">Run ${cmd}</button>`;
 
-  const AREAS = [["Ecology", 72], ["Resource mgmt.", 58], ["Physiology", 41], ["Statistics", 64]];
-  const up = (i, v) => i === 0 && state.answered && state.score >= 7 ? v + 3 : v;
-  const review = () => `
-    <div class="tabs"><span>Semester</span><span class="on">Review</span><span>Dailies</span></div>
-    <div class="gauges"><div class="gauge"><div class="v">78%</div><div class="k">Bachelor</div></div><div class="gauge"><div class="v">${state.answered && state.score >= 7 ? "64" : "63"}%</div><div class="k">Master</div></div></div>
-    <div class="areas">${AREAS.map(([a, v], i) => `<div class="area"><span>${a}</span><span class="bar"><i style="width:${up(i, v)}%"></i></span><span class="pc">${up(i, v)}%</span></div>`).join("")}</div>
-    <div class="n-sec">Today's queue · chain · 8 cards</div>
-    <div class="queue">
-      <div class="q ${state.answered ? "" : "cur"}"><span>Logistic growth</span><span>${state.answered ? state.score + "/15 ✓" : "now"}</span></div>
-      <div class="q ${state.answered ? "cur" : ""}"><span>Fisheries yield</span><span>${state.answered ? "now" : "next"}</span></div>
-      <div class="q"><span>Predator–prey cycles</span><span>due</span></div>
-    </div>`;
-
-  const dailies = () => `
-    <div class="tabs"><span>Semester</span><span>Review</span><span class="on">Dailies</span></div>
-    <div class="coasters">
-      ${[["Driftle", "find the secret card"], ["Linkle", "fill the chain"], ["Magnitidal", "guess the number"], ["Catfishing", "who links here?"], ["Speedrun", "click to the target"]]
-        .map(([g, s]) => `<div class="coaster${g === "Linkle" || (g === "Magnitidal" && state.est !== null) ? " played" : ""}"><span class="gn">${g}</span><span class="gs">${s}</span></div>`).join("")}
-    </div>
-    <div class="est">
-      <div class="row"><span>Magnitidal · 1 of 5 · from “Logistic growth”</span></div>
-      <p style="margin:8px 0;font-size:13.5px">At what share of K does a logistic population grow fastest?</p>
-      <div class="row"><span class="big" id="estV">${state.est ?? 30}%</span>${state.est === null ? `<button type="button" id="estGo">Lock in</button>` : `<span>${estScore(state.est)}</span>`}</div>
-      <input type="range" min="0" max="100" value="${state.est ?? 30}" id="estR" aria-label="Your estimate in percent of K" ${state.est !== null ? "disabled" : ""}>
-    </div>`;
-  const estScore = v => { const off = Math.abs(v - 50); return `answer 50% · ${Math.max(0, 10 - Math.round(off / 5))}/10`; };
-
-  const pocket = () => `
-    <div class="phone" aria-label="Pocket on a phone">
-      <div class="notch"></div>
-      <div class="ph"><span>Pocket</span><span>3 / 10</span></div>
-      <div class="qq">Which curve flattens out at the carrying capacity?</div>
-      <div class="mc" id="pmc">
-        ${["Exponential", "Logistic", "Linear"].map(o => `<button type="button" data-o="${o}">${o}</button>`).join("")}
-      </div>
-    </div>`;
-
-  const SECTIONS = [["Introduction", 0, 30, 80], ["Methods", 18, 52, 55], ["Results", 40, 78, 20], ["Discussion", 66, 96, 0]];
-  const thesis = () => `
-    <div class="tabs"><span class="on">Thesis</span><span>Review</span><span>Dailies</span></div>
-    <h4 class="n-h">Thesis · 4 sections</h4>
-    <div class="gantt">${SECTIONS.map(([n, a, b, p]) => `<div class="g-row"><span>${n}</span><span class="g-track"><span class="g-bar" style="left:${a}%;width:${b - a}%"><i style="width:${p}%"></i></span>${n === "Introduction" ? `<span class="g-today" style="left:34%"></span>` : ""}</span><span class="st">${p}% done</span></div>`).join("")}</div>
-    <div class="thesis-stats"><div class="gauge"><div class="v">6240</div><div class="k">words</div></div><div class="gauge"><div class="v">41 h</div><div class="k">writing</div></div><div class="gauge"><div class="v">168</div><div class="k">days left</div></div></div>
-    <div class="build"><button type="button" id="build">${state.built ? "Build again" : "Build PDF"}</button><span id="buildMsg">${state.built ? "main.pdf · 18 pages" : "Markdown → Typst → PDF"}</span></div>`;
-
-  // each step: tree highlight, title path, pane html, terminal script, optional hook
   const STEPS = [
-    { tag: "Notes", h: "Take notes like you always do.",
-      p: "Write in Obsidian during the lecture, as messy as you like. The plugin gives each lecture note a header with the course, the date and the slides, and the Semester tab lists today's lectures.",
-      file: "lecture", path: "Semester / Population Ecology / L07 Density dependence.md", pane: () => lectureNote(false),
-      term: [["mut", "Claude Code · Knowledge vault"], ["think", "Waiting for you"], ["mut", "The tutor never rewrites your notes. Corrections are logged."]] },
-    { tag: "Digest", h: "Say it back in your own words.",
-      p: "Type <code>/digest</code> in Claude Code. For every theme of the lecture you write a short summary; the tutor fixes what's wrong and saves it into the note. Your wording stays.",
-      file: "lecture", path: "Semester / Population Ecology / L07 Density dependence.md", pane: () => lectureNote(true),
-      term: [["prompt", "/digest"], ["mut", "Theme 1 of 3 · Why growth slows down. Your words?"], ["you", "every new one leaves less food for the rest, so fewer offspring each. K is where births stop."], ["think", "Reading your answer"], ["ok", "Good mechanism. One fix: at K births equal deaths, they don't stop."], ["mut", "Saved to the note · theme 2 of 3 next"]] },
-    { tag: "Process", h: "Turn the lecture into cards.",
-      p: "<code>/process</code> reads the slides and your digest and makes topic cards: a few core truths each, where they came from, and links. Changes to older cards are logged, never silent.",
-      file: "lg", path: "Library / Logistic growth.md", pane: card,
-      term: [["prompt", "/process L07"], ["mut", "Slides read · 24 pages"], ["think", "Writing cards"], ["ok", "+ Logistic growth"], ["ok", "+ Carrying capacity"], ["acc", "~ Exponential growth · 1 correction, logged"], ["mut", "4 links suggested · open Logistic growth"]] },
-    { tag: "Library", h: "Watch the library grow a web.",
-      p: "Every card links to the cards it touches, across courses and years. The new card already connects ecology to resource management. Click a card in the graph to see one of its core truths.",
-      file: "lg", path: "Library · graph", pane: graph,
-      term: [["prompt", "/connect Fisheries yield"], ["think", "Looking for the link"], ["ok", "Logistic growth ↔ Fisheries yield"], ["mut", "Same curve: the largest lasting catch is at K/2."], ["mut", "Link added to both cards."]] },
-    { tag: "Review", h: "Get quizzed from your own notes.",
-      p: "<code>/review</code> takes today's queue from the dashboard. Answer in the terminal: the tutor scores you on a 15-point scale and picks the next date. Try it.",
-      file: "dash", path: "Dashboard.md · Review", pane: review, term: "review" },
-    { tag: "Dailies", h: "Two minutes, five games.",
-      p: "The Dailies tab has small games built from your own cards: Driftle, Linkle, Magnitidal, Catfishing and Speedrun. They need no AI. Try today's Magnitidal.",
-      file: "mag", path: "Dashboard.md · Dailies", pane: dailies,
-      term: [["mut", "No tutor needed here."], ["mut", "Magnitidal takes its numbers from your cards' core truths."], ["think", "Waiting for your estimate"]] },
+    { part: "The dashboard", tag: "Review", h: "Every day, a queue of linked cards.",
+      p: "<p>The Review tab deals today's queue: three to five cards that link to each other, as a hub (one card and its neighbours) or a chain. Due cards and new ones are mixed. Draw a card for 15 more minutes, or reroll the deal.</p><p>Below it: an edge card that takes you past your notes, your activity, and recent sessions with their scores.</p><p><b>With the tutor:</b> Start session copies <code>/review</code> for Claude Code, which runs exactly this queue.</p>",
+      go: () => tab("review"), cmd: "/review" },
+    { tag: "This semester", h: "Lectures go in, cards come out.",
+      p: "<p>This semester's courses as a carousel. Every lecture shows how far it got: draft, digested, processed. Exams count down, and the semester's numbers run along the ticker.</p><p><b>With the tutor:</b> <code>/digest</code> walks you through a lecture's notes, <code>/process</code> turns it into cards, <code>/exam</code> drills a course before its exam.</p>",
+      go: () => tab("semester"), cmd: "/digest" },
+    { tag: "Dailies", h: "Five small games, made from your cards.",
+      p: "<p>Each game reads your own cards and links: find the secret card (Driftle), fill a chain of linked cards (Linkle), guess the numbers in your core truths (Magnitidal), spot a card from its links (Catfishing), click from card to card (Speedrun).</p><p>Streaks, holo cards and badges, and no AI needed.</p>",
+      go: () => tab("dailies"), cmd: "" },
+    { tag: "Explore", h: "The whole collection, in one place.",
+      p: "<p>Every card you own, from every degree. Filter, search, and set a card's interest right on it: star it, mark it less interesting, or set it aside. The mastery map shows which areas are solid.</p><p><b>With the tutor:</b> the ↗ on any card copies <code>/deep-dive</code> for it.</p>",
+      go: () => tab("explore"), cmd: "/deep-dive Logistic growth" },
+    { part: "One lecture, all the way", tag: "Notes → /digest", h: "Take notes, then say them back.",
+      p: `<p>Here is today's lecture, taken in Obsidian during class: messy is fine. The plugin gives lecture notes a header with the course, the date and their state.</p><p>Run <code>/digest</code>: you summarise each theme in your own words, the tutor corrects you, and your version goes into the note.</p>${run("/digest")}`,
+      go: async () => { await thesis(false); await sim.open(LECT); }, cmd: "/digest" },
+    { tag: "/process → a pack", h: "A processed lecture opens a pack.",
+      p: `<p><code>/process</code> reads the slides and your digest and writes topic cards: new ones for new ideas, and links into the cards you already have, here into a lecture from a year ago.</p><p>The new cards come as a sealed pack on the semester tab. Click it to tear it open.</p>${run("/process")}`,
+      go: async () => { await thesis(false); if (sim.read(LECT)?.includes("processed: true")) await sim.dashTab("semester"); else await sim.open(LECT); }, cmd: "/process" },
+    { tag: "A card", h: "One card, one idea.",
+      p: "<p>A card holds an idea in one line and a few core truths, then where you met it and what it connects to. Its seal is drawn from its title, so every card has its own.</p><p>The facts beside it say when it comes back. The buttons star it, fade it, set it aside or start a deep dive.</p>",
+      go: async () => { await thesis(false); await sim.open(sim.files.has(cardPath("Surplus production")) ? cardPath("Surplus production") : cardPath("Maximum sustainable yield")); }, cmd: "/star" },
+    { tag: "/review", h: "The tutor quizzes you, the cards keep score.",
+      p: `<p>Run <code>/review</code>. The session note opens as a live canvas next to the tutor: the queue's cards in a row, the current one raised. Answer in the tutor's menu.</p><p>Each answer stamps points on the card, sets the day it comes back, and puts a sheen on its seal.</p>${run("/review")}`,
+      go: () => tab("review"), cmd: "/review" },
+    { tag: "Recap across years", h: "Tie your notes together.",
+      p: `<p>A deep dive follows one card through every course it appears in. Here, logistic growth from this semester meets competition from last year, and the tutor links the two cards.</p><p>From then on they're dealt together, so the next review connects them again.</p>${run("/deep-dive Logistic growth")}`,
+      go: async () => { await thesis(false); await sim.open(cardPath("Logistic growth")); }, cmd: "/deep-dive Logistic growth" },
+    { tag: "Finishes", h: "Cards show how you study them.",
+      p: `<ul><li><b>Reviewed:</b> a sheen on the seal, points on the card.</li><li><b>Starred:</b> holo foil, first in every queue.</li><li><b>Frontier:</b> a foil rim, after <code>/edge</code> took it past your notes.</li><li><b>Less interesting:</b> a worn seal, later in queues.</li><li><b>Ignored:</b> a red shine, out of reviews.</li></ul>${run("/star Logistic growth")} ${run("/edge Logistic growth")}`,
+      go: async () => { await thesis(false); await sim.open(cardPath("Logistic growth")); }, cmd: "/star Logistic growth" },
+    { tag: "A daily game", h: "Two minutes with Magnitidal.",
+      p: "<p>Magnitidal takes the numbers out of your core truths and asks you to guess them. Slide, lock in, and see how close you got. A perfect run turns its cards holo.</p><p>It's the real game, running on the demo cards: try it.</p>",
+      go: async () => { await thesis(false); await sim.open("Dailies/Magnitidal.md"); }, cmd: "" },
     { tag: "Pocket", h: "Review on the train.",
-      p: "Pocket opens on your phone through your synced vault: a daily multiple-choice round, no AI and no setup. Back at the computer, your answers count lightly into the schedule.",
-      file: "pocket", path: "Pocket.md · on your phone", pane: pocket,
-      term: [["mut", "Pocket only writes answer files,"], ["mut", "so the phone never fights the computer over a card."]] },
-    { tag: "Thesis", h: "Then write the thesis in the same place.",
-      p: "Switch the Semester tab to thesis mode: sections with deadlines and to-dos, a Gantt, words and hours per section. Build turns every section into Typst and compiles one PDF.",
-      file: "thesis", path: "Dashboard.md · Thesis", pane: thesis,
-      term: [["mut", "Thesis mode · 4 sections"], ["think", "Press Build PDF"]] },
+      p: "<p>Pocket opens on your phone through your synced vault: a daily round of “which card is this?” and a list to browse. No AI, no setup.</p><p>It only writes answer files, so the phone never fights the computer over a card. Back at the computer, the answers count lightly into the schedule.</p>",
+      go: async () => { await thesis(false); await sim.open("Pocket.md"); }, cmd: "" },
+    { tag: "Thesis mode", h: "Then write the thesis in the same place.",
+      p: "<p>When the coursework is done, the semester tab turns into your thesis: sections with deadlines and to-dos, a plan on a timeline, words and hours per section.</p><p>Build turns every section's manuscript into Typst and compiles one PDF.</p>",
+      go: async () => { await thesis(true); await sim.dashTab("semester"); }, cmd: "" },
   ];
 
-  // ------------------------------------------------------------ terminal player
-  const termEl = $("#term"); let run = 0;
-  const sleep = ms => new Promise(r => setTimeout(r, reduce ? 0 : ms));
-  function line(kind, text) {
-    const d = document.createElement("div");
-    d.className = "line " + kind;
-    if (kind === "think") d.innerHTML = `<span class="spark">✻</span> ${esc(text)}`; else d.textContent = text;
-    termEl.querySelectorAll(".think").forEach(t => t.remove());
-    termEl.appendChild(d); termEl.scrollTop = termEl.scrollHeight;
-    return d;
-  }
-  async function type(kind, text, id) {
-    const d = line(kind + " caret", "");
-    for (let i = 1; i <= text.length; i++) { if (id !== run) return; d.textContent = text.slice(0, i); await sleep(26); }
-    d.classList.remove("caret");
-  }
-  async function play(script, id) {
-    for (const [kind, text] of script) {
-      if (id !== run) return;
-      if (kind === "prompt" || kind === "you") await type(kind, text, id); else line(kind, text);
-      await sleep(kind === "think" ? 900 : 420);
-    }
-  }
-  const Q = { q: "Why does growth slow down as N nears K?", o: [
-    ["Births stop once the population reaches K.", 4, "4/15: K isn't a stop for births, it's where births equal deaths. Back tomorrow."],
-    ["Each new individual leaves fewer resources per head, so per-capita growth falls.", 11, "11/15: mechanism solid, missed the K/2 peak. Next review in 5 days."],
-    ["Deaths stay the same but the habitat shrinks.", 2, "2/15: the habitat stays; resources per head shrink. Back tomorrow."]] };
-  async function reviewTerm(id) {
-    await play([["prompt", "/review"], ["mut", "Queue · chain of 8 · first: Logistic growth"], ["acc", Q.q]], id);
-    if (id !== run) return;
-    const box = document.createElement("div"); box.className = "mc line";
-    box.innerHTML = Q.o.map((o, i) => `<button type="button" data-i="${i}">${"ABC"[i]}  ${esc(o[0])}</button>`).join("");
-    termEl.appendChild(box); termEl.scrollTop = termEl.scrollHeight;
-    if (state.answered) { mark(box, state.pick); line("ok", Q.o[state.pick][2]); return; }
-    box.addEventListener("click", async e => {
-      const b = e.target.closest("button"); if (!b || state.answered) return;
-      const i = +b.dataset.i; state.answered = true; state.pick = i; state.score = Q.o[i][1];
-      mark(box, i); line("think", "Scoring"); await sleep(800); if (id !== run) return;
-      line(i === 1 ? "ok" : "acc", Q.o[i][2]);
-      $("#pane").innerHTML = review();
-    });
-  }
-  function mark(box, i) { box.querySelectorAll("button").forEach((b, j) => { b.disabled = true; if (j === 1) b.classList.add("right"); else if (j === i) b.classList.add("wrong"); }); }
-
-  // ------------------------------------------------------------ tour wiring
-  const stepsEl = $("#steps"), pane = $("#pane"), tree = $("#tree"), bars = $("#bars");
-  stepsEl.innerHTML = STEPS.map((s, i) => `<li class="step" data-i="${i}"><p class="eyebrow"><span class="num">${String(i + 1).padStart(2, "0")} /</span> ${s.tag}</p><h3>${s.h}</h3><p>${s.p}</p></li>`).join("");
+  const stepsEl = $("#steps"), bars = $("#bars");
+  stepsEl.innerHTML = STEPS.map((s, i) => `<li class="step" data-i="${i}">${s.part ? `<p class="part">${s.part}</p>` : ""}<p class="eyebrow"><span class="num">${String(i + 1).padStart(2, "0")} /</span> ${s.tag}</p><h3>${s.h}</h3>${s.p}</li>`).join("");
   bars.innerHTML = STEPS.map((_, i) => `<i data-i="${i}" title="Step ${i + 1}"></i>`).join("");
-  let cur = -1;
+  let cur = -1, want = 0, going = Promise.resolve();
+
+  function fit() {
+    const h = $("#sim"); if (!h) return;
+    h.classList.toggle("is-narrow", h.clientWidth < 720);
+  }
+  addEventListener("resize", fit); fit();
+
+  async function boot() {
+    if (booting) return booting;
+    booting = (async () => {
+      try { localStorage.setItem("kv-dash-tab", "review"); } catch (e) {}
+      sim = await KVSim.boot({ base: "app/vault/", host: $("#sim"), side: false });
+      tutor = KVTutor(sim);
+      $("#simLoading").classList.add("is-done");
+      buildShowcase();
+      fit();
+    })().catch((e) => { console.error(e); $("#simLoading").textContent = "The demo could not load in this browser."; });
+    return booting;
+  }
 
   function show(i) {
-    if (i === cur) return; cur = i; const s = STEPS[i]; const id = ++run;
-    tree.innerHTML = TREE.map(([k, t, key]) => k === "d" ? `<div class="d">${t === "·" ? "" : "▾ " + t}</div>` : `<div class="f${key === s.file ? " hl" : ""}">${t}</div>`).join("");
-    $("#winPath").textContent = s.path;
-    pane.innerHTML = s.pane(); pane.scrollTop = 0;
-    termEl.innerHTML = "";
-    if (s.term === "review") reviewTerm(id); else play(s.term, id);
+    want = i;
     document.querySelectorAll(".step").forEach((el, j) => el.classList.toggle("on", j === i));
     bars.querySelectorAll("i").forEach((b, j) => { b.className = j < i ? "done" : j === i ? "on" : ""; });
-    $("#stepCount").textContent = `Step ${String(i + 1).padStart(2, "0")} / ${String(STEPS.length).padStart(2, "0")}`;
-    $("#cap").innerHTML = `<p class="eyebrow"><span class="num">${String(i + 1).padStart(2, "0")} /</span> ${s.tag}</p><h3>${s.h}</h3><p>${s.p}</p>`;
+    $("#stepCount").textContent = `Step ${String(i + 1).padStart(2, "0")} / ${STEPS.length}`;
+    const s = STEPS[i];
+    $("#cap").innerHTML = `${s.part ? `<p class="part">${s.part}</p>` : ""}<p class="eyebrow"><span class="num">${String(i + 1).padStart(2, "0")} /</span> ${s.tag}</p><h3>${s.h}</h3>${s.p}`;
     $("#prev").disabled = i === 0; $("#next").disabled = i === STEPS.length - 1;
+    // one scene change at a time; a newer step wins, and nothing changes under a running tutor command
+    going = going.then(async () => {
+      await boot(); if (!sim || want !== i || cur === i) return;
+      if (tutor.busy()) return;
+      cur = i;
+      document.querySelectorAll(".kv-pack-overlay").forEach((x) => x.remove());
+      try { await s.go(); } catch (e) { console.error(e); }
+      tutor.suggest(s.cmd);
+      $("#winPath").textContent = "Demo vault · " + (sim.leaf.view.file ? sim.leaf.view.file.basename : "Obsidian");
+    });
   }
-
-  // interactions inside the pane (delegated, so re-renders keep working)
-  pane.addEventListener("click", e => {
-    const node = e.target.closest("[data-node]");
-    if (node) { state.node = node.dataset.node; pane.innerHTML = graph(); return; }
-    if (e.target.id === "estGo") {
-      state.est = +$("#estR").value; pane.innerHTML = dailies();
-      line("ok", `Magnitidal · ${estScore(state.est)}`); return;
-    }
-    const pb = e.target.closest("#pmc button");
-    if (pb && !state.pocket) {
-      state.pocket = true;
-      pane.querySelectorAll("#pmc button").forEach(b => { b.disabled = true; if (b.dataset.o === "Logistic") b.classList.add("right"); else if (b === pb) b.classList.add("wrong"); });
-      line(pb.dataset.o === "Logistic" ? "ok" : "acc", pb.dataset.o === "Logistic" ? "Right. Saved to today's answers file." : "Not quite: the logistic curve levels off at K.");
-      return;
-    }
-    if (e.target.id === "build") {
-      const id = run; state.built = false;
-      $("#buildMsg").textContent = "building…";
-      play([["mut", "Introduction.md → sections/01-introduction.typ"], ["mut", "Methods.md → sections/02-methods.typ"], ["mut", "Results.md → sections/03-results.typ"], ["mut", "Discussion.md → sections/04-discussion.typ"], ["prompt", "typst compile main.typ"], ["ok", "main.pdf · 18 pages · opened in a new tab"]], id)
-        .then(() => { if (id === run) { state.built = true; const m = $("#buildMsg"); if (m) m.textContent = "main.pdf · 18 pages"; const b = $("#build"); if (b) b.textContent = "Build again"; } });
-    }
+  // buttons inside a step run the tutor
+  document.addEventListener("click", async (e) => {
+    const b = e.target.closest("[data-run]"); if (!b) return;
+    await boot(); if (!tutor || tutor.busy()) return;
+    if (matchMedia("(min-width: 901px)").matches) $("#win").scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "nearest" });
+    tutor.run(b.dataset.run);
   });
-  pane.addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && e.target.dataset.node) { e.preventDefault(); e.target.dispatchEvent(new MouseEvent("click", { bubbles: true })); } });
-  pane.addEventListener("input", e => { if (e.target.id === "estR") $("#estV").textContent = e.target.value + "%"; });
+  $("#reset").addEventListener("click", () => location.reload());
 
-  // scrolling drives the steps on wide screens; buttons scroll to the step (or just switch on narrow screens)
   const wide = () => matchMedia("(min-width: 901px)").matches;
-  const go = i => {
+  const go = (i) => {
     i = Math.max(0, Math.min(STEPS.length - 1, i));
     if (wide()) stepsEl.children[i].scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
     show(i);
   };
-  $("#prev").addEventListener("click", () => go(cur - 1));
-  $("#next").addEventListener("click", () => go(cur + 1));
-  bars.addEventListener("click", e => { const b = e.target.closest("i"); if (b) go(+b.dataset.i); });
-
-  const io = new IntersectionObserver(entries => {
+  $("#prev").addEventListener("click", () => go(want - 1));
+  $("#next").addEventListener("click", () => go(want + 1));
+  bars.addEventListener("click", (e) => { const b = e.target.closest("i"); if (b) go(+b.dataset.i); });
+  const io = new IntersectionObserver((entries) => {
     if (!wide()) return;
-    entries.forEach(en => { if (en.isIntersecting) show(+en.target.dataset.i); });
+    entries.forEach((en) => { if (en.isIntersecting) show(+en.target.dataset.i); });
   }, { rootMargin: "-45% 0px -45% 0px" });
-  stepsEl.querySelectorAll(".step").forEach(el => io.observe(el));
+  stepsEl.querySelectorAll(".step").forEach((el) => io.observe(el));
   show(0);
+  // load the demo once the page is idle (or as soon as the cards or the tour come near)
+  const near = new IntersectionObserver((en) => { if (en.some((x) => x.isIntersecting)) { near.disconnect(); boot(); } }, { rootMargin: "600px" });
+  near.observe($("#cards")); near.observe($("#tour"));
+  setTimeout(() => (window.requestIdleCallback || setTimeout)(() => boot()), 1500);
+
+  // ------------------------------------------------------------ the card showcase: real cards, decorated by the plugin
+  function buildShowcase() {
+    const box = $("#showcase"); if (!box || !window.kvt) return;
+    const items = [
+      ["pack", "Sealed", "a processed lecture"],
+      ["normal", "New", "fresh from a pack", "Surplus production", null, "Population Ecology"],
+      ["reviewed", "Reviewed", "points and a sheen", "Carrying capacity", 11, "Introduction to Ecology"],
+      ["starred", "Starred", "holo foil", "Trophic cascade", 14, "Introduction to Ecology"],
+      ["frontier", "Frontier", "a foil rim, via /edge", "Metapopulation", 8, "Population Ecology"],
+      ["less", "Less interesting", "a worn seal", "Succession", 6, "Introduction to Ecology"],
+      ["ignored", "Ignored", "out of reviews", "Osmoregulation", null, "Animal Physiology"],
+    ];
+    box.innerHTML = "";
+    for (const [state, label, sub, title, pts, course] of items) {
+      const fig = document.createElement("figure");
+      if (state === "pack") { fig.innerHTML = `<img class="pack" src="assets/pack.png" alt="A sealed card pack" width="150" height="214">`; }
+      else {
+        const c = document.createElement("div"); c.className = "kv-note-card";
+        c.innerHTML = `<div class="kv-note-card-top"><div class="kv-note-card-meta">${state === "ignored" ? "B.Sc." : "M.Sc."}</div></div><div class="kv-note-card-title">${esc(title)}</div>${pts != null ? `<div class="kv-note-card-pts">${pts}</div>` : ""}<div class="kv-note-card-courses">${esc(course)}</div>`;
+        window.kvt.decorate(c, title, state, c.querySelector(".kv-note-card-top"));
+        fig.appendChild(c);
+      }
+      fig.insertAdjacentHTML("beforeend", `<figcaption><b>${label}</b>${sub}</figcaption>`);
+      box.appendChild(fig);
+    }
+  }
 
   // ------------------------------------------------------------ counters
   const cio = new IntersectionObserver(entries => entries.forEach(en => {

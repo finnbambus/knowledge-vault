@@ -1,0 +1,147 @@
+/* The demo window: Obsidian's default dark theme variables (the plugin and dashboard style themselves with these)
+   and a minimal workspace: ribbon, file tree, one pane in reading view. */
+.sim-root {
+  --accent-h: 14; --accent-s: 100%; --accent-l: 62%;
+  --interactive-accent: hsl(var(--accent-h), var(--accent-s), var(--accent-l));
+  --interactive-accent-hover: hsl(var(--accent-h), var(--accent-s), 68%);
+  --text-accent: hsl(var(--accent-h), var(--accent-s), 70%);
+  --text-on-accent: #fff;
+  --background-primary: #1e1e1e; --background-primary-alt: #242424;
+  --background-secondary: #262626; --background-secondary-alt: #363636;
+  --background-modifier-border: #363636; --background-modifier-border-hover: #474747; --background-modifier-border-focus: #555;
+  --background-modifier-hover: rgba(255,255,255,.075); --background-modifier-active-hover: rgba(255,255,255,.1);
+  --background-modifier-form-field: #2a2a2a; --background-modifier-error: #fb464c; --background-modifier-success: #44cf6e;
+  --background-modifier-cover: rgba(10,10,10,.6);
+  --text-normal: #dadada; --text-muted: #b3b3b3; --text-faint: #7a7a7a; --text-error: #fb464c; --text-highlight-bg: rgba(255,208,0,.4);
+  --color-red: #fb464c; --color-orange: #e9973f; --color-yellow: #e0de71; --color-green: #44cf6e; --color-cyan: #53dfdd; --color-blue: #027aff; --color-purple: #a882ff; --color-pink: #fa99cd;
+  --color-base-00: #1e1e1e; --color-base-10: #242424; --color-base-20: #262626; --color-base-25: #2a2a2a; --color-base-30: #363636; --color-base-50: #666; --color-base-70: #bababa; --color-base-100: #dadada;
+  --font-interface: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  --font-text: var(--font-interface); --font-monospace: "JetBrains Mono", ui-monospace, Menlo, monospace;
+  --font-ui-smaller: 11px; --font-ui-small: 12px; --font-ui-medium: 14px; --font-ui-large: 18px; --font-text-size: 15px;
+  --radius-s: 4px; --radius-m: 8px; --radius-l: 12px; --radius-xl: 16px;
+  --shadow-s: 0 1px 2px rgba(0,0,0,.3); --shadow-l: 0 8px 30px rgba(0,0,0,.45);
+  --file-line-width: 700px; --icon-size: 16px; --line-height-normal: 1.5;
+  --h1-size: 1.6em; --h2-size: 1.3em; --h3-size: 1.15em;
+  position: relative; display: grid; grid-template-columns: 40px var(--sim-side, 200px) minmax(0, 1fr) var(--sim-right, 0px); height: 100%; min-height: 0;
+  background: var(--background-primary); color: var(--text-normal); font-family: var(--font-interface); font-size: var(--font-ui-medium);
+  transform: translateZ(0); /* fixed overlays (card packs, toasts) stay inside the window */
+  overflow: hidden; text-align: left; line-height: 1.5;
+}
+.sim-root *, .sim-root *::before, .sim-root *::after { box-sizing: border-box; }
+.sim-ribbon { background: var(--background-secondary); border-right: 1px solid var(--background-modifier-border); display: flex; flex-direction: column; align-items: center; gap: 6px; padding-top: 10px; }
+.sim-ribbon .side-dock-ribbon-action { width: 26px; height: 26px; border-radius: 6px; display: grid; place-items: center; color: var(--text-muted); cursor: pointer; }
+.sim-ribbon .side-dock-ribbon-action::before { content: "▦"; font-size: 14px; }
+.sim-ribbon .side-dock-ribbon-action:hover { background: var(--background-modifier-hover); }
+.sim-root.is-side-closed { --sim-side: 0px; }
+.sim-root.is-side-closed .sim-side { visibility: hidden; padding: 0; }
+.sim-ribbon-btn { width: 26px; height: 26px; border-radius: 6px; display: grid; place-items: center; color: var(--text-muted); cursor: pointer; }
+.sim-ribbon-btn:hover { background: var(--background-modifier-hover); }
+.sim-side-toggle::before { content: ""; width: 14px; height: 12px; border: 1.5px solid currentColor; border-radius: 3px; box-shadow: inset 4px 0 0 -2.5px currentColor; }
+.sim-right { background: var(--background-secondary); border-left: 1px solid var(--background-modifier-border); min-width: 0; min-height: 0; overflow: hidden; }
+.sim-side { background: var(--background-secondary); border-right: 1px solid var(--background-modifier-border); overflow: auto; font-size: 13px; padding: 8px 6px 20px; }
+.sim-side-head { font-weight: 600; color: var(--text-muted); padding: 4px 8px 8px; font-size: 12px; }
+.sim-tree-folder, .sim-tree-file { padding: 3px 8px 3px calc(8px + var(--d) * 14px); border-radius: 5px; cursor: pointer; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sim-tree-folder:hover, .sim-tree-file:hover { background: var(--background-modifier-hover); color: var(--text-normal); }
+.sim-tree-file.is-active { background: var(--background-modifier-active-hover); color: var(--text-normal); }
+.sim-caret { display: inline-block; width: 12px; transition: transform .15s; }
+.sim-tree-folder.is-open .sim-caret { transform: rotate(90deg); }
+.sim-main { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+.sim-tabs { height: 34px; flex: none; background: var(--background-secondary); border-bottom: 1px solid var(--background-modifier-border); display: flex; align-items: flex-end; padding: 0 8px; }
+.sim-tab { background: var(--background-primary); border: 1px solid var(--background-modifier-border); border-bottom: 0; border-radius: 8px 8px 0 0; padding: 5px 14px; font-size: 12.5px; max-width: 240px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-bottom: -1px; }
+.sim-leaf { flex: 1; min-height: 0; position: relative; }
+.sim-leaf .workspace-leaf-content { position: absolute; inset: 0; display: flex; flex-direction: column; }
+.sim-leaf .view-header { display: none; }
+.sim-leaf .view-content { flex: 1; min-height: 0; position: relative; }
+.sim-leaf .markdown-reading-view { position: absolute; inset: 0; }
+.sim-leaf .markdown-preview-view { height: 100%; overflow: auto; padding: 24px 32px 60px; font-size: var(--font-text-size); }
+.sim-leaf .markdown-preview-sizer { max-width: var(--file-line-width); margin: 0 auto; }
+.sim-leaf .inline-title { font-size: 1.9em; font-weight: 700; letter-spacing: -.02em; margin: 6px 0 14px; }
+.sim-root h1, .sim-root h2, .sim-root h3, .sim-root h4 { line-height: 1.25; }
+.sim-root .markdown-rendered h1 { font-size: var(--h1-size); } .sim-root .markdown-rendered h2 { font-size: var(--h2-size); } .sim-root .markdown-rendered h3 { font-size: var(--h3-size); }
+.sim-root a { color: var(--text-accent); text-decoration: none; }
+.sim-root .internal-link { cursor: pointer; }
+.sim-root code { font-family: var(--font-monospace); font-size: .88em; background: var(--background-primary-alt); padding: 1px 5px; border-radius: 4px; }
+.sim-root table { border-collapse: collapse; } .sim-root th, .sim-root td { border: 1px solid var(--background-modifier-border); padding: 4px 10px; }
+.sim-root .callout { border-radius: 8px; padding: 10px 14px; background: rgba(2,122,255,.08); border-left: 3px solid var(--color-blue); }
+.sim-root .callout-title { font-weight: 600; margin-bottom: 4px; }
+.sim-root button { font-family: inherit; font-size: var(--font-ui-small); color: var(--text-normal); background: var(--background-modifier-form-field); border: 1px solid var(--background-modifier-border); border-radius: var(--radius-s); padding: 4px 12px; cursor: pointer; line-height: 1.4; }
+.sim-root button:hover { background: var(--background-modifier-hover); }
+.sim-root button.mod-cta { background: var(--interactive-accent); color: var(--text-on-accent); border: 0; }
+.sim-root input[type=text], .sim-root input[type=search], .sim-root input:not([type]), .sim-root textarea, .sim-root select { font-family: inherit; font-size: var(--font-ui-small); color: var(--text-normal); background: var(--background-modifier-form-field); border: 1px solid var(--background-modifier-border); border-radius: var(--radius-s); padding: 4px 8px; }
+.sim-root input[type=checkbox] { accent-color: var(--interactive-accent); }
+.sim-root .clickable-icon { cursor: pointer; }
+.sim-overlays { position: absolute; inset: 0; pointer-events: none; z-index: 50; }
+.sim-overlays > * { pointer-events: auto; }
+.sim-notices { position: absolute; top: 44px; right: 14px; display: flex; flex-direction: column; gap: 8px; pointer-events: none; }
+.sim-notices .notice { background: var(--background-secondary-alt); color: var(--text-normal); border-radius: 8px; padding: 8px 14px; font-size: 13px; box-shadow: var(--shadow-l); max-width: 320px; }
+.sim-root .modal-container { position: absolute; inset: 0; background: var(--background-modifier-cover); display: grid; place-items: center; }
+.sim-root .modal { background: var(--background-primary); border: 1px solid var(--background-modifier-border); border-radius: 12px; padding: 20px; max-width: 90%; max-height: 90%; overflow: auto; }
+.sim-root .menu { position: absolute; background: var(--background-secondary); border: 1px solid var(--background-modifier-border); border-radius: 8px; padding: 4px; box-shadow: var(--shadow-l); min-width: 160px; font-size: 13px; }
+.sim-root .menu-item { padding: 5px 10px; border-radius: 5px; cursor: pointer; } .sim-root .menu-item:hover { background: var(--background-modifier-hover); }
+.sim-root .dataview-error { color: var(--text-error); font-size: 11px; white-space: pre-wrap; }
+.sim-root ::-webkit-scrollbar { width: 8px; height: 8px; } .sim-root ::-webkit-scrollbar-thumb { background: #3a3a3a; border-radius: 4px; }
+/* the plugin sets its tokens on body, from Obsidian's variables: set them again here, where the theme lives */
+.sim-root, .kv-theme {
+  --kvt-accent: var(--interactive-accent);
+  --kvt-ramp-100: var(--kvt-accent);
+  --kvt-ramp-68: color-mix(in srgb, var(--kvt-accent) 68%, var(--text-muted));
+  --kvt-ramp-40: color-mix(in srgb, var(--kvt-accent) 40%, var(--text-muted));
+  --kvt-ramp-16: color-mix(in srgb, var(--kvt-accent) 16%, var(--text-faint));
+}
+
+/* ---- the Claude Code pane (claude-sidebar) */
+.cc { display: flex; flex-direction: column; height: 100%; background: #141413; font-family: var(--font-monospace); font-size: 12px; line-height: 1.55; color: #e6e2d8; }
+.cc-head { display: flex; gap: 10px; align-items: center; margin: 10px; padding: 8px 12px; border: 1px solid #d9775766; border-radius: 8px; font-size: 11.5px; }
+.cc-star { color: #d97757; font-size: 18px; }
+.cc-dim { color: #8d897f; }
+.cc-log { flex: 1; min-height: 0; overflow: auto; padding: 4px 12px 12px; display: flex; flex-direction: column; gap: 8px; }
+.cc-line { animation: cc-in .25s ease both; overflow-wrap: anywhere; }
+@keyframes cc-in { from { opacity: 0; transform: translateY(3px); } }
+.cc-user { background: #2a2a28; border-radius: 6px; padding: 4px 8px; color: #fff; }
+.cc-user::before { content: "> "; color: #8d897f; }
+.cc-say b { color: #fff; } .cc-say code, .cc-tool code { background: #2a2a28; padding: 0 4px; border-radius: 3px; color: #e8a27f; font-size: 1em; }
+.cc-tool b { color: #8fd3a6; font-weight: 600; }
+.cc-arg { color: #a9a599; }
+.cc-out { color: #a9a599; padding-left: 12px; }
+.cc-think { color: #d97757; }
+.cc-spin { display: inline-block; animation: kvt-spin 2s linear infinite; }
+.cc-ask { border: 1px solid #3a3935; border-radius: 8px; padding: 8px; display: flex; flex-direction: column; gap: 4px; }
+.cc-q { margin-bottom: 4px; } .cc-q b { color: #fff; }
+.cc .cc-opt { text-align: left; background: transparent; border: 0; border-radius: 5px; padding: 3px 6px; color: #e6e2d8; font-family: inherit; font-size: inherit; line-height: 1.45; }
+.cc .cc-opt:hover:not(:disabled) { background: #2a2a28; color: #fff; }
+.cc .cc-opt:hover:not(:disabled) .cc-n::before { content: "❯ "; color: #d97757; }
+.cc .cc-opt:disabled { cursor: default; opacity: .45; }
+.cc .cc-opt.is-picked { opacity: 1; color: #d97757; }
+.cc-n { color: #8d897f; }
+.cc-input { display: flex; align-items: center; gap: 8px; margin: 10px; padding: 6px 6px 6px 10px; border: 1px solid #3a3935; border-radius: 8px; }
+.cc-input.is-suggest { border-color: #d97757; box-shadow: 0 0 0 3px #d9775722; }
+.cc-caret { color: #8d897f; }
+.cc-input input { flex: 1; min-width: 0; background: transparent !important; border: 0 !important; color: #fff !important; font-family: inherit !important; font-size: 12px !important; padding: 2px 0 !important; outline: none; }
+.cc .cc-run { background: #d97757; color: #141413; border: 0; border-radius: 6px; font-family: inherit; font-size: 11px; font-weight: 600; padding: 3px 10px; }
+.cc.is-busy .cc-run { opacity: .4; }
+
+/* the same theme outside the window (the card showcase on the page) */
+.kv-theme {
+  --accent-h: 14; --accent-s: 100%; --accent-l: 62%;
+  --interactive-accent: hsl(var(--accent-h), var(--accent-s), var(--accent-l));
+  --interactive-accent-hover: hsl(var(--accent-h), var(--accent-s), 68%);
+  --text-accent: hsl(var(--accent-h), var(--accent-s), 70%);
+  --text-on-accent: #fff;
+  --background-primary: #1e1e1e; --background-primary-alt: #242424;
+  --background-secondary: #262626; --background-secondary-alt: #363636;
+  --background-modifier-border: #363636; --background-modifier-border-hover: #474747; --background-modifier-border-focus: #555;
+  --background-modifier-hover: rgba(255,255,255,.075); --background-modifier-active-hover: rgba(255,255,255,.1);
+  --background-modifier-form-field: #2a2a2a; --background-modifier-error: #fb464c; --background-modifier-success: #44cf6e;
+  --background-modifier-cover: rgba(10,10,10,.6);
+  --text-normal: #dadada; --text-muted: #b3b3b3; --text-faint: #7a7a7a; --text-error: #fb464c; --text-highlight-bg: rgba(255,208,0,.4);
+  --color-red: #fb464c; --color-orange: #e9973f; --color-yellow: #e0de71; --color-green: #44cf6e; --color-cyan: #53dfdd; --color-blue: #027aff; --color-purple: #a882ff; --color-pink: #fa99cd;
+  --color-base-00: #1e1e1e; --color-base-10: #242424; --color-base-20: #262626; --color-base-25: #2a2a2a; --color-base-30: #363636; --color-base-50: #666; --color-base-70: #bababa; --color-base-100: #dadada;
+  --font-interface: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  --font-text: var(--font-interface); --font-monospace: "JetBrains Mono", ui-monospace, Menlo, monospace;
+  --font-ui-smaller: 11px; --font-ui-small: 12px; --font-ui-medium: 14px; --font-ui-large: 18px; --font-text-size: 15px;
+  --radius-s: 4px; --radius-m: 8px; --radius-l: 12px; --radius-xl: 16px;
+  --shadow-s: 0 1px 2px rgba(0,0,0,.3); --shadow-l: 0 8px 30px rgba(0,0,0,.45);
+  --file-line-width: 700px; --icon-size: 16px; --line-height-normal: 1.5;
+  --h1-size: 1.6em; --h2-size: 1.3em; --h3-size: 1.15em;
+  color: var(--text-normal); font-family: var(--font-interface);
+}

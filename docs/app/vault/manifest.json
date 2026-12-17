@@ -1,0 +1,664 @@
+{
+"files": {
+".obsidian/app.json": {
+"url": "dot-obsidian/app.json",
+"text": true,
+"size": 3
+},
+".obsidian/appearance.json": {
+"url": "dot-obsidian/appearance.json",
+"text": true,
+"size": 53
+},
+".obsidian/community-plugins.json": {
+"url": "dot-obsidian/community-plugins.json",
+"text": true,
+"size": 17
+},
+".obsidian/plugins/kv-tools/main.js": {
+"url": "dot-obsidian/plugins/kv-tools/main.js",
+"text": true,
+"size": 119311
+},
+".obsidian/plugins/kv-tools/manifest.json": {
+"url": "dot-obsidian/plugins/kv-tools/manifest.json",
+"text": true,
+"size": 283
+},
+".obsidian/plugins/kv-tools/styles.css": {
+"url": "dot-obsidian/plugins/kv-tools/styles.css",
+"text": true,
+"size": 59179
+},
+".obsidian/snippets/kv-dashboard.css": {
+"url": "dot-obsidian/snippets/kv-dashboard.css",
+"text": true,
+"size": 304803
+},
+"Dailies/Catfishing.md": {
+"url": "Dailies/Catfishing.md",
+"text": true,
+"size": 97
+},
+"Dailies/Driftle.md": {
+"url": "Dailies/Driftle.md",
+"text": true,
+"size": 94
+},
+"Dailies/Linkle.md": {
+"url": "Dailies/Linkle.md",
+"text": true,
+"size": 93
+},
+"Dailies/Magnitidal.md": {
+"url": "Dailies/Magnitidal.md",
+"text": true,
+"size": 97
+},
+"Dailies/Speedrun.md": {
+"url": "Dailies/Speedrun.md",
+"text": true,
+"size": 95
+},
+"Dashboard.md": {
+"url": "Dashboard.md",
+"text": true,
+"size": 93
+},
+"Degrees/B.Sc. Biology/B.Sc. Biology.md": {
+"url": "Degrees/B.Sc. Biology/B.Sc. Biology.md",
+"text": true,
+"size": 37
+},
+"Degrees/B.Sc. Biology/Semester 1 (WS 2022-23)/Introduction to Ecology/Introduction to Ecology L02 - Populations.md": {
+"url": "Degrees/B.Sc. Biology/Semester 1 (WS 2022-23)/Introduction to Ecology/Introduction to Ecology L02 - Populations.md",
+"text": true,
+"size": 680
+},
+"Degrees/B.Sc. Biology/Semester 1 (WS 2022-23)/Introduction to Ecology/Introduction to Ecology L05 - Species interactions.md": {
+"url": "Degrees/B.Sc. Biology/Semester 1 (WS 2022-23)/Introduction to Ecology/Introduction to Ecology L05 - Species interactions.md",
+"text": true,
+"size": 727
+},
+"Degrees/B.Sc. Biology/Semester 1 (WS 2022-23)/Introduction to Ecology/Introduction to Ecology L09 - Ecosystems.md": {
+"url": "Degrees/B.Sc. Biology/Semester 1 (WS 2022-23)/Introduction to Ecology/Introduction to Ecology L09 - Ecosystems.md",
+"text": true,
+"size": 740
+},
+"Degrees/B.Sc. Biology/Semester 1 (WS 2022-23)/Introduction to Ecology/Introduction to Ecology.md": {
+"url": "Degrees/B.Sc. Biology/Semester 1 (WS 2022-23)/Introduction to Ecology/Introduction to Ecology.md",
+"text": true,
+"size": 488
+},
+"Degrees/B.Sc. Biology/Semester 2 (SS 2023)/Evolutionary Biology/Evolutionary Biology L01 - Selection.md": {
+"url": "Degrees/B.Sc. Biology/Semester 2 (SS 2023)/Evolutionary Biology/Evolutionary Biology L01 - Selection.md",
+"text": true,
+"size": 699
+},
+"Degrees/B.Sc. Biology/Semester 2 (SS 2023)/Evolutionary Biology/Evolutionary Biology L04 - Population genetics.md": {
+"url": "Degrees/B.Sc. Biology/Semester 2 (SS 2023)/Evolutionary Biology/Evolutionary Biology L04 - Population genetics.md",
+"text": true,
+"size": 825
+},
+"Degrees/B.Sc. Biology/Semester 2 (SS 2023)/Evolutionary Biology/Evolutionary Biology L08 - Social behaviour.md": {
+"url": "Degrees/B.Sc. Biology/Semester 2 (SS 2023)/Evolutionary Biology/Evolutionary Biology L08 - Social behaviour.md",
+"text": true,
+"size": 512
+},
+"Degrees/B.Sc. Biology/Semester 2 (SS 2023)/Evolutionary Biology/Evolutionary Biology.md": {
+"url": "Degrees/B.Sc. Biology/Semester 2 (SS 2023)/Evolutionary Biology/Evolutionary Biology.md",
+"text": true,
+"size": 490
+},
+"Degrees/B.Sc. Biology/Semester 3 (WS 2023-24)/Biostatistics/Biostatistics L03 - Likelihood.md": {
+"url": "Degrees/B.Sc. Biology/Semester 3 (WS 2023-24)/Biostatistics/Biostatistics L03 - Likelihood.md",
+"text": true,
+"size": 551
+},
+"Degrees/B.Sc. Biology/Semester 3 (WS 2023-24)/Biostatistics/Biostatistics L06 - Linear models.md": {
+"url": "Degrees/B.Sc. Biology/Semester 3 (WS 2023-24)/Biostatistics/Biostatistics L06 - Linear models.md",
+"text": true,
+"size": 667
+},
+"Degrees/B.Sc. Biology/Semester 3 (WS 2023-24)/Biostatistics/Biostatistics L10 - Field methods.md": {
+"url": "Degrees/B.Sc. Biology/Semester 3 (WS 2023-24)/Biostatistics/Biostatistics L10 - Field methods.md",
+"text": true,
+"size": 538
+},
+"Degrees/B.Sc. Biology/Semester 3 (WS 2023-24)/Biostatistics/Biostatistics.md": {
+"url": "Degrees/B.Sc. Biology/Semester 3 (WS 2023-24)/Biostatistics/Biostatistics.md",
+"text": true,
+"size": 405
+},
+"Degrees/B.Sc. Biology/Semester 4 (SS 2024)/Animal Physiology/Animal Physiology L02 - Energy.md": {
+"url": "Degrees/B.Sc. Biology/Semester 4 (SS 2024)/Animal Physiology/Animal Physiology L02 - Energy.md",
+"text": true,
+"size": 655
+},
+"Degrees/B.Sc. Biology/Semester 4 (SS 2024)/Animal Physiology/Animal Physiology L05 - Heat.md": {
+"url": "Degrees/B.Sc. Biology/Semester 4 (SS 2024)/Animal Physiology/Animal Physiology L05 - Heat.md",
+"text": true,
+"size": 533
+},
+"Degrees/B.Sc. Biology/Semester 4 (SS 2024)/Animal Physiology/Animal Physiology L07 - Water and salt.md": {
+"url": "Degrees/B.Sc. Biology/Semester 4 (SS 2024)/Animal Physiology/Animal Physiology L07 - Water and salt.md",
+"text": true,
+"size": 538
+},
+"Degrees/B.Sc. Biology/Semester 4 (SS 2024)/Animal Physiology/Animal Physiology.md": {
+"url": "Degrees/B.Sc. Biology/Semester 4 (SS 2024)/Animal Physiology/Animal Physiology.md",
+"text": true,
+"size": 410
+},
+"Degrees/M.Sc. Ecology/M.Sc. Ecology.md": {
+"url": "Degrees/M.Sc. Ecology/M.Sc. Ecology.md",
+"text": true,
+"size": 37
+},
+"Degrees/M.Sc. Ecology/Semester 1 (WS 2025-26)/Community Ecology/Community Ecology L02 - Competition.md": {
+"url": "Degrees/M.Sc. Ecology/Semester 1 (WS 2025-26)/Community Ecology/Community Ecology L02 - Competition.md",
+"text": true,
+"size": 701
+},
+"Degrees/M.Sc. Ecology/Semester 1 (WS 2025-26)/Community Ecology/Community Ecology L05 - Islands.md": {
+"url": "Degrees/M.Sc. Ecology/Semester 1 (WS 2025-26)/Community Ecology/Community Ecology L05 - Islands.md",
+"text": true,
+"size": 644
+},
+"Degrees/M.Sc. Ecology/Semester 1 (WS 2025-26)/Community Ecology/Community Ecology L08 - Diversity.md": {
+"url": "Degrees/M.Sc. Ecology/Semester 1 (WS 2025-26)/Community Ecology/Community Ecology L08 - Diversity.md",
+"text": true,
+"size": 499
+},
+"Degrees/M.Sc. Ecology/Semester 1 (WS 2025-26)/Community Ecology/Community Ecology.md": {
+"url": "Degrees/M.Sc. Ecology/Semester 1 (WS 2025-26)/Community Ecology/Community Ecology.md",
+"text": true,
+"size": 484
+},
+"Degrees/M.Sc. Ecology/Semester 2 (SS 2026)/Statistical Modelling/Statistical Modelling L02 - Model choice.md": {
+"url": "Degrees/M.Sc. Ecology/Semester 2 (SS 2026)/Statistical Modelling/Statistical Modelling L02 - Model choice.md",
+"text": true,
+"size": 514
+},
+"Degrees/M.Sc. Ecology/Semester 2 (SS 2026)/Statistical Modelling/Statistical Modelling L04 - Curves.md": {
+"url": "Degrees/M.Sc. Ecology/Semester 2 (SS 2026)/Statistical Modelling/Statistical Modelling L04 - Curves.md",
+"text": true,
+"size": 508
+},
+"Degrees/M.Sc. Ecology/Semester 2 (SS 2026)/Statistical Modelling/Statistical Modelling.md": {
+"url": "Degrees/M.Sc. Ecology/Semester 2 (SS 2026)/Statistical Modelling/Statistical Modelling.md",
+"text": true,
+"size": 393
+},
+"Degrees/M.Sc. Ecology/Semester 3 (WS 2026-27)/Conservation Biology/Conservation Biology L02 - Small populations.md": {
+"url": "Degrees/M.Sc. Ecology/Semester 3 (WS 2026-27)/Conservation Biology/Conservation Biology L02 - Small populations.md",
+"text": true,
+"size": 546
+},
+"Degrees/M.Sc. Ecology/Semester 3 (WS 2026-27)/Conservation Biology/Conservation Biology L04 - Landscapes.md": {
+"url": "Degrees/M.Sc. Ecology/Semester 3 (WS 2026-27)/Conservation Biology/Conservation Biology L04 - Landscapes.md",
+"text": true,
+"size": 517
+},
+"Degrees/M.Sc. Ecology/Semester 3 (WS 2026-27)/Conservation Biology/Conservation Biology L05 - Protected areas.md": {
+"url": "Degrees/M.Sc. Ecology/Semester 3 (WS 2026-27)/Conservation Biology/Conservation Biology L05 - Protected areas.md",
+"text": true,
+"size": 481
+},
+"Degrees/M.Sc. Ecology/Semester 3 (WS 2026-27)/Conservation Biology/Conservation Biology.md": {
+"url": "Degrees/M.Sc. Ecology/Semester 3 (WS 2026-27)/Conservation Biology/Conservation Biology.md",
+"text": true,
+"size": 452
+},
+"Degrees/M.Sc. Ecology/Semester 3 (WS 2026-27)/Population Ecology/Population Ecology L03 - Life tables.md": {
+"url": "Degrees/M.Sc. Ecology/Semester 3 (WS 2026-27)/Population Ecology/Population Ecology L03 - Life tables.md",
+"text": true,
+"size": 535
+},
+"Degrees/M.Sc. Ecology/Semester 3 (WS 2026-27)/Population Ecology/Population Ecology L05 - Metapopulations.md": {
+"url": "Degrees/M.Sc. Ecology/Semester 3 (WS 2026-27)/Population Ecology/Population Ecology L05 - Metapopulations.md",
+"text": true,
+"size": 660
+},
+"Degrees/M.Sc. Ecology/Semester 3 (WS 2026-27)/Population Ecology/Population Ecology L06 - Predators and prey.md": {
+"url": "Degrees/M.Sc. Ecology/Semester 3 (WS 2026-27)/Population Ecology/Population Ecology L06 - Predators and prey.md",
+"text": true,
+"size": 667
+},
+"Degrees/M.Sc. Ecology/Semester 3 (WS 2026-27)/Population Ecology/Population Ecology L07 - Density dependence.md": {
+"url": "Degrees/M.Sc. Ecology/Semester 3 (WS 2026-27)/Population Ecology/Population Ecology L07 - Density dependence.md",
+"text": true,
+"size": 844
+},
+"Degrees/M.Sc. Ecology/Semester 3 (WS 2026-27)/Population Ecology/Population Ecology L08 - Harvesting.md": {
+"url": "Degrees/M.Sc. Ecology/Semester 3 (WS 2026-27)/Population Ecology/Population Ecology L08 - Harvesting.md",
+"text": true,
+"size": 568
+},
+"Degrees/M.Sc. Ecology/Semester 3 (WS 2026-27)/Population Ecology/Population Ecology.md": {
+"url": "Degrees/M.Sc. Ecology/Semester 3 (WS 2026-27)/Population Ecology/Population Ecology.md",
+"text": true,
+"size": 760
+},
+"Degrees/M.Sc. Ecology/Thesis/Sections/Discussion.md": {
+"url": "Degrees/M.Sc. Ecology/Thesis/Sections/Discussion.md",
+"text": true,
+"size": 262
+},
+"Degrees/M.Sc. Ecology/Thesis/Sections/Introduction.md": {
+"url": "Degrees/M.Sc. Ecology/Thesis/Sections/Introduction.md",
+"text": true,
+"size": 415
+},
+"Degrees/M.Sc. Ecology/Thesis/Sections/Methods.md": {
+"url": "Degrees/M.Sc. Ecology/Thesis/Sections/Methods.md",
+"text": true,
+"size": 358
+},
+"Degrees/M.Sc. Ecology/Thesis/Sections/Results.md": {
+"url": "Degrees/M.Sc. Ecology/Thesis/Sections/Results.md",
+"text": true,
+"size": 260
+},
+"Degrees/M.Sc. Ecology/Thesis/Thesis.md": {
+"url": "Degrees/M.Sc. Ecology/Thesis/Thesis.md",
+"text": true,
+"size": 139
+},
+"Pocket.md": {
+"url": "Pocket.md",
+"text": true,
+"size": 476
+},
+"Sessions/{{d-11}} Review.md": {
+"url": "Sessions/{{d-11}} Review.md",
+"text": true,
+"size": 669
+},
+"Sessions/{{d-13}} Edge · Metapopulation.md": {
+"url": "Sessions/{{d-13}} Edge · Metapopulation.md",
+"text": true,
+"size": 455
+},
+"Sessions/{{d-15}} Review.md": {
+"url": "Sessions/{{d-15}} Review.md",
+"text": true,
+"size": 632
+},
+"Sessions/{{d-18}} Review.md": {
+"url": "Sessions/{{d-18}} Review.md",
+"text": true,
+"size": 652
+},
+"Sessions/{{d-1}} Review.md": {
+"url": "Sessions/{{d-1}} Review.md",
+"text": true,
+"size": 641
+},
+"Sessions/{{d-20}} Review.md": {
+"url": "Sessions/{{d-20}} Review.md",
+"text": true,
+"size": 605
+},
+"Sessions/{{d-23}} Deep dive · AIC model selection.md": {
+"url": "Sessions/{{d-23}} Deep dive · AIC model selection.md",
+"text": true,
+"size": 677
+},
+"Sessions/{{d-2}} Review.md": {
+"url": "Sessions/{{d-2}} Review.md",
+"text": true,
+"size": 735
+},
+"Sessions/{{d-3}} Deep dive · Trophic cascade.md": {
+"url": "Sessions/{{d-3}} Deep dive · Trophic cascade.md",
+"text": true,
+"size": 658
+},
+"Sessions/{{d-5}} Review.md": {
+"url": "Sessions/{{d-5}} Review.md",
+"text": true,
+"size": 641
+},
+"Sessions/{{d-6}} Exam prep · Population Ecology.md": {
+"url": "Sessions/{{d-6}} Exam prep · Population Ecology.md",
+"text": true,
+"size": 615
+},
+"Sessions/{{d-8}} Review.md": {
+"url": "Sessions/{{d-8}} Review.md",
+"text": true,
+"size": 668
+},
+"Sessions/{{d-9}} Recap.md": {
+"url": "Sessions/{{d-9}} Recap.md",
+"text": true,
+"size": 523
+},
+"Study.md": {
+"url": "Study.md",
+"text": true,
+"size": 94
+},
+"Topics/AIC model selection.md": {
+"url": "Topics/AIC model selection.md",
+"text": true,
+"size": 755
+},
+"Topics/Allee effect.md": {
+"url": "Topics/Allee effect.md",
+"text": true,
+"size": 762
+},
+"Topics/Biodiversity indices.md": {
+"url": "Topics/Biodiversity indices.md",
+"text": true,
+"size": 656
+},
+"Topics/Carrying capacity.md": {
+"url": "Topics/Carrying capacity.md",
+"text": true,
+"size": 874
+},
+"Topics/Competitive exclusion.md": {
+"url": "Topics/Competitive exclusion.md",
+"text": true,
+"size": 830
+},
+"Topics/Density dependence.md": {
+"url": "Topics/Density dependence.md",
+"text": true,
+"size": 787
+},
+"Topics/Ecological niche.md": {
+"url": "Topics/Ecological niche.md",
+"text": true,
+"size": 866
+},
+"Topics/Effective population size.md": {
+"url": "Topics/Effective population size.md",
+"text": true,
+"size": 772
+},
+"Topics/Exponential growth.md": {
+"url": "Topics/Exponential growth.md",
+"text": true,
+"size": 828
+},
+"Topics/Founder effect.md": {
+"url": "Topics/Founder effect.md",
+"text": true,
+"size": 793
+},
+"Topics/Generalized linear models.md": {
+"url": "Topics/Generalized linear models.md",
+"text": true,
+"size": 782
+},
+"Topics/Genetic drift.md": {
+"url": "Topics/Genetic drift.md",
+"text": true,
+"size": 890
+},
+"Topics/Habitat fragmentation.md": {
+"url": "Topics/Habitat fragmentation.md",
+"text": true,
+"size": 816
+},
+"Topics/Hardy–Weinberg equilibrium.md": {
+"url": "Topics/Hardy–Weinberg equilibrium.md",
+"text": true,
+"size": 796
+},
+"Topics/Island biogeography.md": {
+"url": "Topics/Island biogeography.md",
+"text": true,
+"size": 804
+},
+"Topics/Keystone species.md": {
+"url": "Topics/Keystone species.md",
+"text": true,
+"size": 695
+},
+"Topics/Kin selection.md": {
+"url": "Topics/Kin selection.md",
+"text": true,
+"size": 667
+},
+"Topics/Life-history trade-offs.md": {
+"url": "Topics/Life-history trade-offs.md",
+"text": true,
+"size": 787
+},
+"Topics/Logistic growth.md": {
+"url": "Topics/Logistic growth.md",
+"text": true,
+"size": 969
+},
+"Topics/Lotka–Volterra competition.md": {
+"url": "Topics/Lotka–Volterra competition.md",
+"text": true,
+"size": 859
+},
+"Topics/Mark–recapture.md": {
+"url": "Topics/Mark–recapture.md",
+"text": true,
+"size": 784
+},
+"Topics/Maximum likelihood.md": {
+"url": "Topics/Maximum likelihood.md",
+"text": true,
+"size": 859
+},
+"Topics/Maximum sustainable yield.md": {
+"url": "Topics/Maximum sustainable yield.md",
+"text": true,
+"size": 747
+},
+"Topics/Metabolic scaling.md": {
+"url": "Topics/Metabolic scaling.md",
+"text": true,
+"size": 742
+},
+"Topics/Metapopulation.md": {
+"url": "Topics/Metapopulation.md",
+"text": true,
+"size": 827
+},
+"Topics/Minimum viable population.md": {
+"url": "Topics/Minimum viable population.md",
+"text": true,
+"size": 831
+},
+"Topics/Natural selection.md": {
+"url": "Topics/Natural selection.md",
+"text": true,
+"size": 869
+},
+"Topics/Nonlinear regression.md": {
+"url": "Topics/Nonlinear regression.md",
+"text": true,
+"size": 736
+},
+"Topics/Osmoregulation.md": {
+"url": "Topics/Osmoregulation.md",
+"text": true,
+"size": 649
+},
+"Topics/Overdispersion.md": {
+"url": "Topics/Overdispersion.md",
+"text": true,
+"size": 714
+},
+"Topics/Predator–prey cycles.md": {
+"url": "Topics/Predator–prey cycles.md",
+"text": true,
+"size": 821
+},
+"Topics/Q10 temperature coefficient.md": {
+"url": "Topics/Q10 temperature coefficient.md",
+"text": true,
+"size": 703
+},
+"Topics/Species–area relationship.md": {
+"url": "Topics/Species–area relationship.md",
+"text": true,
+"size": 757
+},
+"Topics/Succession.md": {
+"url": "Topics/Succession.md",
+"text": true,
+"size": 763
+},
+"Topics/Thermoregulation.md": {
+"url": "Topics/Thermoregulation.md",
+"text": true,
+"size": 764
+},
+"Topics/Trophic cascade.md": {
+"url": "Topics/Trophic cascade.md",
+"text": true,
+"size": 827
+},
+"Topics/r and K selection.md": {
+"url": "Topics/r and K selection.md",
+"text": true,
+"size": 824
+},
+"_meta/dailies/catfishing.js": {
+"url": "_meta/dailies/catfishing.js",
+"text": true,
+"size": 7331
+},
+"_meta/dailies/coasters.js": {
+"url": "_meta/dailies/coasters.js",
+"text": true,
+"size": 10556
+},
+"_meta/dailies/core.js": {
+"url": "_meta/dailies/core.js",
+"text": true,
+"size": 40036
+},
+"_meta/dailies/driftle.js": {
+"url": "_meta/dailies/driftle.js",
+"text": true,
+"size": 21215
+},
+"_meta/dailies/linkle.js": {
+"url": "_meta/dailies/linkle.js",
+"text": true,
+"size": 14099
+},
+"_meta/dailies/magnitidal.js": {
+"url": "_meta/dailies/magnitidal.js",
+"text": true,
+"size": 19218
+},
+"_meta/dailies/speedrun.js": {
+"url": "_meta/dailies/speedrun.js",
+"text": true,
+"size": 8756
+},
+"_meta/dashboard/assignment/view.css": {
+"url": "_meta/dashboard/assignment/view.css",
+"text": true,
+"size": 14359
+},
+"_meta/dashboard/assignment/view.js": {
+"url": "_meta/dashboard/assignment/view.js",
+"text": true,
+"size": 18722
+},
+"_meta/dashboard/current.json": {
+"url": "_meta/dashboard/current.json",
+"text": true,
+"size": 306
+},
+"_meta/dashboard/packs.json": {
+"url": "_meta/dashboard/packs.json",
+"text": true,
+"size": 2593
+},
+"_meta/dashboard/study.js": {
+"url": "_meta/dashboard/study.js",
+"text": true,
+"size": 14752
+},
+"_meta/dashboard/thesis/view.css": {
+"url": "_meta/dashboard/thesis/view.css",
+"text": true,
+"size": 19151
+},
+"_meta/dashboard/thesis/view.js": {
+"url": "_meta/dashboard/thesis/view.js",
+"text": true,
+"size": 48918
+},
+"_meta/dashboard/view.js": {
+"url": "_meta/dashboard/view.js",
+"text": true,
+"size": 239769
+},
+"_meta/kv-config.json": {
+"url": "_meta/kv-config.json",
+"text": true,
+"size": 963
+},
+"_meta/kv-tools/card-back.png": {
+"url": "_meta/kv-tools/card-back.png",
+"text": false,
+"size": 200022
+},
+"_meta/kv-tools/fonts/Doto-OFL.txt": {
+"url": "_meta/kv-tools/fonts/Doto-OFL.txt",
+"text": true,
+"size": 4385
+},
+"_meta/kv-tools/fonts/Doto.woff2": {
+"url": "_meta/kv-tools/fonts/Doto.woff2",
+"text": false,
+"size": 5364
+},
+"_meta/kv-tools/fonts/JetBrainsMono-400.woff2": {
+"url": "_meta/kv-tools/fonts/JetBrainsMono-400.woff2",
+"text": false,
+"size": 21168
+},
+"_meta/kv-tools/fonts/JetBrainsMono-600.woff2": {
+"url": "_meta/kv-tools/fonts/JetBrainsMono-600.woff2",
+"text": false,
+"size": 21860
+},
+"_meta/kv-tools/fonts/JetBrainsMono-OFL.txt": {
+"url": "_meta/kv-tools/fonts/JetBrainsMono-OFL.txt",
+"text": true,
+"size": 4524
+},
+"_meta/kv-tools/fonts/PermanentMarker-400.woff2": {
+"url": "_meta/kv-tools/fonts/PermanentMarker-400.woff2",
+"text": false,
+"size": 29564
+},
+"_meta/kv-tools/fonts/Silkscreen-400.woff2": {
+"url": "_meta/kv-tools/fonts/Silkscreen-400.woff2",
+"text": false,
+"size": 8404
+},
+"_meta/kv-tools/fonts/Silkscreen-700.woff2": {
+"url": "_meta/kv-tools/fonts/Silkscreen-700.woff2",
+"text": false,
+"size": 7524
+},
+"_meta/pocket/view.css": {
+"url": "_meta/pocket/view.css",
+"text": true,
+"size": 24241
+},
+"_meta/pocket/view.js": {
+"url": "_meta/pocket/view.js",
+"text": true,
+"size": 23348
+}
+}
+}
