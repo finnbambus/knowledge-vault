@@ -61,3 +61,7 @@ Check `git diff` before committing: no names, paths or course content in the rep
 ## Fonts
 
 Doto, JetBrains Mono and Silkscreen are under the SIL Open Font License; Permanent Marker under the Apache License 2.0.
+
+## Product page
+
+`docs/` is the project's web page (plain HTML, CSS and JavaScript, no build), served by GitHub Pages from the `docs` folder of `main`. Open `docs/index.html` in a browser to preview it.

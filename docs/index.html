@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Knowledge Vault: study once, keep it for good</title>
+<meta name="description" content="An Obsidian plugin and a Claude Code tutor that turn your notes into a library you actually remember: topic cards, a semester space, daily games, a phone mode and a thesis mode.">
+<meta name="theme-color" content="#0e0e0d">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Doto:wght@700;900&family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='4' fill='%230e0e0d'/%3E%3Cg fill='%23ff6a3d'%3E%3Ccircle cx='5' cy='5' r='1.4'/%3E%3Ccircle cx='11' cy='5' r='1.4'/%3E%3Ccircle cx='5' cy='11' r='1.4'/%3E%3Ccircle cx='8' cy='8' r='1.4'/%3E%3Ccircle cx='11' cy='11' r='1.4'/%3E%3C/g%3E%3C/svg%3E">
+</head>
+<body>
+<div class="grid-bg" aria-hidden="true"></div>
+
+<header class="nav-wrap">
+  <nav class="nav glass" aria-label="Main">
+    <a class="logo" href="#top" aria-label="Knowledge Vault, back to top">KV</a>
+    <a class="nav-link" href="#tour" data-scramble>Tour</a>
+    <a class="nav-link" href="#features" data-scramble>Features</a>
+    <a class="nav-link" href="#tutor" data-scramble>Tutor</a>
+    <a class="nav-link" href="#install" data-scramble>Install</a>
+    <a class="pill pill-light" href="https://github.com/finnbambus/knowledge-vault"><span class="led" aria-hidden="true"></span>GitHub</a>
+  </nav>
+</header>
+
+<main id="top">
+
+<section class="hero">
+  <div class="glow glow-a" aria-hidden="true"></div>
+  <div class="glow glow-b" aria-hidden="true"></div>
+  <p class="eyebrow"><span class="num">001 /</span> An Obsidian plugin + a Claude Code tutor</p>
+  <h1 class="hero-title"><span class="dot">Study once</span><br><span class="sans">Keep it for good.</span></h1>
+  <p class="lede">Knowledge Vault turns your Obsidian notes into a library you actually remember. Lectures become linked topic cards, a tutor quizzes you from your own words, and everything you studied stays one click away, up to the day you hand in your thesis.</p>
+  <div class="cta">
+    <a class="split" href="#install"><span>Install</span><span><span class="led" aria-hidden="true"></span>Free</span></a>
+    <a class="pill glass" href="#tour">▶ Take the tour</a>
+    <a class="scroll-hint" href="#tour">Scroll to dive in <span class="ring" aria-hidden="true"></span></a>
+  </div>
+  <div class="ticker" aria-hidden="true"><div class="ticker-track"></div></div>
+</section>
+
+<section id="tour" class="tour">
+  <div class="sec-head">
+    <p class="eyebrow"><span class="num">002 /</span> The tour</p>
+    <h2>One lecture, all the way through.</h2>
+    <p class="sub">Follow a single lecture from the notes you take in class to a card you still know a year later. The window is a small working copy of the app: click around in it.</p>
+  </div>
+  <div class="tour-grid">
+    <ol class="steps" id="steps"></ol>
+    <div class="stage">
+      <div class="stage-inner">
+        <div class="win" id="win" aria-label="Demo of Knowledge Vault in Obsidian with the Claude Code tutor">
+          <div class="titlebar">
+            <span class="lights" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="path" id="winPath"></span>
+            <span class="tb-pill" aria-hidden="true"><span class="spark">✻</span> Claude Code</span>
+          </div>
+          <div class="win-body">
+            <aside class="tree" id="tree" aria-label="Vault files"></aside>
+            <div class="pane" id="pane" aria-live="polite"></div>
+            <div class="term" id="term" aria-live="polite"></div>
+          </div>
+        </div>
+        <div class="cap" id="cap" aria-live="polite"></div>
+        <div class="stepper glass" role="group" aria-label="Tour steps">
+          <button class="pill-btn" id="prev" type="button">← Back</button>
+          <span class="step-count" id="stepCount"></span>
+          <span class="bars" id="bars" aria-hidden="true"></span>
+          <button class="pill-btn pill-btn-on" id="next" type="button">Next →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="features" class="features">
+  <div class="sec-head">
+    <p class="eyebrow"><span class="num">003 /</span> What's inside</p>
+    <h2>Six parts, one vault.</h2>
+  </div>
+  <div class="counters">
+    <div class="counter"><span class="count" data-to="27">00</span><span class="eyebrow">tutor commands</span></div>
+    <div class="counter"><span class="count" data-to="5">0</span><span class="eyebrow">daily games from your cards</span></div>
+    <div class="counter"><span class="count" data-to="15">00</span><span class="eyebrow">point recall scale</span></div>
+    <div class="counter"><span class="count" data-to="0">0</span><span class="eyebrow">build steps, plain JavaScript</span></div>
+  </div>
+<pre class="ascii" aria-label="Feature list">+-----+--------------+-------------------------------------------+
+| 001 | Library .... | topic cards from every course, linked     |
+| 002 | Semester ... | lecture notes, digest, assignments, exams |
+| 003 | Tutor ...... | Claude Code skill that teaches from you   |
+| 004 | Dailies .... | five small games built from your cards    |
+| 005 | Pocket ..... | phone review, no AI, works offline        |
+| 006 | Thesis ..... | sections, Gantt, stats, Typst PDF         |
++-----+--------------+-------------------------------------------+</pre>
+  <div class="cards">
+    <article class="card"><span class="num">001</span><h3>Library</h3><p>Every lecture ends up as topic cards: a few core truths, where they came from, and links to the cards they touch in other courses. Years of study turn into one web you can walk through.</p></article>
+    <article class="card"><span class="num">002</span><h3>Semester</h3><p>Today's lectures, assignments with their own view, and exam prep in one dashboard tab. Notes stay yours: the tutor only corrects them through a logged change.</p></article>
+    <article class="card"><span class="num">003</span><h3>Tutor</h3><p>A Claude Code skill built on retrieval practice: unconditional truths first, then "how could I have discovered this?", then you teach it back. Scores go on a 15-point scale that sets the next review.</p></article>
+    <article class="card"><span class="num">004</span><h3>Dailies</h3><p>Driftle, Linkle, Magnitidal, Catfishing and Speedrun. Each one reads your own cards and links, so a two-minute game is also a review.</p></article>
+    <article class="card"><span class="num">005</span><h3>Pocket</h3><p>The vault on your phone: a daily multiple-choice round and an explore list. No AI and no setup. Answers count lightly into the schedule on your computer.</p></article>
+    <article class="card"><span class="num">006</span><h3>Thesis mode</h3><p>When the coursework is done, the semester tab turns into your thesis: sections with deadlines, a Gantt, words and hours per section, and one click to build the PDF with Typst.</p></article>
+  </div>
+</section>
+
+<section id="tutor" class="tutor">
+  <div class="sec-head">
+    <p class="eyebrow"><span class="num">004 /</span> The tutor</p>
+    <h2>Type a slash. Start learning.</h2>
+    <p class="sub">The tutor runs in Claude Code next to your vault. Hover or tap a command to see what it does.</p>
+  </div>
+  <div class="cmds" id="cmds"></div>
+  <p class="cmd-desc glass" id="cmdDesc" aria-live="polite">Pick a command.</p>
+</section>
+
+<section id="install" class="install">
+  <div class="install-in">
+    <p class="eyebrow"><span class="num">005 /</span> Install</p>
+    <h2>Two commands. Then open the dashboard.</h2>
+    <div class="install-grid">
+      <div class="shell" aria-label="Install commands">
+        <div class="shell-bar"><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span><button class="copy" type="button" id="copy">Copy</button></div>
+<pre id="installCode"><span class="c">$</span> git clone https://github.com/finnbambus/knowledge-vault ~/code/knowledge-vault
+<span class="c">$</span> python3 ~/code/knowledge-vault/deploy.py "/path/to/your vault"</pre>
+      </div>
+      <ul class="needs">
+        <li><b>Obsidian</b> with the Dataview plugin, JavaScript queries on</li>
+        <li><b>Python 3</b> for the scripts</li>
+        <li><b>Claude Code</b> for the tutor</li>
+        <li><b>Typst</b> if you want the thesis PDF (optional)</li>
+      </ul>
+    </div>
+    <p class="install-note">The deploy script copies the plugin, the dashboard and the tutor into your vault and never touches your notes. On first start a short onboarding asks for your name, your studies and your subject areas. Everything personal stays in one file in your vault, <code>_meta/kv-config.json</code>, and you can change it later in the plugin's settings.</p>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <span class="logo">KV</span>
+  <span>Knowledge Vault · made for students who want to keep what they learn</span>
+  <a href="https://github.com/finnbambus/knowledge-vault">Source on GitHub</a>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
