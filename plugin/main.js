@@ -653,7 +653,7 @@ module.exports = class KvTools extends Plugin {
     return best;
   }
   // ------------------------------------------------------------------ Knowledge Vault: shared layer
-  // vaults set up before the rename keep their settings and data in _meta/knut: move them to _meta/kv-tools once
+  // vaults set up before the rename keep their settings and data in an older assets folder: move them to _meta/kv-tools once
   async migrateOldDir() {
     const ad = this.app.vault.adapter, OLD = "_meta/" + "kn" + "ut";
     try {
