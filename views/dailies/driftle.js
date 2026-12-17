@@ -153,7 +153,7 @@ function drawMap(parent, rec, C, over, latest, overlay) {
     }
     ctx.globalAlpha = 1;
   };
-  const moving = () => !document.body.classList.contains("knut-motion-still") && !document.body.classList.contains("knut-motion-calm") && !window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
+  const moving = () => !document.body.classList.contains("kvt-motion-still") && !document.body.classList.contains("kvt-motion-calm") && !window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
   let lastPaint = 0;
   const loop = (now) => {
     if (!cv.isConnected) return;

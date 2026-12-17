@@ -239,216 +239,216 @@ body:not(.kv-show-props) .kv-card-view .metadata-container,
 .kv-lecture .kv-in-slides-digest li a.internal-link { white-space: nowrap; font-size: var(--font-ui-smaller); padding: 0 6px; border-radius: 999px; background: var(--kv-accent-soft); text-decoration: none; }
 
 /* =====================================================================================================
-   Knut · shared design layer: tokens, cards and seals, the ✻ pill, the palette
+   shared design layer: tokens, cards and seals, the ✻ pill, the palette
    ===================================================================================================== */
 body {
-  --knut-accent: var(--interactive-accent);
-  --knut-clay: #d97757;
-  --knut-ramp-100: var(--knut-accent);
-  --knut-ramp-68: color-mix(in srgb, var(--knut-accent) 68%, var(--text-muted));
-  --knut-ramp-40: color-mix(in srgb, var(--knut-accent) 40%, var(--text-muted));
-  --knut-ramp-16: color-mix(in srgb, var(--knut-accent) 16%, var(--text-faint));
-  --knut-pill-h: 28px;
-  --knut-gap-head: 56px; --knut-gap-part: 32px; --knut-gap-in: 16px;
-  --knut-font-dots: "Doto", var(--font-monospace);
-  --knut-font-mono: "JetBrains Mono", var(--font-monospace);
-  --knut-scroll: 0;
+  --kvt-accent: var(--interactive-accent);
+  --kvt-clay: #d97757;
+  --kvt-ramp-100: var(--kvt-accent);
+  --kvt-ramp-68: color-mix(in srgb, var(--kvt-accent) 68%, var(--text-muted));
+  --kvt-ramp-40: color-mix(in srgb, var(--kvt-accent) 40%, var(--text-muted));
+  --kvt-ramp-16: color-mix(in srgb, var(--kvt-accent) 16%, var(--text-faint));
+  --kvt-pill-h: 28px;
+  --kvt-gap-head: 56px; --kvt-gap-part: 32px; --kvt-gap-in: 16px;
+  --kvt-font-dots: "Doto", var(--font-monospace);
+  --kvt-font-mono: "JetBrains Mono", var(--font-monospace);
+  --kvt-scroll: 0;
 }
 
 /* ---- the card: a trading-card body — near the theme surface, a faint digital halftone, an inner frame */
-.knut-card {
+.kvt-card {
   position: relative; isolation: isolate;
   background-color: color-mix(in srgb, var(--background-secondary) 97%, #d8c6a4) !important;
   border-radius: 14px !important;
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.22), 0 8px 20px -14px rgba(0, 0, 0, 0.5);
 }
-.theme-light .knut-card { background-color: color-mix(in srgb, var(--background-primary) 97%, #e9dcc2) !important; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08), 0 8px 18px -14px rgba(0, 0, 0, 0.25); }
+.theme-light .kvt-card { background-color: color-mix(in srgb, var(--background-primary) 97%, #e9dcc2) !important; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08), 0 8px 18px -14px rgba(0, 0, 0, 0.25); }
 /* the halftone, printed in the text colour at a whisper so it works in light and dark */
-.knut-card::after {
+.kvt-card::after {
   content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: -1;
   background: var(--text-normal); opacity: .045;
-  -webkit-mask: var(--knut-tex, var(--knut-grain)) var(--knut-tex-pos, 0 0) / 160px 160px repeat; mask: var(--knut-tex, var(--knut-grain)) var(--knut-tex-pos, 0 0) / 160px 160px repeat;
+  -webkit-mask: var(--kvt-tex, var(--kvt-grain)) var(--kvt-tex-pos, 0 0) / 160px 160px repeat; mask: var(--kvt-tex, var(--kvt-grain)) var(--kvt-tex-pos, 0 0) / 160px 160px repeat;
 }
 /* the inner frame, like the border of a printed card */
-.knut-card::before {
+.kvt-card::before {
   content: ""; position: absolute; inset: 6px; border-radius: 9px; pointer-events: none;
   border: 1px solid color-mix(in srgb, var(--text-normal) 9%, transparent);
 }
-.knut-card.knut-tilt {
-  transform: perspective(700px) rotateX(calc(var(--rx, 0deg) + var(--knut-scroll) * 5deg)) rotateY(var(--ry, 0deg)) translateY(calc(var(--knut-scroll) * -2px));
+.kvt-card.kvt-tilt {
+  transform: perspective(700px) rotateX(calc(var(--rx, 0deg) + var(--kvt-scroll) * 5deg)) rotateY(var(--ry, 0deg)) translateY(calc(var(--kvt-scroll) * -2px));
   transition: transform .5s cubic-bezier(.2, .8, .2, 1), box-shadow .3s ease, border-color .2s ease;
 }
-.knut-card.knut-tilt.is-tilting {
+.kvt-card.kvt-tilt.is-tilting {
   transform: perspective(700px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-3px);
   transition: transform .08s linear, box-shadow .3s ease; will-change: transform;
   box-shadow: calc(var(--ry, 0deg) / 1deg * -0.8px) calc(6px + var(--rx, 0deg) / 1deg * 0.8px) 18px rgba(0, 0, 0, 0.3);
 }
-.knut-motion-calm .knut-card.knut-tilt:not(.is-tilting) { transform: none; }
-.knut-motion-still .knut-card.knut-tilt, .knut-motion-still .knut-card.knut-tilt.is-tilting { transform: none !important; transition: none; }
+.kvt-motion-calm .kvt-card.kvt-tilt:not(.is-tilting) { transform: none; }
+.kvt-motion-still .kvt-card.kvt-tilt, .kvt-motion-still .kvt-card.kvt-tilt.is-tilting { transform: none !important; transition: none; }
 
 /* trading-card format on the dashboard grids (63 × 88): fixed proportions, text clipped to fit */
-.kv-grid > .knut-card { aspect-ratio: 63 / 88; overflow: hidden; padding: 16px 16px 12px !important; min-height: 0; }
-.kv-grid > .knut-card .kv-card-title { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; margin-top: 6px; }
-.kv-grid > .knut-card .kv-oneline { display: -webkit-box; -webkit-line-clamp: 6; -webkit-box-orient: vertical; overflow: hidden; }
-.kv-grid > .knut-card .kv-card-foot { border-top-color: color-mix(in srgb, var(--text-normal) 9%, transparent); }
+.kv-grid > .kvt-card { aspect-ratio: 63 / 88; overflow: hidden; padding: 16px 16px 12px !important; min-height: 0; }
+.kv-grid > .kvt-card .kv-card-title { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; margin-top: 6px; }
+.kv-grid > .kvt-card .kv-oneline { display: -webkit-box; -webkit-line-clamp: 6; -webkit-box-orient: vertical; overflow: hidden; }
+.kv-grid > .kvt-card .kv-card-foot { border-top-color: color-mix(in srgb, var(--text-normal) 9%, transparent); }
 /* the study panel keeps its open/closed list, with the card frame and finish */
-.kv-study-card.knut-card { padding: 16px 18px 14px !important; }
+.kv-study-card.kvt-card { padding: 16px 18px 14px !important; }
 
 /* ---- the seal: a 28 px dither square; its finish is the background behind the pattern */
-.knut-seal {
+.kvt-seal {
   display: inline-block; flex: 0 0 auto; width: 28px; height: 28px; border-radius: 2px;
   -webkit-mask: var(--seal) 0 0 / 100% 100% no-repeat; mask: var(--seal) 0 0 / 100% 100% no-repeat;
-  background: var(--knut-accent); opacity: .82;
+  background: var(--kvt-accent); opacity: .82;
   --gx: var(--mx, 50%); --gy: var(--my, 50%);
 }
-.knut-seals-off .knut-seal { display: none; }
+.kvt-seals-off .kvt-seal { display: none; }
 /* less: the same print, faded and worn, as if it sat in a drawer */
-.knut-less .knut-seal {
-  background: color-mix(in srgb, var(--knut-accent) 38%, #9a8f78); opacity: .5;
-  -webkit-mask: var(--seal) 0 0 / 100% 100% no-repeat, var(--knut-wear) 0 0 / 100% 100%; -webkit-mask-composite: source-in;
-  mask: var(--seal) 0 0 / 100% 100% no-repeat intersect, var(--knut-wear) 0 0 / 100% 100%;
+.kvt-less .kvt-seal {
+  background: color-mix(in srgb, var(--kvt-accent) 38%, #9a8f78); opacity: .5;
+  -webkit-mask: var(--seal) 0 0 / 100% 100% no-repeat, var(--kvt-wear) 0 0 / 100% 100%; -webkit-mask-composite: source-in;
+  mask: var(--seal) 0 0 / 100% 100% no-repeat intersect, var(--kvt-wear) 0 0 / 100% 100%;
 }
 /* ignored: a thin red holo shine */
-.knut-ignored .knut-seal {
+.kvt-ignored .kvt-seal {
   opacity: .9;
   background: linear-gradient(115deg, #8f3b3b 0%, #b04a4a 38%, #ffc4c4 48%, #ff9a9a 52%, #b04a4a 62%, #8f3b3b 100%);
-  background-size: 260% 100%; background-position: calc(var(--gx) + var(--knut-scroll) * 40%) 0;
+  background-size: 260% 100%; background-position: calc(var(--gx) + var(--kvt-scroll) * 40%) 0;
 }
 /* starred: a strong flat holo foil with a glare */
-.knut-starred .knut-seal, .knut-frontier .knut-seal {
+.kvt-starred .kvt-seal, .kvt-frontier .kvt-seal {
   opacity: 1;
   background:
     radial-gradient(circle at var(--gx) var(--gy), rgba(255, 255, 255, .75), transparent 45%),
     repeating-linear-gradient(115deg, #ff8ac6 0%, #ffd37a 8%, #8ff0c9 16%, #8ab9ff 24%, #c79bff 32%, #ff8ac6 40%);
   background-size: 100% 100%, 300% 300%;
-  background-position: 0 0, calc(var(--gx) + var(--knut-scroll) * 30%) var(--gy);
+  background-position: 0 0, calc(var(--gx) + var(--kvt-scroll) * 30%) var(--gy);
 }
-.knut-motion-still .knut-seal { --gx: 50%; --gy: 35%; }
+.kvt-motion-still .kvt-seal { --gx: 50%; --gy: 35%; }
 
 /* the card back (hidden cards): the beach halftone printed on the card colour */
-.knut-card-back { background: var(--knut-card-back) center / cover no-repeat, color-mix(in srgb, var(--background-secondary) 93%, #d8c6a4) !important; }
+.kvt-card-back { background: var(--kvt-card-back) center / cover no-repeat, color-mix(in srgb, var(--background-secondary) 93%, #d8c6a4) !important; }
 
 /* ---- the ✻ pill */
-.knut-pill {
+.kvt-pill {
   position: fixed; right: 24px; bottom: 28px; z-index: 1000; display: flex; align-items: center; gap: 10px;
   padding: 8px 16px 8px 12px; border-radius: 999px; background: var(--background-primary); border: 1px solid var(--background-modifier-border);
-  box-shadow: 0 6px 24px rgba(0, 0, 0, .3); font-family: var(--knut-font-mono); font-size: var(--font-ui-small);
-  animation: knut-pill-in .25s cubic-bezier(.2, .8, .2, 1) both;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, .3); font-family: var(--kvt-font-mono); font-size: var(--font-ui-small);
+  animation: kvt-pill-in .25s cubic-bezier(.2, .8, .2, 1) both;
 }
-.knut-pill.is-out { animation: knut-pill-out .4s ease both; }
-.knut-pill-star { color: var(--knut-clay); font-size: 1.15em; display: inline-block; animation: knut-spin 2.4s linear infinite; }
-.knut-pill-cmd { color: var(--knut-clay); font-weight: 600; }
-.knut-pill-sub { color: var(--text-muted); font-family: var(--font-interface); }
-@keyframes knut-pill-in { from { opacity: 0; transform: translateY(8px); } }
-@keyframes knut-pill-out { to { opacity: 0; transform: translateY(6px); } }
-@keyframes knut-spin { to { transform: rotate(360deg); } }
-.knut-motion-still .knut-pill, .knut-motion-still .knut-pill-star { animation: none; }
+.kvt-pill.is-out { animation: kvt-pill-out .4s ease both; }
+.kvt-pill-star { color: var(--kvt-clay); font-size: 1.15em; display: inline-block; animation: kvt-spin 2.4s linear infinite; }
+.kvt-pill-cmd { color: var(--kvt-clay); font-weight: 600; }
+.kvt-pill-sub { color: var(--text-muted); font-family: var(--font-interface); }
+@keyframes kvt-pill-in { from { opacity: 0; transform: translateY(8px); } }
+@keyframes kvt-pill-out { to { opacity: 0; transform: translateY(6px); } }
+@keyframes kvt-spin { to { transform: rotate(360deg); } }
+.kvt-motion-still .kvt-pill, .kvt-motion-still .kvt-pill-star { animation: none; }
 
 /* ---- the palette */
-.knut-pal-row { display: flex; align-items: baseline; gap: 10px; }
-.knut-pal-kind { flex: 0 0 64px; font-family: var(--knut-font-mono); font-size: var(--font-ui-smaller); color: var(--text-faint); text-transform: lowercase; }
-.knut-pal-label { color: var(--text-normal); }
-.knut-pal-label.is-cmd { font-family: var(--knut-font-mono); color: var(--knut-clay); font-weight: 600; }
-.knut-pal-hint { font-family: var(--knut-font-mono); font-size: var(--font-ui-smaller); color: var(--text-faint); margin-left: auto; }
-.knut-pill-cmd { max-width: 46ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.kvt-pal-row { display: flex; align-items: baseline; gap: 10px; }
+.kvt-pal-kind { flex: 0 0 64px; font-family: var(--kvt-font-mono); font-size: var(--font-ui-smaller); color: var(--text-faint); text-transform: lowercase; }
+.kvt-pal-label { color: var(--text-normal); }
+.kvt-pal-label.is-cmd { font-family: var(--kvt-font-mono); color: var(--kvt-clay); font-weight: 600; }
+.kvt-pal-hint { font-family: var(--kvt-font-mono); font-size: var(--font-ui-smaller); color: var(--text-faint); margin-left: auto; }
+.kvt-pill-cmd { max-width: 46ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 /* seal sits in the top-right corner of every card; the top row leaves room for it */
-.knut-card > .kv-card-top, .knut-card .kv-card-top { padding-right: 40px; }
-.knut-card .knut-seal { position: absolute; top: 14px; right: 14px; }
+.kvt-card > .kv-card-top, .kvt-card .kv-card-top { padding-right: 40px; }
+.kvt-card .kvt-seal { position: absolute; top: 14px; right: 14px; }
 /* frontier: a thin foil edge only, muted so it reads as a rim, not a rainbow */
-.knut-card.knut-frontier { border-color: transparent !important; }
-.knut-card.knut-frontier::before {
+.kvt-card.kvt-frontier { border-color: transparent !important; }
+.kvt-card.kvt-frontier::before {
   inset: 0; border-radius: inherit; border: 2px solid transparent;
   background: repeating-linear-gradient(115deg, #d98ab4 0%, #d9bf7f 8%, #8fcfb4 16%, #8aa9df 24%, #b29bdf 32%, #d98ab4 40%) border-box;
-  background-size: 300% 300%; background-position: calc(var(--mx, 50%) + var(--knut-scroll) * 40%) var(--my, 50%);
+  background-size: 300% 300%; background-position: calc(var(--mx, 50%) + var(--kvt-scroll) * 40%) var(--my, 50%);
   -webkit-mask: linear-gradient(#000 0 0) padding-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
   mask: linear-gradient(#000 0 0) padding-box exclude, linear-gradient(#000 0 0);
 }
 /* reviewed: an ordinary card that has been studied gets the thin sheen, in the accent */
-.knut-reviewed .knut-seal {
+.kvt-reviewed .kvt-seal {
   opacity: .95;
-  background: linear-gradient(115deg, color-mix(in srgb, var(--knut-accent) 70%, #000) 0%, var(--knut-accent) 38%, color-mix(in srgb, var(--knut-accent) 25%, #fff) 48%, color-mix(in srgb, var(--knut-accent) 45%, #fff) 52%, var(--knut-accent) 62%, color-mix(in srgb, var(--knut-accent) 70%, #000) 100%);
-  background-size: 260% 100%; background-position: calc(var(--gx) + var(--knut-scroll) * 40%) 0;
+  background: linear-gradient(115deg, color-mix(in srgb, var(--kvt-accent) 70%, #000) 0%, var(--kvt-accent) 38%, color-mix(in srgb, var(--kvt-accent) 25%, #fff) 48%, color-mix(in srgb, var(--kvt-accent) 45%, #fff) 52%, var(--kvt-accent) 62%, color-mix(in srgb, var(--kvt-accent) 70%, #000) 100%);
+  background-size: 260% 100%; background-position: calc(var(--gx) + var(--kvt-scroll) * 40%) 0;
 }
 
 /* card sizing: smaller cards, a larger title, the one-liner sitting low above the foot */
-.kv-grid:has(> .knut-card) { grid-template-columns: repeat(auto-fill, minmax(178px, 1fr)); }
-.kv-grid > .knut-card { padding: 14px 14px 10px !important; gap: 6px; }
-.kv-grid > .knut-card .kv-card-title { font-size: 1.32em; line-height: 1.15; font-weight: 700; letter-spacing: -0.01em; margin-top: 8px; }
-.kv-grid > .knut-card .kv-oneline { margin-top: auto; font-size: var(--font-ui-smaller); line-height: 1.4; -webkit-line-clamp: 5; }
-.kv-grid > .knut-card .kv-card-foot { margin-top: 8px !important; }
-.kv-grid > .knut-card .kv-card-title, .kv-grid > .knut-card .kv-card-top, .kv-grid > .knut-card .kv-card-foot { flex-shrink: 0; }
-.kv-grid > .knut-card .kv-oneline { -webkit-line-clamp: 4; min-height: 0; flex-shrink: 1; }
+.kv-grid:has(> .kvt-card) { grid-template-columns: repeat(auto-fill, minmax(178px, 1fr)); }
+.kv-grid > .kvt-card { padding: 14px 14px 10px !important; gap: 6px; }
+.kv-grid > .kvt-card .kv-card-title { font-size: 1.32em; line-height: 1.15; font-weight: 700; letter-spacing: -0.01em; margin-top: 8px; }
+.kv-grid > .kvt-card .kv-oneline { margin-top: auto; font-size: var(--font-ui-smaller); line-height: 1.4; -webkit-line-clamp: 5; }
+.kv-grid > .kvt-card .kv-card-foot { margin-top: 8px !important; }
+.kv-grid > .kvt-card .kv-card-title, .kv-grid > .kvt-card .kv-card-top, .kv-grid > .kvt-card .kv-card-foot { flex-shrink: 0; }
+.kv-grid > .kvt-card .kv-oneline { -webkit-line-clamp: 4; min-height: 0; flex-shrink: 1; }
 
 /* card top: degree over semester on the left, the seal on the right, both 28 px tall */
-.knut-card .kv-card-top { padding-right: 0; align-items: center; flex-wrap: nowrap !important; min-height: 28px; justify-content: space-between; }
+.kvt-card .kv-card-top { padding-right: 0; align-items: center; flex-wrap: nowrap !important; min-height: 28px; justify-content: space-between; }
 .kv-card-corner { margin-left: auto; display: flex; align-items: center; height: 28px; flex: 0 0 auto; }
 .kv-tile-meta { display: flex; flex-direction: column; justify-content: space-between; height: 28px; text-align: left; color: var(--text-faint); font-size: 10px; line-height: 13px; white-space: nowrap; min-width: 0; }
 .kv-tile-meta span:empty { display: none; }
 .kv-tile-meta:has(span:empty) { justify-content: center; }
-.knut-card .kv-card-corner .knut-seal { position: static; }
+.kvt-card .kv-card-corner .kvt-seal { position: static; }
 /* tags: just above the one-liner */
 .kv-card-tags { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; flex-shrink: 0; }
-.kv-grid > .knut-card .kv-card-tags { margin-top: auto; }
-.kv-grid > .knut-card .kv-card-tags + .kv-oneline { margin-top: 6px; }
-.kv-grid > .knut-card:has(.kv-card-tags) .kv-oneline { -webkit-line-clamp: 3; }
+.kv-grid > .kvt-card .kv-card-tags { margin-top: auto; }
+.kv-grid > .kvt-card .kv-card-tags + .kv-oneline { margin-top: 6px; }
+.kv-grid > .kvt-card:has(.kv-card-tags) .kv-oneline { -webkit-line-clamp: 3; }
 .kv-study-card .kv-card-tags { margin-top: 2px; }
 .kv-study-card .kv-card-tags .kv-meta { margin-left: 2px; }
 /* one-liner box: a fixed text field of about half the card; text always starts at its top */
-.kv-grid > .knut-card { container-type: inline-size; }
-.kv-grid > .knut-card .kv-card-title { -webkit-line-clamp: 2; }
-.kv-grid > .knut-card .kv-oneline, .kv-grid > .knut-card:has(.kv-card-tags) .kv-oneline {
+.kv-grid > .kvt-card { container-type: inline-size; }
+.kv-grid > .kvt-card .kv-card-title { -webkit-line-clamp: 2; }
+.kv-grid > .kvt-card .kv-oneline, .kv-grid > .kvt-card:has(.kv-card-tags) .kv-oneline {
   display: block; -webkit-line-clamp: unset; flex: 0 1 60cqw; height: 60cqw; min-height: 4.2em; overflow: hidden;
   -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 1.4em), transparent); mask-image: linear-gradient(to bottom, #000 calc(100% - 1.4em), transparent);
 }
 /* the one-liner field keeps one fixed height (~40% of the card) so it starts at the same line on every card */
-.kv-grid:has(> .knut-card) { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
-.kv-grid > .knut-card .kv-oneline, .kv-grid > .knut-card:has(.kv-card-tags) .kv-oneline { flex: 0 0 auto; height: 54cqw; min-height: 0; }
-.kv-grid > .knut-card .kv-card-foot { margin-top: 6px !important; padding-top: 6px; }
-.kv-grid > .knut-card .kv-oneline, .kv-grid > .knut-card:has(.kv-card-tags) .kv-oneline { flex: 0 1 auto; min-height: 4.2em; }
+.kv-grid:has(> .kvt-card) { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+.kv-grid > .kvt-card .kv-oneline, .kv-grid > .kvt-card:has(.kv-card-tags) .kv-oneline { flex: 0 0 auto; height: 54cqw; min-height: 0; }
+.kv-grid > .kvt-card .kv-card-foot { margin-top: 6px !important; padding-top: 6px; }
+.kv-grid > .kvt-card .kv-oneline, .kv-grid > .kvt-card:has(.kv-card-tags) .kv-oneline { flex: 0 1 auto; min-height: 4.2em; }
 /* titles up to three lines; the one-liner field one title-line shorter, so its text starts lower */
-.kv-grid > .knut-card .kv-card-title { -webkit-line-clamp: 3; }
-.kv-grid > .knut-card .kv-oneline, .kv-grid > .knut-card:has(.kv-card-tags) .kv-oneline { height: calc(54cqw - 23px); min-height: 4.2em; }
+.kv-grid > .kvt-card .kv-card-title { -webkit-line-clamp: 3; }
+.kv-grid > .kvt-card .kv-oneline, .kv-grid > .kvt-card:has(.kv-card-tags) .kv-oneline { height: calc(54cqw - 23px); min-height: 4.2em; }
 /* courses sit above the separator line; the icons spread across the whole bottom, quiet like the courses */
 .kv-card-courses { flex-shrink: 0; margin-top: 8px; color: var(--text-faint); font-size: var(--font-ui-smaller); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.kv-grid > .knut-card .kv-card-foot { margin-top: 6px !important; padding-top: 6px; }
-.knut-card .kv-card-foot .kv-actions { flex: 1 1 auto; display: flex; justify-content: space-between; gap: 0; }
-.knut-card .kv-card-foot .kv-icon { color: var(--text-faint); opacity: .85; }
-.knut-card .kv-card-foot .kv-icon:hover { color: var(--text-muted); opacity: 1; }
-.knut-card.is-starred .kv-card-foot .kv-star, .knut-card.is-less .kv-card-foot .kv-less { color: var(--text-muted); }
-.knut-card.is-ignored .kv-card-foot .kv-ignore { color: color-mix(in srgb, var(--text-error) 70%, var(--text-faint)); }
+.kv-grid > .kvt-card .kv-card-foot { margin-top: 6px !important; padding-top: 6px; }
+.kvt-card .kv-card-foot .kv-actions { flex: 1 1 auto; display: flex; justify-content: space-between; gap: 0; }
+.kvt-card .kv-card-foot .kv-icon { color: var(--text-faint); opacity: .85; }
+.kvt-card .kv-card-foot .kv-icon:hover { color: var(--text-muted); opacity: 1; }
+.kvt-card.is-starred .kv-card-foot .kv-star, .kvt-card.is-less .kv-card-foot .kv-less { color: var(--text-muted); }
+.kvt-card.is-ignored .kv-card-foot .kv-ignore { color: color-mix(in srgb, var(--text-error) 70%, var(--text-faint)); }
 /* one-liner: starts a little lower, whole lines only, ending in "…" (the line count is set by the dashboard) */
-.kv-grid > .knut-card .kv-oneline, .kv-grid > .knut-card:has(.kv-card-tags) .kv-oneline {
+.kv-grid > .kvt-card .kv-oneline, .kv-grid > .kvt-card:has(.kv-card-tags) .kv-oneline {
   display: -webkit-box; -webkit-box-orient: vertical; overflow: hidden; height: calc(54cqw - 38px);
   -webkit-mask-image: none; mask-image: none;
 }
 /* tighter around the separator; smaller, quieter icons */
 .kv-card-courses { margin-top: 6px; }
-.kv-grid > .knut-card .kv-card-foot { margin-top: 5px !important; padding-top: 3px; }
-.knut-card .kv-card-foot .kv-icon { font-size: 11px; height: 20px; min-width: 20px; padding: 0 4px; line-height: 20px; }
-.kv-grid > .knut-card { padding-bottom: 8px !important; }
+.kv-grid > .kvt-card .kv-card-foot { margin-top: 5px !important; padding-top: 3px; }
+.kvt-card .kv-card-foot .kv-icon { font-size: 11px; height: 20px; min-width: 20px; padding: 0 4px; line-height: 20px; }
+.kv-grid > .kvt-card { padding-bottom: 8px !important; }
 
 /* ===== Phase 2 · lecture notes ===== */
 /* capture marks: a small accent dot in the margin (? ring, ! solid, → small) */
 .kv-lecture .kv-cap, .kv-lecture .kv-cap-line { position: relative; }
 .kv-lecture .kv-cap::after, .kv-lecture .kv-cap-line::after {
   content: ""; position: absolute; left: -22px; top: .62em; width: 7px; height: 7px; border-radius: 50%;
-  background: var(--knut-accent); pointer-events: none;
+  background: var(--kvt-accent); pointer-events: none;
 }
 .kv-lecture li.kv-cap::after { left: -38px; }
-.kv-lecture .kv-cap-q::after, .kv-lecture .kv-cap-line.kv-cap-q::after { background: transparent; box-shadow: inset 0 0 0 1.5px var(--knut-accent); }
+.kv-lecture .kv-cap-q::after, .kv-lecture .kv-cap-line.kv-cap-q::after { background: transparent; box-shadow: inset 0 0 0 1.5px var(--kvt-accent); }
 .kv-lecture .kv-cap-ln::after, .kv-lecture .kv-cap-line.kv-cap-ln::after { width: 5px; height: 5px; top: .7em; opacity: .65; }
 .kv-lecture .cm-line.kv-cap-line::after { left: -14px; }
 /* = a definition line: two short bars (an equals sign) instead of the dot */
 .kv-lecture .kv-cap-def::after, .kv-lecture .kv-cap-line.kv-cap-def::after { width: 8px; height: 6px; top: .6em; border-radius: 1px; background: transparent;
-  border-top: 1.5px solid var(--knut-accent); border-bottom: 1.5px solid var(--knut-accent); box-sizing: border-box; }
+  border-top: 1.5px solid var(--kvt-accent); border-bottom: 1.5px solid var(--kvt-accent); box-sizing: border-box; }
 /* page anchors: p.12 turns the slide pane */
-.kv-page { color: var(--knut-accent) !important; text-decoration: none !important; border-bottom: 1px dotted color-mix(in srgb, var(--knut-accent) 60%, transparent); cursor: pointer; font-variant-numeric: tabular-nums; }
+.kv-page { color: var(--kvt-accent) !important; text-decoration: none !important; border-bottom: 1px dotted color-mix(in srgb, var(--kvt-accent) 60%, transparent); cursor: pointer; font-variant-numeric: tabular-nums; }
 .kv-page:hover { border-bottom-style: solid; }
 /* lecture header: how much of the notes is digested */
 .kv-lect-progress { display: flex; align-items: center; gap: 10px; margin-top: 10px; }
-.kv-lect-progress-bar { flex: 1 1 auto; height: 2px; border-radius: 2px; background: color-mix(in srgb, var(--knut-accent) 15%, transparent); overflow: hidden; }
-.kv-lect-progress-fill { height: 100%; width: 0; background: var(--knut-accent); border-radius: 2px; transition: width .4s ease; }
+.kv-lect-progress-bar { flex: 1 1 auto; height: 2px; border-radius: 2px; background: color-mix(in srgb, var(--kvt-accent) 15%, transparent); overflow: hidden; }
+.kv-lect-progress-fill { height: 100%; width: 0; background: var(--kvt-accent); border-radius: 2px; transition: width .4s ease; }
 .kv-lect-progress-l { flex: 0 0 auto; color: var(--text-faint); font-size: var(--font-ui-smaller); white-space: nowrap; }
 /* lecture header: the action buttons sit at the end of the stats bar; empty sections stay hidden */
 .kv-card-review > .kv-strip-actions { margin-left: auto; flex-direction: row !important; align-items: center; justify-content: flex-end; gap: 8px; border-right: 0 !important; padding: 8px 12px !important; }
@@ -472,7 +472,7 @@ body {
 .kv-lecture .kv-sticky-head { padding: 12px 0 0; }
 .kv-lect-eyebrow { margin-bottom: 4px !important; }
 .kv-lect-eyebrow .kv-card-where { display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; color: var(--text-faint); font-size: var(--font-ui-smaller); }
-.kv-lect-no { color: var(--knut-accent); font-weight: 700; letter-spacing: .04em; font-variant-numeric: tabular-nums; }
+.kv-lect-no { color: var(--kvt-accent); font-weight: 700; letter-spacing: .04em; font-variant-numeric: tabular-nums; }
 .kv-lect-course { color: var(--text-muted) !important; text-decoration: none !important; }
 .kv-lect-course:hover { color: var(--text-normal) !important; }
 .kv-lect-sep { color: var(--text-faint); opacity: .7; }
@@ -490,7 +490,7 @@ body {
 .kv-lect-marks:empty { display: none; }
 /* the digest progress: the header's bottom edge */
 .kv-lect-edge { position: relative; height: 2px; margin-top: 12px; background: var(--background-modifier-border); border-radius: 2px; overflow: hidden; }
-.kv-lect-edge-fill { height: 100%; width: 0; background: var(--knut-accent); transition: width .4s ease; }
+.kv-lect-edge-fill { height: 100%; width: 0; background: var(--kvt-accent); transition: width .4s ease; }
 .kv-lect-edge:hover { height: 4px; margin-top: 10px; }
 /* compact while scrolling through the notes: just title, buttons and the edge */
 .kv-sticky-head.is-compact { padding-top: 6px; }
@@ -501,7 +501,7 @@ body {
 /* the lecture's cards at the end of the note */
 .kv-card-footer:has(.kv-lect-cards) { flex-wrap: wrap; }
 .kv-lect-cards { flex: 1 1 100%; margin-bottom: 14px; }
-.kv-sticky-head.is-drop { outline: 2px dashed var(--knut-accent); outline-offset: 4px; border-radius: 12px; }
+.kv-sticky-head.is-drop { outline: 2px dashed var(--kvt-accent); outline-offset: 4px; border-radius: 12px; }
 
 /* ===== Phase 3 · live session canvas ===== */
 .kv-card-review.is-hidden { display: none; }
@@ -510,30 +510,30 @@ body {
 .kv-session .kv-sticky-head.is-compact .kv-card-title { font-size: 1.1em; }
 /* the session's cards live in the header row now */
 .kv-session .markdown-reading-view .kv-sec-cards, .kv-session .markdown-reading-view .kv-in-cards { display: none; }
-.kv-canvas-status { display: flex; align-items: center; gap: 8px; margin: 8px 0 2px; font-family: var(--knut-font-mono); font-size: var(--font-ui-small); color: var(--text-muted); }
-.kv-canvas-status .knut-pill-star { color: var(--knut-clay); }
+.kv-canvas-status { display: flex; align-items: center; gap: 8px; margin: 8px 0 2px; font-family: var(--kvt-font-mono); font-size: var(--font-ui-small); color: var(--text-muted); }
+.kv-canvas-status .kvt-pill-star { color: var(--kvt-clay); }
 .kv-card-row { display: flex; gap: 10px; overflow-x: auto; padding: 12px 2px 6px; scrollbar-width: none; }
 .kv-card-row::-webkit-scrollbar { display: none; }
 .kv-row-card { flex: 0 0 auto; width: 118px; aspect-ratio: 63 / 88; border-radius: 10px !important; padding: 10px 10px 8px; display: flex; flex-direction: column; gap: 6px; cursor: pointer;
   border: 1px solid var(--background-modifier-border); transition: transform .25s cubic-bezier(.2, .8, .2, 1), box-shadow .25s ease, border-color .2s ease; }
 .kv-row-card .kv-row-top { display: flex; align-items: center; justify-content: space-between; min-height: 20px; }
-.kv-row-card .knut-seal { position: static !important; width: 20px; height: 20px; margin-left: auto; }
+.kv-row-card .kvt-seal { position: static !important; width: 20px; height: 20px; margin-left: auto; }
 .kv-row-role { font-size: 10px; font-weight: 650; letter-spacing: .06em; text-transform: uppercase; color: var(--text-muted); }
 .kv-row-title { font-size: 12.5px; font-weight: 650; line-height: 1.2; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
-.kv-row-pts { margin-top: auto; align-self: flex-end; font-size: 1.3em; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--knut-accent); line-height: 1; }
+.kv-row-pts { margin-top: auto; align-self: flex-end; font-size: 1.3em; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--kvt-accent); line-height: 1; }
 .kv-row-card.is-done { opacity: .78; }
-.kv-row-card.is-current { border-color: var(--knut-accent) !important; box-shadow: 0 0 0 1px var(--knut-accent), 0 8px 18px -10px rgba(0, 0, 0, .5); transform: translateY(-4px); opacity: 1; }
+.kv-row-card.is-current { border-color: var(--kvt-accent) !important; box-shadow: 0 0 0 1px var(--kvt-accent), 0 8px 18px -10px rgba(0, 0, 0, .5); transform: translateY(-4px); opacity: 1; }
 /* canvas blocks */
 .kv-session .markdown-reading-view .kv-sec-now h2, .kv-session .markdown-reading-view .kv-sec-board h2, .kv-session .markdown-reading-view .kv-sec-your-answer h2, .kv-session .markdown-reading-view .kv-sec-parking-lot h2 {
   font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: var(--text-faint); border: 0; margin-top: 26px; }
-.kv-session .markdown-reading-view .kv-sec-now h2 { color: var(--knut-accent); }
+.kv-session .markdown-reading-view .kv-sec-now h2 { color: var(--kvt-accent); }
 .kv-session .kv-in-now .callout { font-size: 1.05em; }
 .kv-session .kv-in-your-answer { border: 1px dashed var(--background-modifier-border); border-radius: 10px; padding: 4px 14px; min-height: 2.6em; color: var(--text-normal); }
 .kv-session .kv-in-parking-lot { color: var(--text-muted); font-size: var(--font-ui-small); }
 .kv-session .markdown-reading-view .kv-sec-empty { display: none; }
-.kv-canvas-status.is-waiting code { cursor: pointer; color: var(--knut-clay); background: transparent; padding: 0; }
-.kv-canvas-status.is-waiting .knut-pill-star { animation: knut-spin 2.4s linear infinite; display: inline-block; }
-.knut-motion-still .kv-canvas-status.is-waiting .knut-pill-star { animation: none; }
+.kv-canvas-status.is-waiting code { cursor: pointer; color: var(--kvt-clay); background: transparent; padding: 0; }
+.kv-canvas-status.is-waiting .kvt-pill-star { animation: kvt-spin 2.4s linear infinite; display: inline-block; }
+.kvt-motion-still .kv-canvas-status.is-waiting .kvt-pill-star { animation: none; }
 
 /* ===== session log: calmer spacing, pill bar with its button, cards centred over the bar ===== */
 .kv-session .kv-card-eyebrow { margin-bottom: 8px; }
@@ -559,7 +559,7 @@ body {
 .kv-session .markdown-reading-view .kv-log-head h3 { display: flex; align-items: baseline; gap: 10px; margin: 10px 0 !important; padding: 10px 0; border-bottom: 1px solid var(--background-modifier-border); font-size: 1.05em; }
 .kv-session .markdown-reading-view .kv-log-head h3::before { content: "▸"; color: var(--text-faint); font-size: .8em; transition: transform .15s ease; display: inline-block; }
 .kv-session .markdown-reading-view .kv-log-head.is-open h3::before { transform: rotate(90deg); }
-.kv-session .markdown-reading-view .kv-log-head:hover h3::before { color: var(--knut-accent); }
+.kv-session .markdown-reading-view .kv-log-head:hover h3::before { color: var(--kvt-accent); }
 .kv-session .markdown-reading-view .kv-log-head .heading-collapse-indicator { display: none; }
 /* log part headings (Obsidian's own folds): a quiet row each */
 .kv-session .markdown-reading-view .kv-in-log h3 { margin: 6px 0 !important; padding: 8px 0; border-bottom: 1px solid var(--background-modifier-border); font-size: 1.05em; }
@@ -569,20 +569,20 @@ body {
 .kv-topic-head { display: grid !important; grid-template-columns: 168px minmax(0, 1fr); gap: 28px; align-items: start; justify-content: start !important; margin: 8px 0 34px !important; font-size: inherit !important; }
 .kv-note-card { position: relative; aspect-ratio: 63 / 88; border-radius: 12px !important; padding: 12px 12px 10px; display: flex; flex-direction: column; gap: 6px; overflow: hidden; border: 1px solid var(--background-modifier-border); }
 .kv-note-card-top { display: flex; align-items: center; justify-content: space-between; min-height: 22px; }
-.kv-note-card-top .knut-seal { position: static !important; width: 22px; height: 22px; }
+.kv-note-card-top .kvt-seal { position: static !important; width: 22px; height: 22px; }
 .kv-note-card-meta { font-size: 9.5px; color: var(--text-faint); }
 .kv-note-card-title { font-weight: 700; font-size: 15px; line-height: 1.2; letter-spacing: -.01em; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; margin-top: 4px; }
-.kv-note-card-pts { margin-top: auto; align-self: flex-end; font-size: 1.6em; font-weight: 750; line-height: 1; color: var(--knut-accent); font-variant-numeric: tabular-nums; }
+.kv-note-card-pts { margin-top: auto; align-self: flex-end; font-size: 1.6em; font-weight: 750; line-height: 1; color: var(--kvt-accent); font-variant-numeric: tabular-nums; }
 .kv-note-card-courses { font-size: 9.5px; color: var(--text-faint); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .kv-note-card:not(:has(.kv-note-card-pts)) .kv-note-card-courses { margin-top: auto; }
 .kv-note-facts { display: flex; flex-direction: column; gap: 9px; min-width: 0; padding-top: 4px; }
-.kv-note-kind { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: var(--knut-accent); }
+.kv-note-kind { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: var(--kvt-accent); }
 .kv-note-aliases { color: var(--text-faint); font-size: var(--font-ui-smaller); line-height: 1.5; margin-top: -3px; }
 .kv-note-fact { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 12px; font-size: var(--font-ui-small); line-height: 1.45; }
 .kv-note-fact-l { color: var(--text-faint); }
 .kv-note-fact-v { color: var(--text-muted); min-width: 0; }
 .kv-note-link { color: var(--text-muted) !important; text-decoration: none !important; border-bottom: 1px solid color-mix(in srgb, var(--text-faint) 40%, transparent); }
-.kv-note-link:hover { color: var(--knut-accent) !important; border-color: var(--knut-accent); }
+.kv-note-link:hover { color: var(--kvt-accent) !important; border-color: var(--kvt-accent); }
 .kv-note-actions { display: flex; gap: 4px; margin-top: 6px; }
 .kv-note-actions .kv-card-btn { width: 30px; height: 30px; min-width: 30px; padding: 0 !important; border-radius: 50% !important; border-color: transparent !important; }
 .kv-note-actions .kv-card-btn:hover, .kv-note-actions .kv-card-btn.is-on { border-color: var(--background-modifier-border) !important; color: var(--text-normal); }
@@ -598,7 +598,7 @@ body {
 .kv-row-foot { margin-top: auto; display: flex; align-items: flex-end; justify-content: space-between; gap: 6px; }
 .kv-row-foot .kv-row-pts { margin-top: 0; }
 .kv-row-conf { font-size: 9.5px; color: var(--text-faint); line-height: 1.2; }
-.kv-row-conf.is-off { color: var(--knut-clay); }
+.kv-row-conf.is-off { color: var(--kvt-clay); }
 
 /* ---- the header compacts smoothly: rows slide shut and fade, the title and buttons shrink, all on one curve */
 .kv-sticky-head { --kv-ease: cubic-bezier(.22, .8, .24, 1); transition: padding .34s var(--kv-ease); }
@@ -613,7 +613,7 @@ body {
 .kv-sticky-head .kv-lect-titlerow .kv-card-title, .kv-session .kv-sticky-head .kv-card-title { transition: font-size .34s var(--kv-ease), font-weight .34s ease; }
 .kv-sticky-head .kv-lect-actions .kv-card-btn { transition: width .34s var(--kv-ease), height .34s var(--kv-ease), min-width .34s var(--kv-ease), border-color .12s ease, color .12s ease; }
 .kv-sticky-head .kv-lect-edge { transition: margin .34s var(--kv-ease), height .15s ease; }
-.knut-motion-still .kv-sticky-head, .knut-motion-still .kv-sticky-head * { transition: none !important; }
+.kvt-motion-still .kv-sticky-head, .kvt-motion-still .kv-sticky-head * { transition: none !important; }
 
 /* a folded section has no content in the page, so "heading next to heading" no longer means empty: only the
    file-based check (.kv-sec-empty) hides a section */
@@ -667,9 +667,9 @@ body {
 .is-mobile .kv-topic .markdown-source-view.mod-cm6 .cm-sizer { margin-top: 12px !important; margin-bottom: 24px !important; }
 
 /* Obsidian now draws its buttons and fields with squircle corners (corner-shape), which turns every pill into a
-   rounded box. Knut's own UI keeps truly round corners: pills, circles and rounded cards. */
-:is(.kv-dash, .kv-card-view, .kv-asg, .kv-study, .kp-app, .kv-sem-pop, .kv-dp, .kv-pack-overlay, .knut-pill, .kv-toast) :is(button, input, select, textarea, .kv-seg, [class*="kv-"], [class*="knut-"], [class*="kp-"]),
-:is(button, input, select)[class*="kv-"], :is(button, input, select)[class*="knut-"], :is(button, input, select)[class*="kp-"] { corner-shape: round !important; }
+   rounded box. The vault's own UI keeps truly round corners: pills, circles and rounded cards. */
+:is(.kv-dash, .kv-card-view, .kv-asg, .kv-study, .kp-app, .kv-sem-pop, .kv-dp, .kv-pack-overlay, .kvt-pill, .kv-toast) :is(button, input, select, textarea, .kv-seg, [class*="kv-"], [class*="kvt-"], [class*="kp-"]),
+:is(button, input, select)[class*="kv-"], :is(button, input, select)[class*="kvt-"], :is(button, input, select)[class*="kp-"] { corner-shape: round !important; }
 
 /* thesis section header (thesis mode) */
 .kv-sec-late { color: var(--text-error); }

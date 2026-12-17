@@ -220,14 +220,14 @@ function gameCard(node, key, { open, title, card, sealParent, holo }) {
   node.querySelectorAll(":scope > .kv-gcard-back").forEach((b) => b.remove());
   if (!open) {
     // face down still a card in the hand: it swivels like the others, no seal
-    if (window.knut?.decorate) window.knut.decorate(node, null, "normal"); else node.classList.add("knut-card");
-    el("div", "kv-gcard-back knut-card-back", node).setAttribute("aria-hidden", "true"); return node;
+    if (window.kvt?.decorate) window.kvt.decorate(node, null, "normal"); else node.classList.add("kvt-card");
+    el("div", "kv-gcard-back kvt-card-back", node).setAttribute("aria-hidden", "true"); return node;
   }
   // holo: a card you nailed (first try, or a top score) gets the frontier foil rim and seal
   const state = holo ? "frontier" : card && card.interest === "starred" ? "starred" : "normal";
-  if (window.knut?.decorate) window.knut.decorate(node, title, state, sealParent); else node.classList.add("knut-card");
-  if (prev === "down" && window.knut?.motion?.() !== "still") {
-    const b = el("div", "kv-gcard-back knut-card-back is-turning", node); b.setAttribute("aria-hidden", "true");
+  if (window.kvt?.decorate) window.kvt.decorate(node, title, state, sealParent); else node.classList.add("kvt-card");
+  if (prev === "down" && window.kvt?.motion?.() !== "still") {
+    const b = el("div", "kv-gcard-back kvt-card-back is-turning", node); b.setAttribute("aria-hidden", "true");
     node.classList.add("is-turning");
     setTimeout(() => { b.remove(); node.classList.remove("is-turning"); }, 700);
   }

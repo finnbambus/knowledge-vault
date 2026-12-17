@@ -1,4 +1,4 @@
-/* Pocket, Knut on the phone: one column, big tap targets, the theme's own colours and accent */
+/* Pocket, the vault on the phone: one column, big tap targets, the theme's own colours and accent */
 .kp {
   --kp-accent: var(--interactive-accent);
   --kp-soft: color-mix(in srgb, var(--interactive-accent) 16%, transparent);
@@ -103,13 +103,13 @@
   aspect-ratio: 63 / 88; height: auto !important; min-width: 0; padding: 12px 12px 10px !important; border: 0 !important; border-radius: 14px !important;
   background-color: var(--kp-face) !important; box-shadow: var(--kp-shadow) !important; color: var(--text-normal); overflow: hidden;
   transition: box-shadow .15s ease, opacity .15s ease, transform .1s ease; }
-.kp-gc.knut-card, .kp-gc.knut-card.knut-tilt { transform: none !important; }
+.kp-gc.kvt-card, .kp-gc.kvt-card.kvt-tilt { transform: none !important; }
 .kp-gc:active { transform: scale(.98) !important; }
 .kp-gc-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 6px; min-height: 20px; }
 .kp-gc-meta { display: flex; flex-direction: column; min-width: 0; color: var(--text-faint); font-size: 10px; line-height: 1.25; white-space: nowrap; overflow: hidden; font-weight: 450; }
 .kp-gc-meta span:empty { display: none; }
 .kp-gc-corner { flex: 0 0 auto; display: flex; }
-.kp-gc .kp-gc-corner .knut-seal { position: static !important; width: 22px; height: 22px; }
+.kp-gc .kp-gc-corner .kvt-seal { position: static !important; width: 22px; height: 22px; }
 .kp-gc-title { margin-top: 9cqw; font-weight: 700; font-size: clamp(13px, 9.4cqw, 16px); line-height: 1.22; letter-spacing: -.005em;
   display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; overflow-wrap: anywhere; hyphens: auto; }
 .kp-gc-one { margin-top: 6px; color: var(--text-muted); font-size: 12px; line-height: 1.38; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 5; overflow: hidden; }
@@ -168,7 +168,7 @@
 .kp-opts .kp-gc::before { inset: 4px; border-radius: 8px; }
 .kp-opts .kp-gc-top { min-height: 0; }
 .kp-opts .kp-gc-meta { font-size: 8.5px; }
-.kp-opts .kp-gc .kp-gc-corner .knut-seal { width: 16px; height: 16px; }
+.kp-opts .kp-gc .kp-gc-corner .kvt-seal { width: 16px; height: 16px; }
 .kp-opts .kp-gc-title { margin-top: 8px; font-size: 12.5px; line-height: 1.2; -webkit-line-clamp: 6; hyphens: auto; }
 .kp-opts .kp-gc-foot { padding-top: 4px; }
 .kp-opts .kp-gc-courses { font-size: 8.5px; }

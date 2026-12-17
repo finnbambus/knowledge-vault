@@ -1,4 +1,4 @@
-// Pure helpers: read Knut's session logs, lecture notes and tutor.py commands.
+// Pure helpers: read the tutor's session logs, lecture notes and tutor.py commands.
 // No `$` here, so the tests can exercise them directly.
 
 /** Split a shell command into words, honouring "double" and 'single' quotes. */
@@ -29,7 +29,7 @@ export function words(command: string): string[] {
 export type Script = { script: string; sub: string; args: string[] }
 
 /** `python3 _meta/scripts/<script>.py <sub> …` → its parts; null for any other command. */
-export function knutCommand(command: string): Script | null {
+export function kvtCommand(command: string): Script | null {
   const w = words(command.trim())
   if (w.length < 2 || !/^python3?$/.test(w[0] ?? '')) return null
   const m = /(?:^|\/)_meta\/scripts\/([\w-]+)\.py$/.exec(w[1] ?? '')
@@ -107,7 +107,7 @@ export function plain(s: string): string {
     .trim()
 }
 
-/** The question Knut put on the canvas (`## Now`): its callout title and its text. */
+/** The question the tutor put on the canvas (`## Now`): its callout title and its text. */
 export function question(now: string): { head: string | null; text: string | null } {
   const lines = now.split('\n')
   const i = lines.findIndex(l => /^>\s*\[!question\]/i.test(l))
@@ -187,7 +187,7 @@ export function scoreColor(points: number): 'success' | 'warning' | 'error' {
   return points >= 10 ? 'success' : points >= 7 ? 'warning' : 'error'
 }
 
-/** Knut's one-line reaction to a score; mellow on purpose. */
+/** The tutor's one-line reaction to a score; mellow on purpose. */
 export function reaction(points: number): string {
   if (points >= 13) return 'that one is yours.'
   if (points >= 10) return 'solid.'
@@ -196,10 +196,10 @@ export function reaction(points: number): string {
   return "tomorrow, then. That's how it sticks."
 }
 
-/** A friendly one-liner for a tool row Knut made; null leaves the row as it is. */
+/** A friendly one-liner for a tool row the tutor made; null leaves the row as it is. */
 export function toolLine(tool: string, input: Record<string, unknown>): string | null {
   if (tool === 'Bash') {
-    const s = knutCommand(str(input.command))
+    const s = kvtCommand(str(input.command))
     if (!s) return null
     const a = s.args
     if (s.script === 'tutor') {
@@ -247,7 +247,7 @@ export function toolLine(tool: string, input: Record<string, unknown>): string |
   return null
 }
 
-/** Several folded calls as one line, when every call is Knut's own. */
+/** Several folded calls as one line, when every call is the tutor's own. */
 export function groupLine(calls: ReadonlyArray<{ tool: string; input: unknown }>): string | null {
   const lines = calls.map(c => toolLine(c.tool, (c.input ?? {}) as Record<string, unknown>))
   if (!lines.length || lines.some(l => l === null)) return null
@@ -261,13 +261,13 @@ export function groupLine(calls: ReadonlyArray<{ tool: string; input: unknown }>
   return lines.length === 1 ? lines[0]! : `${lines[0]} · +${lines.length - 1} more`
 }
 
-/** Spinner words while Knut works, picked by what he is doing. */
+/** Spinner words while the tutor works, picked by what it is doing. */
 export const SPINNER = {
-  answer: ['Knut reads your answer', 'Knut weighs your answer', 'Knut hums and reads'],
-  notes: ['Knut leafs through your notes', 'Knut checks the card', 'Knut finds the lecture'],
-  slides: ['Knut checks the slides', 'Knut squints at a slide'],
-  question: ['Knut sharpens the next question', 'Knut picks the next question'],
-  thinking: ['Knut thinks it over', 'Knut looks out of the window', 'Knut taps his pen'],
+  answer: ['Reading your answer', 'Weighing your answer', 'Humming and reading'],
+  notes: ['Leafing through your notes', 'Checking the card', 'Finding the lecture'],
+  slides: ['Checking the slides', 'Squinting at a slide'],
+  question: ['Sharpening the next question', 'Picking the next question'],
+  thinking: ['Thinking it over', 'Looking out of the window', 'Tapping the pen'],
 } as const
 
 export type Mood = keyof typeof SPINNER

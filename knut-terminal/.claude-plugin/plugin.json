@@ -1,7 +1,0 @@
-{
-  "name": "knut-terminal",
-  "version": "0.1.0",
-  "description": "Knut in the terminal: a calm leader above the prompt (card, knowledge meter, digest progress), one-key replies, one-line tool rows and a little personality.",
-  "author": { "name": "Knowledge Vault contributors" },
-  "types": "./types/index.d.ts"
-}

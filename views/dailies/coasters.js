@@ -7,14 +7,14 @@ const PEN = "var(--kv-pen)";
 const INK = { linkle: "#1f5f5a", magnitidal: "#1f4f8a", catfishing: "#9c3b26", driftle: "#5b5a1f", speedrun: "#a3561c" };
 const SUB = { linkle: "chain lager", magnitidal: "tidal pale ale", catfishing: "bottom-feeder stout", driftle: "sonar sour", speedrun: "shortcut session IPA" };
 
-// fonts for the print and the pen, from _meta/knut/fonts (loaded once per session)
+// fonts for the print and the pen, from _meta/kv-tools/fonts (loaded once per session)
 async function ready() {
   if (window.__kvCoasterFonts) return window.__kvCoasterFonts;
   window.__kvCoasterFonts = (async () => {
     const load = async (family, file, desc = {}) => {
-      try { const buf = await app.vault.adapter.readBinary(`_meta/knut/fonts/${file}`); const f = new FontFace(family, buf, desc); await f.load(); document.fonts.add(f); } catch (e) {}
+      try { const buf = await app.vault.adapter.readBinary(`_meta/kv-tools/fonts/${file}`); const f = new FontFace(family, buf, desc); await f.load(); document.fonts.add(f); } catch (e) {}
     };
-    await Promise.all([load("KnutSilk", "Silkscreen-400.woff2"), load("KnutSilkBold", "Silkscreen-700.woff2"), load("KnutMarker", "PermanentMarker-400.woff2")]);
+    await Promise.all([load("KvtSilk", "Silkscreen-400.woff2"), load("KvtSilkBold", "Silkscreen-700.woff2"), load("KvtMarker", "PermanentMarker-400.woff2")]);
   })();
   return window.__kvCoasterFonts;
 }
@@ -38,7 +38,7 @@ const wob = (r, a) => (r() - 0.5) * a;
 const NS = "http://www.w3.org/2000/svg";
 function node(s, tag, a) { const n = document.createElementNS(NS, tag); for (const k in a) n.setAttribute(k, a[k]); s.appendChild(n); return n; }
 function svg(board) { const s = document.createElementNS(NS, "svg"); s.setAttribute("class", "kv-co-ink"); s.setAttribute("viewBox", `0 0 ${S} ${S}`); board.appendChild(s); return s; }
-function text(s, x, y, str, { size = 14, font = "KnutMarker", color = PEN, rot = 0, anchor = "start", op = 0.95 } = {}) {
+function text(s, x, y, str, { size = 14, font = "KvtMarker", color = PEN, rot = 0, anchor = "start", op = 0.95 } = {}) {
   const t = node(s, "text", { x, y, "font-family": font, "font-size": size, fill: color, "text-anchor": anchor, transform: `rotate(${rot} ${x} ${y})`, opacity: op });
   t.textContent = str; return t;
 }
@@ -114,8 +114,8 @@ function draw(board, g) {
   }
   glassRing(c, seed * 7 + 3);
   const print = svg(board), name = g.name.toUpperCase();
-  text(print, S / 2, 113, name, { size: name.length > 8 ? 16 : 19, font: "KnutSilkBold", color: ink, anchor: "middle", op: 1 });
-  text(print, S / 2, 124, SUB[g.id] || "", { size: 7.5, font: "KnutSilk", color: ink, anchor: "middle", op: 0.8 });
+  text(print, S / 2, 113, name, { size: name.length > 8 ? 16 : 19, font: "KvtSilkBold", color: ink, anchor: "middle", op: 1 });
+  text(print, S / 2, 124, SUB[g.id] || "", { size: 7.5, font: "KvtSilk", color: ink, anchor: "middle", op: 0.8 });
   node(print, "line", { x1: 22, y1: 131, x2: S - 22, y2: 131, stroke: ink, "stroke-width": 1, "stroke-dasharray": "3 3", opacity: 0.7 });
   grime(board, seed);
   // the tab: played, the key number circled; the streak underlined, holo cards as a star, today's result ticked

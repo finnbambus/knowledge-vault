@@ -1,4 +1,4 @@
-// Pocket: Knut on the phone — a daily multiple-choice review and a simple Explore list. No AI, no Node, works on iOS.
+// Pocket: the vault on the phone — a daily multiple-choice review and a simple Explore list. No AI, no Node, works on iOS.
 // Answers go to _meta/pocket/answers/answers-<date>.json only (cards are never written from the phone, so no sync conflicts);
 // `tutor.py pocket` on the computer counts them lightly into the schedule (it also runs before today/start).
 const app = dv.app, root = dv.container;
@@ -62,7 +62,7 @@ async function oneLine(c) {
 }
 
 // ---------- a card, drawn like the dashboard's game cards (meta + seal, title, courses), flat: no tilt
-const knutState = (c) => (c.off ? "ignored" : c.frontier ? "frontier" : c.interest === "starred" ? "starred" : c.interest === "less" ? "less" : c.count > 0 ? "reviewed" : "normal");
+const kvtState = (c) => (c.off ? "ignored" : c.frontier ? "frontier" : c.interest === "starred" ? "starred" : c.interest === "less" ? "less" : c.count > 0 ? "reviewed" : "normal");
 function cardEl(parent, c, opts = {}) {
   const n = el("button", "kp-gc" + (opts.cls ? " " + opts.cls : ""), parent);
   const top = el("div", "kp-gc-top", n), meta = el("div", "kp-gc-meta", top);
@@ -74,7 +74,7 @@ function cardEl(parent, c, opts = {}) {
   if (opts.dot) el("i", "kp-dot kp-m" + level(c) + (isDue(c) ? " is-due" : ""), foot);
   el("span", "kp-gc-courses", foot, c.courses.slice(0, 2).join(" · ") || "no course");
   // the seal and the card's halftone come from the kv-tools plugin when it runs here; the tilt is switched off
-  try { if (window.knut?.decorate) { window.knut.decorate(n, c.title, knutState(c), corner); n.classList.remove("knut-tilt"); } } catch (e) {}
+  try { if (window.kvt?.decorate) { window.kvt.decorate(n, c.title, kvtState(c), corner); n.classList.remove("kvt-tilt"); } } catch (e) {}
   if (!corner.childElementCount && c.interest === "starred") el("span", "kp-star", corner, "★");
   return n;
 }

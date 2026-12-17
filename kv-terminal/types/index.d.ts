@@ -1,5 +1,5 @@
 /** The lecture a digest session is working through, and how much of its notes is summarised. */
-export type KnutLecture = {
+export type KvtLecture = {
   name: string
   path: string
   /** 0–1: share of the Notes section's words that sit before the last digest marker */
@@ -10,7 +10,7 @@ export type KnutLecture = {
 }
 
 /** What the leader draws: read from the session log, which tutor.py keeps current. */
-export type KnutSession = {
+export type KvtSession = {
   path: string
   kind: string
   title: string
@@ -26,13 +26,13 @@ export type KnutSession = {
   prev: Record<string, number | null>
   /** confidence picked per card: unsure | fairly | sure */
   conf: Record<string, string>
-  lecture: KnutLecture | null
+  lecture: KvtLecture | null
 }
 
 declare module 'claude-code' {
   interface PluginState {
-    'knut-terminal': {
-      session: KnutSession | null
+    'kv-terminal': {
+      session: KvtSession | null
       mood: string
     }
   }

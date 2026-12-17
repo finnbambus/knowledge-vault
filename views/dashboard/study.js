@@ -133,7 +133,7 @@ async function render() {
     el("div", "kv-row-title", c, it.title);
     if (isDone && p.review_last_score != null) el("div", "kv-row-pts", c, String(p.review_last_score));
     const st = p.interest === "ignored" ? "ignored" : (p.frontier === true || p.frontier === "true") ? "frontier" : p.interest === "starred" ? "starred" : p.interest === "less" ? "less" : +p.review_count > 0 ? "reviewed" : "normal";
-    window.knut?.decorate(c, it.title, st, top);
+    window.kvt?.decorate(c, it.title, st, top);
     c.addEventListener("click", () => { ST.sel = it.title; render(); });
   });
   if (!live) el("div", "kv-hint kv-study-wait", root, "Paste the command into Claude Code. When the session starts, its live canvas takes over this panel.");
@@ -150,7 +150,7 @@ async function render() {
     const metaBox = el("div", "kv-tile-meta", top);
     el("span", "", metaBox, dm.deg); el("span", "", metaBox, dm.sem);
     const corner = el("div", "kv-card-corner", top);
-    window.knut?.decorate(t, it.title, p.interest === "ignored" ? "ignored" : (p.frontier === true || p.frontier === "true") ? "frontier" : p.interest === "starred" ? "starred" : p.interest === "less" ? "less" : +p.review_count > 0 ? "reviewed" : "normal", corner);
+    window.kvt?.decorate(t, it.title, p.interest === "ignored" ? "ignored" : (p.frontier === true || p.frontier === "true") ? "frontier" : p.interest === "starred" ? "starred" : p.interest === "less" ? "less" : +p.review_count > 0 ? "reviewed" : "normal", corner);
     const titleRow = el("div", "kv-study-title-row", t);
     link(titleRow, it.title, p.file.path, "kv-card-title");
     if (it.links_from) el("span", "kv-study-from", titleRow, `↔ ${it.links_from}`);

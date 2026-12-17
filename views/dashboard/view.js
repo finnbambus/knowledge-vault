@@ -83,10 +83,10 @@ function toast(msg) {
 // a copied prompt also opens the Claude Code sidebar (claude-sidebar plugin), terminal focused, ready to paste
 function openAgent() { try { const p = app.plugins?.plugins?.["claude-sidebar"]; if (p?.activateView) p.activateView(); } catch (e) {} }
 async function copy(text, what) {
-  if (!window.knut?.openAgent) setTimeout(openAgent, 0); // the plugin opens it itself when it is up to date
-  if (window.knut?.copy) {
+  if (!window.kvt?.openAgent) setTimeout(openAgent, 0); // the plugin opens it itself when it is up to date
+  if (window.kvt?.copy) {
     const full = dedent(text), first = full.trim().split("\n")[0], short = first.length > 72 ? first.slice(0, 70) + "…" : first;
-    await window.knut.copy(full, text.startsWith("/") ? "paste into Claude Code" : `${what} prompt · paste into Claude Code`, short); return;
+    await window.kvt.copy(full, text.startsWith("/") ? "paste into Claude Code" : `${what} prompt · paste into Claude Code`, short); return;
   }
   try { await navigator.clipboard.writeText(dedent(text)); toast(text.startsWith("/") ? `Copied ${text.split(" ")[0]} — paste it into Claude Code` : `${what} prompt copied — paste it into the Claude Code terminal`); }
   catch (e) { toast("Couldn't copy to the clipboard"); }
@@ -187,7 +187,7 @@ function swellLoop() {
   const step = (now) => {
     for (const cv of [...SWELLS]) if (!cv.isConnected) SWELLS.delete(cv);
     if (!SWELLS.size) { window.__kvSwellRaf = 0; return; }
-    const motion = document.body.classList.contains("knut-motion-full") || !document.body.className.includes("knut-motion-");
+    const motion = document.body.classList.contains("kvt-motion-full") || !document.body.className.includes("kvt-motion-");
     if (motion && now - last > 1000 / 12) { last = now; for (const cv of SWELLS) swellFrame(cv, now / 1000); } // 12 fps, a 10 s swell
     window.__kvSwellRaf = motion ? requestAnimationFrame(step) : 0;
   };
@@ -252,7 +252,7 @@ function fillSwell(grid, pick, slots) {
     const gap = slots ? Math.max(0, slots - cards) : cols > 1 && cards ? (cols - (cards % cols)) % cols : 0;
     const color = getComputedStyle(grid).getPropertyValue("--kv-accent").trim() || "#7d84ff";
     for (let i = 0; i < gap; i++) {
-      const c = el(pick ? "button" : "div", "kv-swell knut-card" + (pick ? " is-draw" : ""), grid);
+      const c = el(pick ? "button" : "div", "kv-swell kvt-card" + (pick ? " is-draw" : ""), grid);
       if (pick) { el("span", "kv-swell-label", c, pick.label); c.setAttribute("aria-label", pick.label); c.addEventListener("click", pick.onPick); } else c.setAttribute("aria-hidden", "true");
       const cv = el("canvas", "", c); cv.dataset.seed = String(i * 13 + cards); cv.dataset.color = color;
       requestAnimationFrame(() => { const r = c.getBoundingClientRect(), dpr = Math.min(2, window.devicePixelRatio || 1); cv.width = Math.round(r.width * dpr); cv.height = Math.round(r.height * dpr); swellFrame(cv, 3 + i); SWELLS.add(cv); swellLoop(); });
@@ -356,7 +356,7 @@ function slideSegs(scope) {
     new ResizeObserver(() => { if (!shown) shown = first(); else place(on(), true); }).observe(seg);
   }
 }
-window.knutPickDate = pickDate; // the assignment notes use the same picker
+window.kvtPickDate = pickDate; // the assignment notes use the same picker
 if (!root.__kvSegMO) { root.__kvSegMO = new MutationObserver(() => slideSegs(root)); root.__kvSegMO.observe(root, { childList: true, subtree: true }); }
 
 // small line icons, centred exactly in round buttons (font glyphs like ⚄ or ‹ sit off-centre)
@@ -409,9 +409,9 @@ function reviewedLog(sessions) {
   const leave = () => { if (held) { held.dispatchEvent(new PointerEvent("pointerleave", { bubbles: false })); held = null; } };
   document.addEventListener("pointermove", (e) => {
     const t = e.target instanceof Element ? e.target : null;
-    const over = t && !t.closest(".knut-tilt") && t.closest("button, .kv-cc-ctl, .kv-coin-add");
+    const over = t && !t.closest(".kvt-tilt") && t.closest("button, .kv-cc-ctl, .kv-coin-add");
     if (!over || !t.closest(".kv-dash")) { if (held && !(t && held.contains(t))) leave(); return; }
-    const under = document.elementsFromPoint(e.clientX, e.clientY).map((x) => x.closest(".knut-tilt")).find(Boolean) || null;
+    const under = document.elementsFromPoint(e.clientX, e.clientY).map((x) => x.closest(".kvt-tilt")).find(Boolean) || null;
     if (under !== held) leave();
     if (!under) return;
     held = under;
@@ -596,7 +596,7 @@ function render() {
     t?.classList.toggle("is-less", value === "less");
     t?.classList.toggle("is-ignored", value === "ignored" || (c.courseIgnored && value !== "starred"));
     c.off = value === "ignored" || (c.courseIgnored && value !== "starred");
-    if (t && window.knut) window.knut.setState(t, knutState(c));
+    if (t && window.kvt) window.kvt.setState(t, kvtState(c));
     toast(value === "normal" ? `${c.title}: back to normal` : value === "less" ? `${c.title}: less interesting — comes up later, still reviewed` : `${c.title}: ${value}`);
   }
   async function setCourseInterest(course, value) {
@@ -631,7 +631,7 @@ function render() {
     b.addEventListener("click", (e) => { e.stopPropagation(); onClick(e); });
     return b;
   }
-  const knutState = (c) => (c.off ? "ignored" : c.frontier ? "frontier" : c.interest === "starred" ? "starred" : c.interest === "less" ? "less" : c.count > 0 ? "reviewed" : "normal");
+  const kvtState = (c) => (c.off ? "ignored" : c.frontier ? "frontier" : c.interest === "starred" ? "starred" : c.interest === "less" ? "less" : c.count > 0 ? "reviewed" : "normal");
   // the one-liner field has a fixed height: show as many whole lines as fit, ending in "…"
   const fitLines = (n) => { if (!n.isConnected) return; const lh = parseFloat(getComputedStyle(n).lineHeight) || 16; n.style.webkitLineClamp = String(Math.max(1, Math.floor((n.clientHeight + 1) / lh))); };
   const oneLineRO = window.__kvOneLineRO || (window.__kvOneLineRO = new ResizeObserver((es) => es.forEach((e) => fitLines(e.target))));
@@ -661,7 +661,7 @@ function render() {
     iconBtn(acts, "Ignore / restore", "⊘", () => setInterest(c, c.interest === "ignored" ? "normal" : "ignored", t), "kv-ignore");
     iconBtn(acts, "Copy /deep-dive for this card", "↗", () => launch(`/deep-dive ${c.title}`, "Deep-dive", `Deep-dive · ${c.title}`,
       [{ title: c.title, role: "hub" }, ...rel(c).filter((x) => !x.off).slice(0, 8).map((x) => ({ title: x.title, role: "linked", links_from: c.title }))]), "kv-launch");
-    window.knut?.decorate(t, c.title, knutState(c), corner);
+    window.kvt?.decorate(t, c.title, kvtState(c), corner);
     return t;
   }
   // an arc of LED dots, two rings on the same angles (like the activity matrix), lit up to frac
@@ -932,7 +932,7 @@ function render() {
       setTimeout(() => document.addEventListener("click", outside, true), 0);
       const row = (label, sub) => { const r = el("div", "kv-sem-pop-row", pop); el("div", "kv-sem-pop-l", r, label); if (sub) el("div", "kv-sem-pop-s", r, sub); return r; };
       if (ctx.viewSem) { const bk = row("← Back to the current semester", ""); bk.classList.add("is-action"); bk.addEventListener("click", () => { close(); store.set("sem-view", ""); render(); }); }
-      // old semesters: every Degrees/<degree>/Semester … folder (Knut's and the migrated ones share the structure)
+      // old semesters: every Degrees/<degree>/Semester … folder (new and migrated ones share the structure)
       const r1 = row("Old semester", "open a past semester here");
       const sel = el("select", "dropdown kv-sem-pop-sel", r1);
       el("option", "", sel, ctx.viewSem ? ctx.viewSem.sem : "Pick a semester…").value = "";
@@ -1039,7 +1039,7 @@ function render() {
       document.querySelectorAll(".kv-pack-overlay").forEach((x) => x.remove());
       const ov = document.body.appendChild(document.createElement("div")); ov.className = "kv-pack-overlay";
       { const cs = getComputedStyle(root); for (const v of ["--kv-accent", "--kv-accent-soft", "--kv-pill-h", "--kv-gap"]) { const x = cs.getPropertyValue(v); if (x) ov.style.setProperty(v, x.trim()); } } // the overlay lives outside the dashboard: carry its theme over
-      const still = document.body.classList.contains("knut-motion-still");
+      const still = document.body.classList.contains("kvt-motion-still");
       const save = async (path) => { if (!st.opened.includes(path)) st.opened.push(path); try { await app.vault.adapter.write(PF, JSON.stringify(st, null, 1)); } catch (e) {} };
       const close = () => { ov.classList.add("is-out"); setTimeout(() => ov.remove(), 260); document.removeEventListener("keydown", onKey); };
       const onKey = (e) => { if (e.key === "Escape") close(); };
@@ -1053,7 +1053,7 @@ function render() {
         el("span", "kv-pack-count", top, pending.length > 1 ? `pack ${k + 1} of ${pending.length}` : "new card pack");
         const later = el("button", "kv-sem-btn", top, "Later"); later.addEventListener("click", close);
         const stage = el("div", "kv-pack-stage", ov);
-        // the pack: a Bayer-dithered foil with a slow halftone swell, dotted crimped ends, KNUT over the lecture's seal as a stamp
+        // the pack: a Bayer-dithered foil with a slow halftone swell, dotted crimped ends, KVT over the lecture's seal as a stamp
         const tone = packTone();
         const pack = el("div", "kv-pack", stage);
         pack.style.setProperty("--pk-deep", tone.deep); pack.style.setProperty("--pk-dark", tone.dark); pack.style.setProperty("--pk-light", tone.light);
@@ -1063,10 +1063,10 @@ function render() {
         const sw = el("canvas", "kv-pack-swell", body); sw.width = 240; sw.height = 310; sw.dataset.seed = String(k * 7 + 3); sw.dataset.color = tone.light; SWELLS.add(sw); swellFrame(sw, 0); swellLoop();
         el("div", "kv-pack-shine", body);
         el("div", "kv-pack-frame", body);
-        el("div", "kv-pack-title", body, "KNUT");
+        el("div", "kv-pack-title", body, "KVT");
         el("div", "kv-pack-sub", body, "lecture pack");
         const stamp = el("div", "kv-pack-stamp", body);
-        const sealEl = el("i", "kv-pack-seal", stamp); sealEl.style.setProperty("--seal", `url(${window.knut?.seal?.(l.file.name) || ""})`);
+        const sealEl = el("i", "kv-pack-seal", stamp); sealEl.style.setProperty("--seal", `url(${window.kvt?.seal?.(l.file.name) || ""})`);
         const cnt = el("div", "kv-pack-cnt", body);
         el("div", "kv-pack-n", cnt, String(titles.length).padStart(2, "0"));
         el("div", "kv-pack-nl", cnt, titles.length === 1 ? "new card" : "new cards");
@@ -1076,7 +1076,7 @@ function render() {
         el("div", "kv-pack-info-h", info, c.file.name);
         el("div", "kv-pack-info-t", info, `L${String(l.lecture || "?").padStart(2, "0")} · ${l.file.name.replace(/^.* L\d+ - /, "")}`);
         const hint = el("div", "kv-pack-hint", stage, "click to open");
-        window.knut?.tilt?.(pack);
+        window.kvt?.tilt?.(pack);
         // the cards, a page at a time: only as many as fit the window
         const fitCount = () => {
           const W = Math.min(1100, window.innerWidth * 0.92) - 36, H = window.innerHeight * 0.72 - 36;
@@ -1092,7 +1092,7 @@ function render() {
           part.forEach((t, i) => {
             const cardEl = el("div", "kv-pack-card", fan);
             const inner = el("div", "kv-pack-inner", cardEl);
-            el("div", "kv-pack-back knut-card-back", inner);
+            el("div", "kv-pack-back kvt-card-back", inner);
             const front = el("div", "kv-grid kv-pack-front", inner);
             tile(front, byTitle[t]);
             setTimeout(() => cardEl.classList.add("is-in"), still ? 0 : 40 + i * 70);
@@ -1424,10 +1424,10 @@ function render() {
       const drawPile = (n) => {
         cardsBox.querySelectorAll(".kv-cc-back").forEach((c) => c.remove());
         for (let i = 0; i < n; i++) {
-          const c = el("div", "kv-cc-back knut-card-back", cardsBox);
+          const c = el("div", "kv-cc-back kvt-card-back", cardsBox);
           c.style.left = n === 1 ? "20%" : `${(i * 40) / (n - 1)}%`; c.style.zIndex = String(i + 1);
           cardsBox.insertBefore(c, cardsBox.querySelector(".kv-cc-ctl"));
-          window.knut?.tilt?.(c);
+          window.kvt?.tilt?.(c);
         }
       };
       // on the deck: the session length in minutes (− / +, a card is about 15 min), then Start session
@@ -1455,7 +1455,7 @@ function render() {
       const eb = el("button", "kv-sem-btn kv-cc-sheet-btn", sheetW, "Start exam");
       eb.addEventListener("click", (e) => { e.stopPropagation(); copy(cmd("mock"), "Mock exam"); });
       // each card tilts toward the pointer on its own, like every other card (the plugin's tilt)
-      window.knut?.tilt?.(sheet);
+      window.kvt?.tilt?.(sheet);
       if (date && days >= 0) {
         const tagged = courseFiles(course).filter((x) => x.tag === "exam").map((x) => x.file);
         const files = [...new Set([...tagged, ...app.vault.getFiles().filter((f) => f.path.startsWith(`Slides/${name}/`) && /exam|klausur|mock|probe|past|altklausur/i.test(f.name) && !courseFiles(course).some((x) => x.file === f))])];
@@ -1595,7 +1595,7 @@ function render() {
     }
     // numbers roll up like an odometer: each digit spins from 0 to its value, one after the other
     function odoRoll(v, delay = 0) {
-      const t = v.textContent; if (!/\d/.test(t) || document.body.classList.contains("knut-motion-still")) return;
+      const t = v.textContent; if (!/\d/.test(t) || document.body.classList.contains("kvt-motion-still")) return;
       v.textContent = ""; v.classList.add("kv-odo"); v.setAttribute("aria-label", t);
       [...t].forEach((ch, i) => {
         if (!/\d/.test(ch)) { el("span", "kv-odo-ch", v, ch); return; }
@@ -1787,7 +1787,7 @@ function render() {
         });
       }
       if (grade != null) coin.addEventListener("contextmenu", (e) => { e.preventDefault(); e.stopPropagation(); gradePop(coin, course, grade, scale); });
-      window.knut?.tilt?.(coin);
+      window.kvt?.tilt?.(coin);
       // two stats either side of the coin: cards and reviews on the left, recaps and the time studied on the right
       const live = own.filter((c) => !c.off), reviews = live.reduce((a, c) => a + (c.count || 0), 0);
       const recaps = lects.filter((l) => l.recapped).length;
@@ -1906,7 +1906,7 @@ function render() {
         catch (e) { toast("Couldn't delete the lecture"); }
         setTimeout(() => render(), 250);
       }, "kv-del-btn");
-      if (slides.length) { const b = iconBtn(tools, `Open slides beside this pane (${slides.map((x) => x.name).join(", ")})`, "", () => (window.knut?.openDecks ? window.knut.openDecks(slides) : slides.forEach(openSide)), "kv-slides-btn"); b.innerHTML = SLIDES_SVG; }
+      if (slides.length) { const b = iconBtn(tools, `Open slides beside this pane (${slides.map((x) => x.name).join(", ")})`, "", () => (window.kvt?.openDecks ? window.kvt.openDecks(slides) : slides.forEach(openSide)), "kv-slides-btn"); b.innerHTML = SLIDES_SVG; }
       // the processed lecture's cards, folded under the row
       if (s.st === "processed" && topics.length) cardFan(parent, row, info, topics);
     }
@@ -1937,7 +1937,7 @@ function render() {
           el("div", "kv-gc-title", fc, n);
           el("div", "kv-gc-courses", fc, (c.courses || []).join(" · ") || "no course");
           fc.addEventListener("click", (e) => openNote(c.path, e));
-          window.knut?.decorate(fc, n, knutState(c), corner);
+          window.kvt?.decorate(fc, n, kvtState(c), corner);
         });
         if (!fan.__ro) { fan.__ro = new ResizeObserver(() => requestAnimationFrame(lay)); fan.__ro.observe(fan); }
       };
@@ -2256,10 +2256,10 @@ function render() {
   const greetText = `${hour < 12 ? "Good morning" : hour < 18 ? "Good afternoon" : "Good evening"}${KV.name ? ", " + KV.name : ""}`;
   const greet = el("div", "kv-greet", hl, greetText);
   // boot line: on the first open of the day the greeting types itself like a terminal prompt, once
-  if (store.get("boot-day", "") !== TODAY && !document.body.classList.contains("knut-motion-still")) {
+  if (store.get("boot-day", "") !== TODAY && !document.body.classList.contains("kvt-motion-still")) {
     store.set("boot-day", TODAY);
     greet.textContent = "";
-    const pre = el("span", "kv-boot-pre", greet, "knut › "), txt = el("span", "", greet), caret = el("span", "kv-boot-caret", greet);
+    const pre = el("span", "kv-boot-pre", greet, "kvt › "), txt = el("span", "", greet), caret = el("span", "kv-boot-caret", greet);
     let i = 0;
     const type = () => {
       if (!greet.isConnected) return;
@@ -2282,7 +2282,7 @@ function render() {
   ["review", "semester", "dailies", "explore"].forEach((k) => root.classList.toggle("kv-tab-" + k, TAB === k));
   // the ticker can be switched off per tab in the plugin settings: the strip stays as a blank placeholder, so the
   // header keeps its spacing and the switch animation still plays over it
-  root.classList.toggle("kv-ticker-off", window.knut?.settings?.tickers?.[TAB] === false);
+  root.classList.toggle("kv-ticker-off", window.kvt?.settings?.tickers?.[TAB] === false);
   window.__kvDashRerender = async (reloadConfig) => { if (reloadConfig) await loadKV(); if (root.isConnected) render(); }; // the plugin settings redraw the dashboard
   // the tab switcher: one pill slides to the chosen tab, then only the page below changes (the header row stays put)
   const tabs = el("div", "kv-seg kv-tabs", head);
@@ -2299,7 +2299,7 @@ function render() {
       head.querySelector(".kv-head-opt")?.classList.add("is-out");
       // only the page under the header fades: out while the pill slides, then the new tab fades in (the header is
       // rebuilt identically in the same frame, so it never flickers)
-      const still = document.body.classList.contains("knut-motion-still");
+      const still = document.body.classList.contains("kvt-motion-still");
       const swap = () => {
         store.set("tab", k); render();
         root.classList.remove("kv-switch-out");
@@ -2516,11 +2516,11 @@ function render() {
       const nums = el("div", "kv-week-nums", w);
       const num = (v, l) => { const b = el("div", "kv-week-num", nums); el("div", "kv-week-v", b, String(v)); el("div", "kv-week-l", b, l); };
       num(learned, "cards learned"); num(`${solid}/${titles.length}`, "now solid"); num(mins ? fmtMin(mins) : "–", "studied");
-      if (titles.length && window.knut?.seal) {
+      if (titles.length && window.kvt?.seal) {
         const grid = el("div", "kv-week-seals", w);
         for (const t of titles.slice(0, 40)) {
           const sl = el("span", "kv-week-seal" + (+byTitle[t].score >= 8 ? " is-solid" : ""), grid);
-          sl.style.setProperty("--seal", `url(${window.knut.seal(t)})`); sl.setAttribute("aria-label", t); sl.title = t;
+          sl.style.setProperty("--seal", `url(${window.kvt.seal(t)})`); sl.setAttribute("aria-label", t); sl.title = t;
         }
       }
     }
@@ -2621,7 +2621,7 @@ function render() {
     const sl = starredLinks(pick);
     fact(`${sl} starred link${sl === 1 ? "" : "s"}`, sl > 0, `linked to ${sl} starred card${sl === 1 ? "" : "s"}`);
     if (pick.frontier) fact("Frontier", true, "already has a Beyond my notes section from an earlier edge session");
-    const backface = () => el("div", "kv-edge-backface knut-card-back", ecard);
+    const backface = () => el("div", "kv-edge-backface kvt-card-back", ecard);
     if (S.edgeDealt) { S.edgeDealt = false; backface(); ecard.classList.add("is-dealt"); }
     const ea = el("div", "kv-edge-actions", edge);
     const go = el("button", "kv-primary", ea, "Start session");
@@ -2630,7 +2630,7 @@ function render() {
     again.setAttribute("aria-label", "Deal another edge card (this one is gone) · as often as you like"); again.title = again.getAttribute("aria-label");
     // "Another": the card turns face down, then the next one is dealt
     again.addEventListener("click", () => {
-      const still = window.knut?.motion?.() === "still";
+      const still = window.kvt?.motion?.() === "still";
       if (still || ecard.classList.contains("is-flipping")) { S.edgeSeed++; render(); return; }
       backface(); ecard.classList.add("is-flipping"); again.disabled = true;
       setTimeout(() => { S.edgeSeed++; S.edgeDealt = true; render(); }, 380);
@@ -2661,12 +2661,12 @@ function render() {
     }
     // the session's cards as a strip of seals, then their names
     const known = s.topics.filter((t) => byTitle[t]);
-    if (known.length && window.knut?.seal) {
+    if (known.length && window.kvt?.seal) {
       const strip = stripBox;
       for (const t of known.slice(0, 14)) {
         // each seal wears its card's own finish (reviewed sheen, starred/frontier foil, less, ignored)
-        const sd = el("span", "kv-recent-seal knut-" + knutState(byTitle[t]), strip);
-        const sl = el("span", "knut-seal", sd); sl.style.setProperty("--seal", `url(${window.knut.seal(t)})`); sd.setAttribute("aria-label", t);
+        const sd = el("span", "kv-recent-seal kvt-" + kvtState(byTitle[t]), strip);
+        const sl = el("span", "kvt-seal", sd); sl.style.setProperty("--seal", `url(${window.kvt.seal(t)})`); sd.setAttribute("aria-label", t);
         sd.addEventListener("click", () => app.workspace.openLinkText(byTitle[t].path, "", false));
       }
       if (known.length > 14) el("span", "kv-meta", strip, `+${known.length - 14}`);
@@ -2872,7 +2872,7 @@ function render() {
     // no title: an empty space card lies behind the edge card, shifted right, its strip carrying an "Edge knowledge" pill
     { const deal = edge.querySelector(".kv-edge-deal");
       if (deal) {
-        const sp = el("div", "kv-swell knut-card kv-edge-space", deal); sp.setAttribute("aria-hidden", "true"); sp.title = ""; deal.prepend(sp);
+        const sp = el("div", "kv-swell kvt-card kv-edge-space", deal); sp.setAttribute("aria-hidden", "true"); sp.title = ""; deal.prepend(sp);
         el("span", "kv-swell-label", sp, "Edge knowledge");
         const cv = el("canvas", "", sp); cv.dataset.seed = "29"; cv.dataset.holo = "1"; cv.dataset.color = getComputedStyle(root).getPropertyValue("--kv-accent").trim() || "#7d84ff";
         requestAnimationFrame(() => { const r = sp.getBoundingClientRect(), dpr = Math.min(2, window.devicePixelRatio || 1); cv.width = Math.round(r.width * dpr) || 1; cv.height = Math.round(r.height * dpr) || 1; swellFrame(cv, 7); SWELLS.add(cv); swellLoop(); });
@@ -3042,7 +3042,7 @@ async function renderDailies(sub) {
     scene.addEventListener("click", (e) => core.openGame(g, e));
     scene.addEventListener("keydown", (e) => { if (e.key === "Enter") core.openGame(g, e); });
     // the coaster tilts toward the pointer, like the cards
-    scene.addEventListener("pointermove", (e) => { if (document.body.classList.contains("knut-motion-still")) return; const b = scene.getBoundingClientRect(); c.classList.add("is-tilting");
+    scene.addEventListener("pointermove", (e) => { if (document.body.classList.contains("kvt-motion-still")) return; const b = scene.getBoundingClientRect(); c.classList.add("is-tilting");
       c.style.setProperty("--rx", `${((e.clientY - b.top) / b.height - 0.5) * -26}deg`); c.style.setProperty("--ry", `${((e.clientX - b.left) / b.width - 0.5) * 26}deg`); });
     scene.addEventListener("pointerleave", () => { c.classList.remove("is-tilting"); c.style.setProperty("--rx", "0deg"); c.style.setProperty("--ry", "0deg"); });
     tilesById[g.id] = scene;
@@ -3159,7 +3159,7 @@ function dotGlyph(id, on) {
 }
 // the dot burst: LED dots fly out from an element and fade (about 900 ms)
 function dotBurst(target) {
-  if (!target || !target.isConnected || document.body.classList.contains("knut-motion-still")) return;
+  if (!target || !target.isConnected || document.body.classList.contains("kvt-motion-still")) return;
   const b = target.getBoundingClientRect(), cv = document.createElement("canvas"), dpr = Math.min(2, window.devicePixelRatio || 1);
   const pad = 60, W = b.width + pad * 2, H = b.height + pad * 2;
   cv.width = W * dpr; cv.height = H * dpr; cv.className = "kv-burst";

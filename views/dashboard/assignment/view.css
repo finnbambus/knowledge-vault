@@ -1,4 +1,4 @@
-/* Knut · assignment view (loaded by dv.view next to view.js) */
+/* assignment view (loaded by dv.view next to view.js) */
 .kv-asg { --asg-accent: var(--interactive-accent); --asg-border: var(--background-modifier-border); --asg-pill-h: 28px;
   display: flex; flex-direction: column; gap: 14px; margin: 4px 0 18px; font-size: var(--font-ui-small); }
 .kv-asg button { box-shadow: none !important; cursor: pointer; }
@@ -7,9 +7,9 @@
 .kv-asg-eyebrow { font-size: 10.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--text-faint); }
 .kv-asg-meta { margin-top: 4px; color: var(--text-muted); }
 .kv-asg-count { display: flex; flex-direction: column; align-items: flex-end; }
-.kv-asg-count-v { font-family: var(--knut-font-dots, var(--font-monospace)); font-weight: 800; font-size: 2.2em; line-height: 1; color: var(--asg-accent); font-variant-numeric: tabular-nums; }
+.kv-asg-count-v { font-family: var(--kvt-font-dots, var(--font-monospace)); font-weight: 800; font-size: 2.2em; line-height: 1; color: var(--asg-accent); font-variant-numeric: tabular-nums; }
 .kv-asg-count-l { margin-top: 4px; font-size: 10.5px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--text-faint); }
-.kv-asg-count.is-close .kv-asg-count-v { color: var(--knut-clay, #d97757); }
+.kv-asg-count.is-close .kv-asg-count-v { color: var(--kvt-clay, #d97757); }
 .kv-asg-count.is-late .kv-asg-count-v { color: var(--color-red); }
 .kv-asg-pill { flex: 0 0 auto; box-sizing: border-box; height: var(--asg-pill-h) !important; padding: 0 14px !important; border-radius: 999px !important; font-size: var(--font-ui-small);
   border: 1px solid var(--asg-border) !important; background: transparent !important; color: var(--text-normal); white-space: nowrap; }
@@ -78,7 +78,7 @@ a.kv-asg-eyebrow:hover { color: var(--text-muted) !important; }
 .kv-asg-count.is-done .kv-asg-count-v { font-family: var(--font-interface); font-weight: 700; color: var(--asg-accent); }
 .kv-asg-acts { display: flex; flex-direction: column; gap: 6px; }
 .kv-asg-acts > .kv-asg-pill { width: 100%; }
-.kv-asg { --asg-accent: var(--knut-accent, var(--interactive-accent)); }
+.kv-asg { --asg-accent: var(--kvt-accent, var(--interactive-accent)); }
 @media (max-width: 560px) { .kv-asg-head { flex-wrap: wrap; } .kv-asg-right { width: 100%; justify-content: space-between; } }
 /* assignment head, tidied: every pill 28 px, the right block as tall as two pills, more air between the left lines,
    the folder path back in its own field (monospace) with Change inside it */
@@ -125,7 +125,7 @@ a.kv-asg-eyebrow:hover { color: var(--text-muted) !important; }
 /* the assignment cards: one row, overlapping to fit (leftmost on top), like the cards under a lecture */
 .kv-asg-cardrow { display: flex !important; flex-wrap: nowrap !important; gap: 0 !important; align-items: flex-end; padding: 2px 0 6px; }
 .kv-asg-cardrow > .kv-fan-card.kv-gc { flex: 0 0 auto; position: relative; z-index: calc(100 - var(--i, 0)); }
-.kv-asg-cardrow.is-tight > .kv-fan-card.kv-gc.knut-card:not(.is-tilting):not(:hover) { box-shadow: 6px 0 12px -8px rgba(0,0,0,.55), 0 8px 20px -14px rgba(0,0,0,.5); }
+.kv-asg-cardrow.is-tight > .kv-fan-card.kv-gc.kvt-card:not(.is-tilting):not(:hover) { box-shadow: 6px 0 12px -8px rgba(0,0,0,.55), 0 8px 20px -14px rgba(0,0,0,.5); }
 .kv-asg-cardrow > .kv-fan-card.kv-gc:hover, .kv-asg-cardrow > .kv-fan-card.kv-gc.is-tilting { z-index: 200; }
 /* the deliverable bar: the same field as the folder path — pill height + 10 px, Process a normal 28 px pill inside */
 .kv-asg-deliv { box-sizing: border-box; height: calc(var(--asg-pill-h) + 10px); padding: 0 4px 0 16px !important; gap: 10px; }

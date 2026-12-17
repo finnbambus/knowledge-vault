@@ -443,7 +443,7 @@ def review(a):
         set_line(p, k_, v)
     if conf:  # confidence before answering, kept to compare with the points later (sure but < 7, unsure but ≥ 10)
         set_line(p, "review_confidence", conf)
-        log_p = ROOT / "_meta/knut/confidence.json"
+        log_p = ROOT / "_meta/kv-tools/confidence.json"
         try:
             rows = json.loads(log_p.read_text(encoding="utf-8")) if log_p.exists() else []
         except Exception:

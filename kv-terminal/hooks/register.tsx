@@ -1,10 +1,10 @@
-// knut-terminal: Knut's session, drawn calmly in Claude Code's terminal.
+// kv-terminal: the tutor's session, drawn calmly in Claude Code's terminal.
 //
 // - a leader above the prompt: the card being worked on, the pinned question,
 //   a dot meter for the card (or, in /digest, how much of the lecture's notes
 //   is digested), links to the .md files, and one-key replies;
-// - Knut's own tool calls (tutor.py, card reads, drafts) as single dim lines;
-// - spinner words, a turn footer and the odd toast with a bit of Knut in them.
+// - the tutor's own tool calls (tutor.py, card reads, drafts) as single dim lines;
+// - spinner words, a turn footer and the odd toast with a bit of the tutor in them.
 //
 // It reads everything from the session log tutor.py keeps (frontmatter, Now,
 // Scores) and from the lecture note, so the skills need no changes. It only
@@ -13,7 +13,7 @@
 import { atom, read, update } from 'claude-code'
 import type { EngineInterface, Register } from 'claude-code'
 
-import type { KnutLecture, KnutSession } from '../types'
+import type { KvtLecture, KvtSession } from '../types'
 import {
   SPINNER,
   type Mood,
@@ -22,7 +22,7 @@ import {
   duration,
   elapsed,
   groupLine,
-  knutCommand,
+  kvtCommand,
   obsidianUrl,
   opt,
   reaction,
@@ -35,8 +35,8 @@ import {
   unlink,
 } from './parse'
 
-const sessionAtom = atom({ plugin: 'knut-terminal', key: 'session' } as const, null)
-const moodAtom = atom({ plugin: 'knut-terminal', key: 'mood' } as const, 'thinking')
+const sessionAtom = atom({ plugin: 'kv-terminal', key: 'session' } as const, null)
+const moodAtom = atom({ plugin: 'kv-terminal', key: 'mood' } as const, 'thinking')
 
 const KIND: Record<string, string> = {
   queue: 'Review',
@@ -81,7 +81,7 @@ async function refresh($: EngineInterface, path: string, lecturePath?: string, l
     prev[current] = m ? Number(m[1]) : null
   }
 
-  let lecture: KnutLecture | null = same?.lecture ?? null
+  let lecture: KvtLecture | null = same?.lecture ?? null
   const lp = lecturePath ?? lecture?.path
   if (lp) {
     const note = await $.fs.read(lp).catch(() => null)
@@ -91,7 +91,7 @@ async function refresh($: EngineInterface, path: string, lecturePath?: string, l
     }
   }
 
-  const next: KnutSession = {
+  const next: KvtSession = {
     path,
     kind: log.kind,
     title: log.title,
@@ -167,7 +167,7 @@ export const register: Register = on => {
 
   on('tool.call', { tool: 'Bash' }, async ($, e, next) => {
     if (!isVault) return next(e)
-    const s = knutCommand(e.command)
+    const s = kvtCommand(e.command)
     if (!s) return next(e)
     if (s.script === 'note_tool' && s.sub === 'slides') await setMood($, 'slides')
     if (s.script !== 'tutor') return next(e)
@@ -290,7 +290,7 @@ export const register: Register = on => {
 
     const rows = [
       <Text key="head" wrap="truncate-end">
-        <Text color="claude" bold>Knut</Text>
+        <Text color="claude" bold>Tutor</Text>
         <Text dimColor>{` › ${head}`}</Text>
       </Text>,
     ]
@@ -394,7 +394,7 @@ export const register: Register = on => {
     return <Box flexDirection="column">{rows}</Box>
   })
 
-  // Knut's own tool calls: one dim line each, the result hidden (ctrl+o still shows all).
+  // the tutor's own tool calls: one dim line each, the result hidden (ctrl+o still shows all).
   on('ui.render', { component: 'ToolUse' }, async ($, e, next) => {
     if (!isVault || e.props.isErrored || e.props.isInterrupted) return next(e)
     const line = toolLine(e.props.tool, (e.props.input ?? {}) as Record<string, unknown>)
@@ -450,7 +450,7 @@ export const register: Register = on => {
       s.kind === 'digest' && s.lecture ? `${Math.round(s.lecture.done * 100)}% digested` : null,
       idx >= 0 ? `card ${idx + 1} of ${s.cards.length}` : null,
     ].filter(Boolean)
-    const line = `✻ Knut · ${bits.join(' · ')}`
+    const line = `✻ Tutor · ${bits.join(' · ')}`
     footers.set(e.requestId, line)
     return <Text dimColor>{line}</Text>
   })

@@ -1,0 +1,13 @@
+{
+  "name": "knowledge-vault",
+  "owner": {
+    "name": "Knowledge Vault contributors"
+  },
+  "plugins": [
+    {
+      "name": "kv-terminal",
+      "source": "./"
+    }
+  ],
+  "description": "Terminal mod for Knowledge Vault tutor sessions"
+}

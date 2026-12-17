@@ -1,11 +1,11 @@
-/* Knut · Thesis tab (loaded by Dataview with thesis/view.js). One grid, no panels.
+/* Thesis tab (loaded by Dataview with thesis/view.js). One grid, no panels.
    --gut: the one gap used everywhere. Top: four equal columns. The chart: every row is [name | time line]. */
-.kv-th-stage { position: relative; flex: 1 1 auto; min-height: 0; overflow: hidden; --clay: var(--knut-clay, #d97757); --gut: clamp(18px, 2vw, 28px); --vfs: clamp(22px, 1.9vw, 28px); --pill: var(--kv-pill-h, 28px); --name: clamp(150px, 16vw, 220px); }
+.kv-th-stage { position: relative; flex: 1 1 auto; min-height: 0; overflow: hidden; --clay: var(--kvt-clay, #d97757); --gut: clamp(18px, 2vw, 28px); --vfs: clamp(22px, 1.9vw, 28px); --pill: var(--kv-pill-h, 28px); --name: clamp(150px, 16vw, 220px); }
 .kv-th-screen { position: absolute; inset: 0; display: flex; flex-direction: column; gap: 26px; padding: calc(var(--gut) * .75) 0 8px; box-sizing: border-box; }
 
 /* labels and figures: the same three lines in every column */
 .kv-th-l { color: var(--text-muted); font-size: 11px; text-transform: uppercase; letter-spacing: .09em; line-height: 16px; white-space: nowrap; }
-.kv-th-v { font-family: var(--knut-font-dots, var(--font-monospace)); font-weight: 800; font-size: var(--vfs); line-height: 1.15; margin: 4px 0 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--text-normal); }
+.kv-th-v { font-family: var(--kvt-font-dots, var(--font-monospace)); font-weight: 800; font-size: var(--vfs); line-height: 1.15; margin: 4px 0 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--text-normal); }
 .kv-th-n { color: var(--text-faint); font-size: var(--font-ui-smaller); line-height: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
 /* ---- top: four equal columns, separated by hairlines, all aligned to the same top and bottom */
@@ -57,7 +57,7 @@
 .kv-th-ruler .kv-th-name { align-items: flex-start; justify-content: space-between; }
 .kv-dash button.kv-th-add { height: 20px; padding: 0 8px; border-radius: 999px; background: none; box-shadow: none; border: 1px solid var(--kv-border); color: var(--text-muted); font-size: 11px; }
 .kv-dash button.kv-th-add:hover { color: var(--kv-accent); border-color: var(--kv-accent); }
-.kv-th-month { position: absolute; top: 0; font: 700 11px/16px var(--knut-font-dots, monospace); color: var(--text-muted); padding-left: 4px; white-space: nowrap; }
+.kv-th-month { position: absolute; top: 0; font: 700 11px/16px var(--kvt-font-dots, monospace); color: var(--text-muted); padding-left: 4px; white-space: nowrap; }
 .kv-th-wd { position: absolute; top: 19px; font-size: 9.5px; line-height: 14px; color: var(--text-faint); padding-left: 4px; font-variant-numeric: tabular-nums; }
 .kv-th-mark { position: absolute; top: 18px; transform: translateX(-50%); font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; line-height: 16px; padding: 0 6px; border-radius: 999px; z-index: 2; white-space: nowrap; }
 .kv-th-mark.is-today { background: var(--kv-accent); color: #fff; box-shadow: 0 0 6px var(--kv-glow-soft, transparent); }
@@ -93,7 +93,7 @@
 .kv-th-sec.is-plan-only .kv-th-link { color: var(--text-muted); font-weight: 500; }
 .kv-th-sec.is-done .kv-th-link { color: var(--color-green); }
 .kv-th-meta { display: flex; align-items: center; gap: 8px; font-size: 11px; color: var(--text-faint); }
-.kv-dash button.kv-th-cnt { height: 17px; padding: 0 6px; border-radius: 999px; background: none; box-shadow: none; border: 1px solid var(--kv-border); color: var(--text-muted); font: 700 10px/1 var(--knut-font-dots, monospace); }
+.kv-dash button.kv-th-cnt { height: 17px; padding: 0 6px; border-radius: 999px; background: none; box-shadow: none; border: 1px solid var(--kv-border); color: var(--text-muted); font: 700 10px/1 var(--kvt-font-dots, monospace); }
 .kv-dash button.kv-th-cnt:hover, .kv-th-sec.is-open button.kv-th-cnt { border-color: var(--kv-accent); color: var(--kv-accent); }
 .kv-dash button.kv-th-more { opacity: 0; background: none; border: 0; box-shadow: none; padding: 0 4px; height: 17px; color: var(--text-muted); }
 .kv-th-sec:hover .kv-th-more { opacity: 1; }
@@ -139,7 +139,7 @@
 @keyframes kv-th-grow { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
 .kv-th-gantt.is-boot .kv-th-bar { animation: kv-th-grow .45s cubic-bezier(.22,.8,.24,1) both; animation-delay: calc(var(--r, 0) * 70ms + var(--i, 0) * 30ms); }
 .kv-th-gantt.is-boot .kv-th-pill { animation: kv-th-up .3s ease-out both; animation-delay: calc(var(--r, 0) * 70ms + 300ms); }
-.knut-motion-still .kv-th-stage *, .knut-motion-still .kv-th-stage *::after { animation: none !important; }
+.kvt-motion-still .kv-th-stage *, .kvt-motion-still .kv-th-stage *::after { animation: none !important; }
 
 /* empty plan */
 .kv-th-empty { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; min-height: 140px; text-align: center; }

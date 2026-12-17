@@ -6,17 +6,17 @@ Turns an Obsidian vault into a study companion: a library of everything you stud
 
 | Folder | What it is | Goes to (in the vault) |
 |---|---|---|
-| `plugin/` | **Knowledge vault tools** (`kv-tools`), the Obsidian plugin: card layout for topic cards, session logs and lecture notes, slide pane, thesis-section timer, the Knut palette. Plain JavaScript, no build step. | `.obsidian/plugins/kv-tools/` |
+| `plugin/` | **Knowledge vault tools** (`kv-tools`), the Obsidian plugin: card layout for topic cards, session logs and lecture notes, slide pane, thesis-section timer, the vault palette. Plain JavaScript, no build step. | `.obsidian/plugins/kv-tools/` |
 | `views/dashboard/` | The dashboard (Dataview JS): Semester / Thesis, Review and Dailies tabs; `study.js` is the study panel; `assignment/` the assignment view; `thesis/` thesis mode (sections, Gantt, word and time stats, Typst build). | `_meta/dashboard/` |
 | `views/pocket/` | Pocket, the phone mode (daily multiple choice review, no AI). | `_meta/pocket/` |
 | `views/dailies/` | Daily games built from your cards (Driftle, Linkle, Magnitidal, Catfishing, Speedrun) and their shared core. | `_meta/dailies/` |
 | `styles/kv-dashboard.css` | Dashboard styles (CSS snippet). | `.obsidian/snippets/` |
-| `assets/knut/` | Fonts and the card back used by the dashboard. | `_meta/knut/` |
+| `assets/` | Fonts and the card back used by the dashboard. | `_meta/kv-tools/` |
 | `scripts/` | `tutor.py` (queues, scheduling, session logs), `note_tool.py` (cards, slides, lecture processing), `connect.py` (links between cards). | `_meta/scripts/` |
 | `claude/skills/` | The **tutor** skill and its commands (`/review`, `/digest`, `/process`, `/exam`, `/deep-dive`, `/edge`, `/learn`, `/recap`, `/feynman`, `/why`, …). | `.claude/skills/` |
 | `claude/agents/`, `claude/settings.json`, `claude/install.sh` | The `researcher` subagent and the permission rules the tutor needs. | `.claude/agents/`, `_meta/claude/` |
 | `process/WORKFLOW.md` | How `/process` turns a lecture into topic cards. | `_meta/process/` |
-| `knut-terminal/` | A Claude Code plugin that shows the running session above the prompt. | `_meta/knut-terminal/` |
+| `kv-terminal/` | A Claude Code plugin that shows the running session above the prompt. | `_meta/kv-terminal/` |
 | `vault-template/` | `Dashboard.md`, `Study.md`, `Pocket.md`, the Dailies notes and a starter `CLAUDE.md`. | vault root (only if missing) |
 | `config.example.json` | What `_meta/kv-config.json` looks like (the onboarding writes the real one). | not copied |
 

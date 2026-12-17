@@ -66,12 +66,12 @@ function notesWords(text) {
 }
 
 // =====================================================================================================
-// Knut · shared design layer. Assets and settings live in _meta/knut/; the toolkit is window.knut,
+// shared design layer. Assets and settings live in _meta/kvt/; the toolkit is window.kvt,
 // used by the dashboard, the games and these card views.
 // =====================================================================================================
-const KNUT_DIR = "_meta/knut";
-const KNUT_SETTINGS = KNUT_DIR + "/knut.json";
-const KNUT_DEFAULTS = { motion: "full", seals: true, followSystem: true, slidePane: true, tickers: { review: true, semester: true, dailies: true, explore: true } };
+const KVT_DIR = "_meta/kv-tools";
+const KVT_SETTINGS = KVT_DIR + "/settings.json";
+const KVT_DEFAULTS = { motion: "full", seals: true, followSystem: true, slidePane: true, tickers: { review: true, semester: true, dailies: true, explore: true } };
 // capture marks at the start of a line in lecture notes: ? = didn't get this, ! = exam-relevant, => = links to a card
 const CAPTURE = /^\s*(?:[-*+]\s+|\d+\.\s+)?(\?|!(?!\[)|=>|⇒)\s+\S/;
 const capKind = (m) => (m === "?" ? "q" : m === "!" ? "ex" : m === "=" ? "def" : "ln");
@@ -140,11 +140,11 @@ function halftoneURL(size = 120, cell = 4, seed = 23) {
 }
 // view switches: a plain, quick crossfade
 function fadeCSS() {
-  return `@keyframes knut-fade-out { to { opacity: 0; } }
-@keyframes knut-fade-in { from { opacity: 0; transform: translateY(4px); } }
-::view-transition-group(knut-view) { animation-duration: 240ms; }
-::view-transition-old(knut-view) { animation: knut-fade-out 160ms ease both; }
-::view-transition-new(knut-view) { animation: knut-fade-in 240ms cubic-bezier(.2, .8, .2, 1) 60ms both; }
+  return `@keyframes kvt-fade-out { to { opacity: 0; } }
+@keyframes kvt-fade-in { from { opacity: 0; transform: translateY(4px); } }
+::view-transition-group(kvt-view) { animation-duration: 240ms; }
+::view-transition-old(kvt-view) { animation: kvt-fade-out 160ms ease both; }
+::view-transition-new(kvt-view) { animation: kvt-fade-in 240ms cubic-bezier(.2, .8, .2, 1) 60ms both; }
 ::view-transition-old(root), ::view-transition-new(root) { animation: none; }`;
 }
 // (old) dissolve frames: 4×4 Bayer thresholds, 2 px cells, 9 steps — kept for reference, not used
@@ -156,23 +156,23 @@ function dissolveCSS() {
     frames.push(c.toDataURL("image/png"));
   }
   const steps = frames.map((u, i) => `${Math.round((i / (frames.length - 1)) * 100)}% { -webkit-mask-image: url(${u}); mask-image: url(${u}); }`).join("\n");
-  return `@keyframes knut-dissolve { ${steps} }
-::view-transition-group(knut-view) { animation-duration: 300ms; }
-::view-transition-old(knut-view) { animation: none; opacity: 1; }
-::view-transition-new(knut-view) { animation: knut-dissolve 300ms linear both; -webkit-mask-size: 8px 8px; mask-size: 8px 8px; -webkit-mask-repeat: repeat; mask-repeat: repeat; }
+  return `@keyframes kvt-dissolve { ${steps} }
+::view-transition-group(kvt-view) { animation-duration: 300ms; }
+::view-transition-old(kvt-view) { animation: none; opacity: 1; }
+::view-transition-new(kvt-view) { animation: kvt-dissolve 300ms linear both; -webkit-mask-size: 8px 8px; mask-size: 8px 8px; -webkit-mask-repeat: repeat; mask-repeat: repeat; }
 ::view-transition-old(root), ::view-transition-new(root) { animation: none; }`;
 }
 
-class KnutSettingTab extends PluginSettingTab {
+class KvtSettingTab extends PluginSettingTab {
   constructor(app, plugin) { super(app, plugin); this.plugin = plugin; }
   display() {
-    const { containerEl } = this, k = this.plugin.knut;
+    const { containerEl } = this, k = this.plugin.kvt;
     containerEl.empty();
     kvSettings(containerEl, this.plugin);
-    containerEl.createEl("h3", { text: "Knut" });
+    containerEl.createEl("h3", { text: "Look and motion" });
     new Setting(containerEl).setName("Motion").setDesc("Full: tilt on hover and scroll, foil moves, transitions. Calm: tilt on hover and transitions only. Still: nothing moves.")
       .addDropdown((d) => d.addOptions({ full: "Full", calm: "Calm", still: "Still" }).setValue(k.settings.motion).onChange(async (v) => { k.settings.motion = v; await k.save(); }));
-    new Setting(containerEl).setName("Follow the system's reduced-motion setting").setDesc("When your system asks for reduced motion, Knut behaves as Still.")
+    new Setting(containerEl).setName("Follow the system's reduced-motion setting").setDesc("When your system asks for reduced motion, everything behaves as Still.")
       .addToggle((t) => t.setValue(k.settings.followSystem).onChange(async (v) => { k.settings.followSystem = v; await k.save(); }));
     new Setting(containerEl).setName("Slides beside lecture notes").setDesc("Opening a lecture note opens its slide PDF in one pane on the right, reused for every lecture. Page anchors like p.12 in the note turn it to that page.")
       .addToggle((t) => t.setValue(k.settings.slidePane !== false).onChange(async (v) => { k.settings.slidePane = v; await k.save(); }));
@@ -186,7 +186,7 @@ class KnutSettingTab extends PluginSettingTab {
           k.settings.tickers = { ...(k.settings.tickers || {}), [tab]: v }; await k.save(); window.__kvDashRerender?.();
         }));
     }
-    containerEl.createEl("p", { cls: "setting-item-description", text: `Saved to ${KNUT_SETTINGS}. Fonts and the card back live in ${KNUT_DIR}/.` });
+    containerEl.createEl("p", { cls: "setting-item-description", text: `Saved to ${KVT_SETTINGS}. Fonts and the card back live in ${KVT_DIR}/.` });
   }
 }
 
@@ -212,19 +212,19 @@ class CardSuggest extends EditorSuggest {
     }
     return out.sort((a, b) => b.score - a.score).slice(0, this.limit);
   }
-  renderSuggestion(it, el) { el.createSpan({ text: it.title }); if (it.via) el.createSpan({ cls: "knut-pal-hint", text: " " + it.via }); }
+  renderSuggestion(it, el) { el.createSpan({ text: it.title }); if (it.via) el.createSpan({ cls: "kvt-pal-hint", text: " " + it.via }); }
   selectSuggestion(it) { const c = this.context; if (!c) return; c.editor.replaceRange(`[[${it.title}]] `, c.start, c.end); }
 }
 
-class KnutPalette extends FuzzySuggestModal {
+class KvtPalette extends FuzzySuggestModal {
   constructor(app, items, onPick, placeholder) { super(app); this.items = items; this.onPick = onPick; this.setPlaceholder(placeholder || "Commands, cards, courses, lectures, games…"); this.limit = 60; }
   getItems() { return this.items; }
   getItemText(it) { return `${it.label} ${it.hint || ""} ${it.kind}`; }
   renderSuggestion(m, el) {
-    const it = m.item; el.addClass("knut-pal-row");
-    el.createSpan({ cls: "knut-pal-kind", text: it.kind });
-    el.createSpan({ cls: "knut-pal-label" + (it.kind === "command" ? " is-cmd" : ""), text: it.label });
-    if (it.hint) el.createSpan({ cls: "knut-pal-hint", text: it.hint });
+    const it = m.item; el.addClass("kvt-pal-row");
+    el.createSpan({ cls: "kvt-pal-kind", text: it.kind });
+    el.createSpan({ cls: "kvt-pal-label" + (it.kind === "command" ? " is-cmd" : ""), text: it.label });
+    if (it.hint) el.createSpan({ cls: "kvt-pal-hint", text: it.hint });
   }
   onChooseItem(it) { this.onPick(it); }
 }
@@ -407,7 +407,7 @@ function kvSettings(containerEl, plugin) {
 
 module.exports = class KvTools extends Plugin {
   async onload() {
-    await this.knutInit();
+    await this.kvtInit();
     this.thesisTimer();
     // ---------- one tooltip per item: Obsidian shows an aria-label as a tooltip at the item, the browser shows a title
     // as a second one at the cursor. In the vault's own views (anything inside a kv-… element: dashboard, study panel,
@@ -597,7 +597,7 @@ module.exports = class KvTools extends Plugin {
           ...(iso ? { annotations: iso.of("before") } : {}) });
         return true;
       }));
-    } catch (e) { console.warn("Knut: arrow typing unavailable", e); }
+    } catch (e) { console.warn("Knowledge vault: arrow typing unavailable", e); }
     this.app.workspace.onLayoutReady(refresh);
 
     // ---------- last session instead of today's daily note
@@ -652,27 +652,48 @@ module.exports = class KvTools extends Plugin {
     }
     return best;
   }
-  // ------------------------------------------------------------------ Knut: shared layer
-  async knutInit() {
+  // ------------------------------------------------------------------ Knowledge Vault: shared layer
+  // vaults set up before the rename keep their settings and data in _meta/knut: move them to _meta/kv-tools once
+  async migrateOldDir() {
+    const ad = this.app.vault.adapter, OLD = "_meta/" + "kn" + "ut";
+    try {
+      if (!(await ad.exists(OLD))) return;
+      if (!(await ad.exists(KVT_DIR))) await ad.mkdir(KVT_DIR);
+      const walk = async (dir) => {
+        const ls = await ad.list(dir);
+        for (const f of ls.folders) await walk(f);
+        for (const f of ls.files) {
+          let to = KVT_DIR + f.slice(OLD.length);
+          if (to === KVT_DIR + "/" + "kn" + "ut.json") to = KVT_SETTINGS;
+          if (await ad.exists(to)) await ad.remove(f);
+          else { const d = to.slice(0, to.lastIndexOf("/")); if (!(await ad.exists(d))) await ad.mkdir(d); await ad.rename(f, to); }
+        }
+      };
+      await walk(OLD);
+      await ad.rmdir(OLD, true);
+    } catch (e) { console.warn("Knowledge vault: moving old settings failed", e); }
+  }
+  async kvtInit() {
     const app = this.app, plugin = this, ad = app.vault.adapter;
-    const k = (this.knut = { settings: { ...KNUT_DEFAULTS } });
-    try { Object.assign(k.settings, JSON.parse(await ad.read(KNUT_SETTINGS))); } catch (e) {}
+    await this.migrateOldDir();
+    const k = (this.kvt = { settings: { ...KVT_DEFAULTS } });
+    try { Object.assign(k.settings, JSON.parse(await ad.read(KVT_SETTINGS))); } catch (e) {}
     const media = window.matchMedia("(prefers-reduced-motion: reduce)");
     k.motion = () => (k.settings.followSystem && media.matches ? "still" : k.settings.motion);
     k.apply = () => {
       const b = document.body;
-      b.classList.remove("knut-motion-full", "knut-motion-calm", "knut-motion-still");
-      b.classList.add("knut-motion-" + k.motion());
-      b.classList.toggle("knut-seals-off", !k.settings.seals);
+      b.classList.remove("kvt-motion-full", "kvt-motion-calm", "kvt-motion-still");
+      b.classList.add("kvt-motion-" + k.motion());
+      b.classList.toggle("kvt-seals-off", !k.settings.seals);
     };
     k.save = async () => {
-      if (!(await ad.exists(KNUT_DIR))) await ad.mkdir(KNUT_DIR);
-      await ad.write(KNUT_SETTINGS, JSON.stringify(k.settings, null, 2));
+      if (!(await ad.exists(KVT_DIR))) await ad.mkdir(KVT_DIR);
+      await ad.write(KVT_SETTINGS, JSON.stringify(k.settings, null, 2));
       k.apply();
     };
     k.apply();
     this.registerDomEvent(media, "change", () => k.apply());
-    this.settingTab = new KnutSettingTab(app, this);
+    this.settingTab = new KvtSettingTab(app, this);
     this.addSettingTab(this.settingTab);
     // first run: no personal settings yet, so offer the onboarding once the vault has loaded
     this.addCommand({ id: "onboarding", name: "Set up Knowledge Vault (onboarding)", callback: () => this.openOnboarding() });
@@ -681,21 +702,21 @@ module.exports = class KvTools extends Plugin {
     // fonts and the card back, from the vault (works offline)
     k.urls = [];
     const blobURL = async (path, type) => { const u = URL.createObjectURL(new Blob([await ad.readBinary(path)], { type })); k.urls.push(u); return u; };
-    const loadFont = async (family, path, desc) => { try { const f = new FontFace(family, await ad.readBinary(path), desc); await f.load(); document.fonts.add(f); (k.fonts = k.fonts || []).push(f); } catch (e) { console.warn("Knut: font", path, e); } };
+    const loadFont = async (family, path, desc) => { try { const f = new FontFace(family, await ad.readBinary(path), desc); await f.load(); document.fonts.add(f); (k.fonts = k.fonts || []).push(f); } catch (e) { console.warn("Knowledge vault: font", path, e); } };
     await Promise.all([
-      loadFont("Doto", KNUT_DIR + "/fonts/Doto.woff2", { weight: "100 900" }),
-      loadFont("JetBrains Mono", KNUT_DIR + "/fonts/JetBrainsMono-400.woff2", { weight: "400" }),
-      loadFont("JetBrains Mono", KNUT_DIR + "/fonts/JetBrainsMono-600.woff2", { weight: "600" }),
+      loadFont("Doto", KVT_DIR + "/fonts/Doto.woff2", { weight: "100 900" }),
+      loadFont("JetBrains Mono", KVT_DIR + "/fonts/JetBrainsMono-400.woff2", { weight: "400" }),
+      loadFont("JetBrains Mono", KVT_DIR + "/fonts/JetBrainsMono-600.woff2", { weight: "600" }),
     ]);
-    try { document.body.style.setProperty("--knut-card-back", `url(${await blobURL(KNUT_DIR + "/card-back.png", "image/png")})`); } catch (e) {}
-    document.body.style.setProperty("--knut-wear", `url(${noiseURL(56, 0.72, 7, 4)})`);
-    document.body.style.setProperty("--knut-grain", `url(${halftoneURL()})`);
-    const st = document.createElement("style"); st.id = "knut-dissolve"; st.textContent = fadeCSS(); document.head.appendChild(st); k.style = st;
+    try { document.body.style.setProperty("--kvt-card-back", `url(${await blobURL(KVT_DIR + "/card-back.png", "image/png")})`); } catch (e) {}
+    document.body.style.setProperty("--kvt-wear", `url(${noiseURL(56, 0.72, 7, 4)})`);
+    document.body.style.setProperty("--kvt-grain", `url(${halftoneURL()})`);
+    const st = document.createElement("style"); st.id = "kvt-dissolve"; st.textContent = fadeCSS(); document.head.appendChild(st); k.style = st;
 
     // tilt: the card under the cursor follows it; scrolling tilts visible cards a little and settles
     k.tilt = (el) => {
-      if (!el || el.__knutTilt) return; el.__knutTilt = true;
-      el.classList.add("knut-tilt");
+      if (!el || el.__kvtTilt) return; el.__kvtTilt = true;
+      el.classList.add("kvt-tilt");
       el.addEventListener("pointermove", (e) => {
         if (k.motion() === "still") return;
         const r = el.getBoundingClientRect(), px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
@@ -706,7 +727,7 @@ module.exports = class KvTools extends Plugin {
       el.addEventListener("pointerleave", () => { el.classList.remove("is-tilting"); ["--rx", "--ry", "--mx", "--my"].forEach((p) => el.style.removeProperty(p)); });
     };
     let sv = 0, raf = 0, lastTop = new WeakMap();
-    const settle = () => { sv *= 0.9; if (Math.abs(sv) < 0.02) sv = 0; document.body.style.setProperty("--knut-scroll", sv.toFixed(3)); raf = sv ? requestAnimationFrame(settle) : 0; };
+    const settle = () => { sv *= 0.9; if (Math.abs(sv) < 0.02) sv = 0; document.body.style.setProperty("--kvt-scroll", sv.toFixed(3)); raf = sv ? requestAnimationFrame(settle) : 0; };
     this.registerDomEvent(document, "scroll", (e) => {
       if (k.motion() !== "full") return;
       const t = e.target; if (!(t instanceof Element)) return;
@@ -721,29 +742,29 @@ module.exports = class KvTools extends Plugin {
     k.openDecks = (files) => { const pdfs = files.filter((f) => f.extension === "pdf"); files.filter((f) => f.extension !== "pdf").forEach((f) => this.app.openWithDefaultApp?.(f.path)); return this.openDeckTabs(pdfs, this.app.workspace.getMostRecentLeaf(), pdfs[0]); };
     k.decorate = (el, title, state = "normal", sealParent) => {
       if (!el) return el;
-      el.classList.add("knut-card");
-      ["normal", "reviewed", "less", "ignored", "starred", "frontier"].forEach((s) => el.classList.toggle("knut-" + s, s === state));
+      el.classList.add("kvt-card");
+      ["normal", "reviewed", "less", "ignored", "starred", "frontier"].forEach((s) => el.classList.toggle("kvt-" + s, s === state));
       if (title) {
-        let s = el.querySelector(":scope .knut-seal");
-        if (!s) { s = createSpan({ cls: "knut-seal" }); s.setAttribute("aria-hidden", "true"); (sealParent || el).appendChild(s); }
+        let s = el.querySelector(":scope .kvt-seal");
+        if (!s) { s = createSpan({ cls: "kvt-seal" }); s.setAttribute("aria-hidden", "true"); (sealParent || el).appendChild(s); }
         s.style.setProperty("--seal", `url(${sealURL(title)})`);
         // the card's own halftone, from the same seed as its seal
         const h = hashStr("tone:" + title);
-        el.style.setProperty("--knut-tex", `url(${halftoneURL(160, 4, h)})`);
-        el.style.setProperty("--knut-tex-pos", `${h % 160}px ${(h >>> 8) % 160}px`);
+        el.style.setProperty("--kvt-tex", `url(${halftoneURL(160, 4, h)})`);
+        el.style.setProperty("--kvt-tex-pos", `${h % 160}px ${(h >>> 8) % 160}px`);
       }
       k.tilt(el);
       return el;
     };
-    k.setState = (el, state) => { ["normal", "reviewed", "less", "ignored", "starred", "frontier"].forEach((s) => el.classList.toggle("knut-" + s, s === state)); };
+    k.setState = (el, state) => { ["normal", "reviewed", "less", "ignored", "starred", "frontier"].forEach((s) => el.classList.toggle("kvt-" + s, s === state)); };
 
     // the ✻ pill: what was copied, and where to paste it
     k.pill = (text, sub = "paste into Claude Code") => {
-      document.querySelectorAll(".knut-pill").forEach((p) => p.remove());
-      const p = document.body.createDiv({ cls: "knut-pill" });
-      p.createSpan({ cls: "knut-pill-star", text: "✻" });
-      p.createSpan({ cls: "knut-pill-cmd", text });
-      if (sub) p.createSpan({ cls: "knut-pill-sub", text: sub });
+      document.querySelectorAll(".kvt-pill").forEach((p) => p.remove());
+      const p = document.body.createDiv({ cls: "kvt-pill" });
+      p.createSpan({ cls: "kvt-pill-star", text: "✻" });
+      p.createSpan({ cls: "kvt-pill-cmd", text });
+      if (sub) p.createSpan({ cls: "kvt-pill-sub", text: sub });
       setTimeout(() => p.classList.add("is-out"), 3800);
       setTimeout(() => p.remove(), 4300);
     };
@@ -755,23 +776,23 @@ module.exports = class KvTools extends Plugin {
     // the dither dissolve between two states of a view
     k.transition = (el, update) => {
       if (!document.startViewTransition || k.motion() === "still" || !el) { update(); return; }
-      el.style.viewTransitionName = "knut-view";
+      el.style.viewTransitionName = "kvt-view";
       const vt = document.startViewTransition(() => update());
       vt.finished.finally(() => { if (el.isConnected) el.style.viewTransitionName = ""; });
     };
 
     // the palette (Cmd/Ctrl+K)
-    this.addCommand({ id: "knut-palette", name: "Open the Knut palette", callback: () => this.openPalette() });
+    this.addCommand({ id: "kvt-palette", name: "Open the vault palette", callback: () => this.openPalette() });
     this.registerDomEvent(window, "keydown", (e) => {
       if (!(e.metaKey || e.ctrlKey) || e.altKey || e.shiftKey || e.key.toLowerCase() !== "k") return;
       const t = e.target;
       if (t instanceof Element && t.closest(".cm-editor, input, textarea, [contenteditable='true'], .modal-container")) return; // editing: keep Insert link
       e.preventDefault(); e.stopPropagation(); this.openPalette();
     }, { capture: true });
-    window.knut = k;
-    this.register(() => { if (window.knut === k) delete window.knut; k.urls.forEach((u) => URL.revokeObjectURL(u)); (k.fonts || []).forEach((f) => document.fonts.delete(f)); k.style?.remove();
-      document.body.classList.remove("knut-motion-full", "knut-motion-calm", "knut-motion-still", "knut-seals-off");
-      ["--knut-card-back", "--knut-wear", "--knut-grain", "--knut-scroll"].forEach((p) => document.body.style.removeProperty(p)); });
+    window.kvt = k;
+    this.register(() => { if (window.kvt === k) delete window.kvt; k.urls.forEach((u) => URL.revokeObjectURL(u)); (k.fonts || []).forEach((f) => document.fonts.delete(f)); k.style?.remove();
+      document.body.classList.remove("kvt-motion-full", "kvt-motion-calm", "kvt-motion-still", "kvt-seals-off");
+      ["--kvt-card-back", "--kvt-wear", "--kvt-grain", "--kvt-scroll"].forEach((p) => document.body.style.removeProperty(p)); });
   }
 
   async skillCommands() {
@@ -792,7 +813,7 @@ module.exports = class KvTools extends Plugin {
     return out.sort((a, b) => a.label.localeCompare(b.label));
   }
   async openPalette() {
-    const app = this.app, mc = app.metadataCache, k = this.knut;
+    const app = this.app, mc = app.metadataCache, k = this.kvt;
     const files = app.vault.getMarkdownFiles();
     const fm = (f) => mc.getFileCache(f)?.frontmatter || {};
     const cards = files.filter((f) => f.path.startsWith(TOPICS)).map((f) => ({ kind: "card", label: f.basename, file: f }));
@@ -803,12 +824,12 @@ module.exports = class KvTools extends Plugin {
     const items = [{ kind: "view", label: "Dashboard", open: () => this.openDashboard() }, ...cmds, ...games, ...courses, ...lectures, ...cards];
     const open = (f) => app.workspace.getLeaf(false).openFile(f, { state: { mode: "preview" } });
     const argFor = (hint) => (/card/i.test(hint) ? cards : /course/i.test(hint) ? [...courses, ...lectures] : /lecture/i.test(hint) ? lectures : /topic/i.test(hint) ? cards : null);
-    new KnutPalette(app, items, (it) => {
+    new KvtPalette(app, items, (it) => {
       if (it.open) return it.open();
       if (it.kind !== "command") return open(it.file);
       const args = it.hint && /^</.test(it.hint.trim()) ? argFor(it.hint) : null; // required argument: pick it next
       if (!args) return k.copy(it.label);
-      new KnutPalette(app, args, (a) => k.copy(`${it.label} ${a.label}`), `${it.label} ${it.hint}`).open();
+      new KvtPalette(app, args, (a) => k.copy(`${it.label} ${a.label}`), `${it.label} ${it.hint}`).open();
     }).open();
   }
 
@@ -878,7 +899,7 @@ module.exports = class KvTools extends Plugin {
     const files = this.app.vault.getFiles().filter((f) => SLIDE_EXT.includes(f.extension))
       .sort((a, b) => (b.path.startsWith(`Slides/${course}/`) - a.path.startsWith(`Slides/${course}/`)) || b.stat.mtime - a.stat.mtime);
     const items = [...(vaultOnly ? [] : [{ kind: "import", label: "Import from this computer…" }]), ...files.map((f) => ({ kind: f.extension, label: f.path, file: f }))];
-    new KnutPalette(this.app, items, async (it) => { if (it.kind === "import") { const fs = await this.importDecks(file); if (fs.length) done(fs); } else done([it.file]); }, "Slides for this lecture: pick a file, or import one").open();
+    new KvtPalette(this.app, items, async (it) => { if (it.kind === "import") { const fs = await this.importDecks(file); if (fs.length) done(fs); } else done([it.file]); }, "Slides for this lecture: pick a file, or import one").open();
   }
   async importDecks(file, list) {
     const pick = list ? Promise.resolve(list) : new Promise((res) => {
@@ -909,7 +930,7 @@ module.exports = class KvTools extends Plugin {
     new Notice(removed ? `Removed ${removed.name} from this lecture (the file stays in ${removed.parent?.path || "the vault"})` : uniq.length ? `Slides: ${uniq.map((d) => d.name).join(", ")}` : "No slides");
     if (!removed && uniq.some((d) => d.extension === "pdf")) setTimeout(() => this.slidesFor(file, null, true), 300);
   }
-  // one-off diagnostics: which folding hooks this Obsidian offers (written to _meta/knut/fold-probe.json)
+  // one-off diagnostics: which folding hooks this Obsidian offers (written to _meta/kv-tools/fold-probe.json)
   async foldProbe(view, file) {
     if (this.probed) return; this.probed = true;
     try {
@@ -921,14 +942,14 @@ module.exports = class KvTools extends Plugin {
         previewMode: pm ? fns(pm) : null, renderer: r ? fns(r) : null, rendererKeys: r ? Object.keys(r).slice(0, 60) : null,
         section: sec ? { keys: Object.keys(sec), fns: fns(sec) } : null,
         foldHeading: this.app.vault.getConfig ? this.app.vault.getConfig("foldHeading") : null };
-      await this.app.vault.adapter.write(KNUT_DIR + "/fold-probe.json", JSON.stringify(data, null, 1));
-    } catch (e) { try { await this.app.vault.adapter.write(KNUT_DIR + "/fold-probe.json", JSON.stringify({ error: String(e) })); } catch (e2) {} }
+      await this.app.vault.adapter.write(KVT_DIR + "/fold-probe.json", JSON.stringify(data, null, 1));
+    } catch (e) { try { await this.app.vault.adapter.write(KVT_DIR + "/fold-probe.json", JSON.stringify({ error: String(e) })); } catch (e2) {} }
   }
   nativeFold() { return typeof this.app.foldManager?.load === "function" && typeof this.app.foldManager?.save === "function"; }
   // session logs open with every ### part of the Log folded, using Obsidian's own heading folds (scrolling stays
-  // smooth). Done once per log (remembered in _meta/knut/folded-logs.json); after that Obsidian keeps what you open.
+  // smooth). Done once per log (remembered in _meta/kv-tools/folded-logs.json); after that Obsidian keeps what you open.
   async foldLog(view, file) {
-    const store = KNUT_DIR + "/folded-logs.json", ad = this.app.vault.adapter;
+    const store = KVT_DIR + "/folded-logs.json", ad = this.app.vault.adapter;
     if (!this.foldDefaults) { try { this.foldDefaults = JSON.parse(await ad.read(store)); } catch (e) { this.foldDefaults = {}; } }
     if (this.foldDefaults[file.path]) return;
     this.foldDefaults[file.path] = todayISO();
@@ -992,7 +1013,7 @@ module.exports = class KvTools extends Plugin {
     }, 350);
     if (cur && cur !== s0.cur) { // the card changed: the slide pane turns to where that card came from
       const cf = this.app.metadataCache.getFirstLinkpathDest(cur, file.path);
-      if (cf && this.knut?.settings.slidePane !== false) this.app.vault.cachedRead(cf).then((t) => {
+      if (cf && this.kvt?.settings.slidePane !== false) this.app.vault.cachedRead(cf).then((t) => {
         const m = t.match(/\[\[([^\]|#]+\.pdf)#page=(\d+)/i);
         let pdf = m && this.app.metadataCache.getFirstLinkpathDest(m[1], cf.path), page = m ? +m[2] : null;
         if (!pdf) { // no slide link on the card: the slides of the lecture it was introduced in
@@ -1046,7 +1067,7 @@ module.exports = class KvTools extends Plugin {
   // a lecture's slides: every deck as a tab of the slide pane; a page anchor turns the deck whose tab is showing
   async slidesFor(file, page, force) {
     if (!file || file.extension !== "md" || !this.isLecture(file)) return;
-    if (page == null && !force && this.knut?.settings.slidePane === false) return;
+    if (page == null && !force && this.kvt?.settings.slidePane === false) return;
     const pdfs = this.slidePdfs(file);
     if (!pdfs.length) { if (page != null) new Notice("This lecture has no slides yet"); return; }
     const g = this.slideGroupLeaves().length ? this.slideGroup : null;
@@ -1287,7 +1308,7 @@ module.exports = class KvTools extends Plugin {
     b.addEventListener("click", onClick);
     return b;
   }
-  async copy(text, msg) { try { await navigator.clipboard.writeText(text); new Notice(msg); } catch (e) { new Notice("Couldn't copy"); } window.knut?.openAgent?.(); }
+  async copy(text, msg) { try { await navigator.clipboard.writeText(text); new Notice(msg); } catch (e) { new Notice("Couldn't copy"); } window.kvt?.openAgent?.(); }
   stat(strip, label, value, cls = "") { const s = strip.createDiv({ cls: "kv-card-stat " + cls }); s.createSpan({ cls: "kv-card-stat-l", text: label }); s.createSpan({ cls: "kv-card-stat-v", text: value }); return s; }
   score(strip, value, empty) {
     const s = strip.createDiv({ cls: "kv-card-score is-" + band(value) });
@@ -1323,7 +1344,7 @@ module.exports = class KvTools extends Plugin {
     const scored = +fm.review_count > 0 && fm.review_last_score != null && fm.review_last_score !== "";
     if (scored) card.createDiv({ cls: "kv-note-card-pts", text: String(fm.review_last_score) });
     card.createDiv({ cls: "kv-note-card-courses", text: asList(fm.courses).slice(0, 2).join(" · ") });
-    if (this.knut) this.knut.decorate(card, file.basename, state, ct);
+    if (this.kvt) this.kvt.decorate(card, file.basename, state, ct);
     // the facts
     const facts = box.createDiv({ cls: "kv-note-facts" });
     facts.createDiv({ cls: "kv-note-kind", text: "Topic card" });
@@ -1389,9 +1410,9 @@ module.exports = class KvTools extends Plugin {
       asList(fm.recap_of).forEach((s, i) => { if (i) r.appendText(", "); this.link(r, s, file.path, "kv-card-inline-link"); });
     }
     // the live canvas: status line and the session's cards as a row (current one raised, done ones with points)
-    if (fm.status === "running" && fm.status_line) { const sl = box.createDiv({ cls: "kv-canvas-status" }); sl.createSpan({ cls: "knut-pill-star", text: "✻" }); sl.createSpan({ text: String(fm.status_line) }); }
+    if (fm.status === "running" && fm.status_line) { const sl = box.createDiv({ cls: "kv-canvas-status" }); sl.createSpan({ cls: "kvt-pill-star", text: "✻" }); sl.createSpan({ text: String(fm.status_line) }); }
     if (fm.status === "planned") { // the canvas is open before the session: say what to paste
-      const sl = box.createDiv({ cls: "kv-canvas-status is-waiting" }); sl.createSpan({ cls: "knut-pill-star", text: "✻" });
+      const sl = box.createDiv({ cls: "kv-canvas-status is-waiting" }); sl.createSpan({ cls: "kvt-pill-star", text: "✻" });
       sl.createSpan({ text: "waiting for Claude Code · paste " }); const c = sl.createEl("code", { text: String(fm.planned_cmd || "") });
       c.addEventListener("click", () => this.copy(String(fm.planned_cmd || ""), "Copied — paste it into Claude Code"));
     }
@@ -1417,7 +1438,7 @@ module.exports = class KvTools extends Plugin {
             foot.createDiv({ cls: "kv-row-pts", text: String(sc[name]) });
           }
           const state = cfm.interest === "ignored" ? "ignored" : cfm.frontier === true ? "frontier" : cfm.interest === "starred" ? "starred" : cfm.interest === "less" ? "less" : +cfm.review_count > 0 ? "reviewed" : "normal";
-          if (this.knut) this.knut.decorate(c, name, state, top);
+          if (this.kvt) this.kvt.decorate(c, name, state, top);
           c.addEventListener("click", () => this.app.workspace.openLinkText(name, file.path, true));
         });
       });
@@ -1670,7 +1691,7 @@ module.exports = class KvTools extends Plugin {
       c.createDiv({ cls: "kv-gc-courses", text: asList(cm.courses).join(" · ") });
       c.addEventListener("click", (e) => { e.preventDefault(); if (cf) this.app.workspace.openLinkText(cf.path, srcPath, e.metaKey || e.ctrlKey); });
       const state = cm.interest === "starred" ? "starred" : cm.interest === "less" ? "less" : cm.frontier ? "frontier" : cm.review_count ? "reviewed" : "normal";
-      if (this.knut) this.knut.decorate(c, name, state, corner);
+      if (this.kvt) this.kvt.decorate(c, name, state, corner);
     });
     const lay = () => {
       const cards = [...row.children]; if (!cards.length || !row.isConnected) return;

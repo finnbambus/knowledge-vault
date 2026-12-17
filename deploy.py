@@ -28,14 +28,14 @@ CODE = [
     ("views/dashboard", ["_meta/dashboard"]),
     ("views/pocket", ["_meta/pocket"]),
     ("views/dailies", ["_meta/dailies"]),
-    ("assets/knut", ["_meta/knut"]),
+    ("assets", ["_meta/kv-tools"]),
     ("scripts", ["_meta/scripts"]),
     ("claude/skills", [".claude/skills"]),
     ("claude/agents", [".claude/agents", "_meta/claude/agents"]),
     ("claude/install.sh", ["_meta/claude/install.sh"]),
     ("claude/settings.json", ["_meta/claude/settings.json"]),
     ("process/WORKFLOW.md", ["_meta/process/WORKFLOW.md"]),
-    ("knut-terminal", ["_meta/knut-terminal"]),
+    ("kv-terminal", ["_meta/kv-terminal"]),
 ]
 # created once, never overwritten (they are yours to change)
 TEMPLATES = [("vault-template", "")]  # _meta/kv-config.json is written by the plugin's onboarding

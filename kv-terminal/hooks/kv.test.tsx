@@ -1,7 +1,7 @@
 import type { On } from 'claude-code'
 import { describe, expect, test } from 'claude-code/testing'
 
-import { digestProgress, groupLine, knutCommand, sessionLog, toolLine } from './parse'
+import { digestProgress, groupLine, kvtCommand, sessionLog, toolLine } from './parse'
 
 const LOG = 'Sessions/2026-10-08 Queue.md'
 const LECTURE = 'Degrees/Master/Semester 1/BIO/BIO L02 - Measuring marine diversity.md'
@@ -94,12 +94,12 @@ seven eight
 
 describe('parse', () => {
   test('reads tutor.py commands', () => {
-    expect(knutCommand(`python3 _meta/scripts/tutor.py review "Sponges" 11 --session "${LOG}"`)).toEqual({
+    expect(kvtCommand(`python3 _meta/scripts/tutor.py review "Sponges" 11 --session "${LOG}"`)).toEqual({
       script: 'tutor',
       sub: 'review',
       args: ['Sponges', '11', '--session', LOG],
     })
-    expect(knutCommand('ls -la')).toBe(null)
+    expect(kvtCommand('ls -la')).toBe(null)
   })
 
   test('reads a session log', () => {
@@ -150,7 +150,7 @@ function vault(on: On, files: Record<string, string>) {
 }
 
 const BAND = (isWorking = false) => ({
-  plugin: 'knut-terminal',
+  plugin: 'kv-terminal',
   component: 'AbovePrompt' as const,
   props: {
     hasSurvey: false,
@@ -200,7 +200,7 @@ test('review: the leader shows the card, the question, the meter and the keys', 
   expect(sent).toEqual(['see canvas'])
   await ui.unmount()
 
-  // while Knut works, no keys
+  // while the tutor works, no keys
   const busy = await $.ui.mount({ ...BAND(true), surface: 'terminal' } as never)
   expect(await busy.find({ type: 'Button', key: 'file' })).toBe(undefined)
   await busy.unmount()
@@ -227,16 +227,16 @@ test('digest: the leader shows how much of the lecture is digested', async ($, o
   await ui.unmount()
 })
 
-test('tool rows: Knut’s calls become one line, other calls stay', async ($, on) => {
+test('tool rows: the tutor’s calls become one line, other calls stay', async ($, on) => {
   vault(on, {})
   await $.session.start({ cwd: '/Users/student/Knowledge vault', surface: 'terminal', isInteractive: true })
   const row = (input: unknown) => ({
-    plugin: 'knut-terminal',
+    plugin: 'kv-terminal',
     surface: 'terminal' as const,
     component: 'ToolUse' as const,
     props: { tool_use_id: 't1', tool: 'Bash', input, isRunning: false, isErrored: false, isInterrupted: false },
   })
-  const knut = await $.ui.mount(row({ command: `python3 _meta/scripts/tutor.py log "${LOG}" --file _meta/tmp/log.md` }) as never)
-  expect(await knut.find({ type: 'Text', text: /wrote to the session log/ })).toBeDefined()
-  await knut.unmount()
+  const kvt = await $.ui.mount(row({ command: `python3 _meta/scripts/tutor.py log "${LOG}" --file _meta/tmp/log.md` }) as never)
+  expect(await kvt.find({ type: 'Text', text: /wrote to the session log/ })).toBeDefined()
+  await kvt.unmount()
 })

@@ -1,4 +1,4 @@
-// Knut · assignment view. Embedded in an assignment note (type: assignment) with
+// assignment view. Embedded in an assignment note (type: assignment) with
 //   ```dataviewjs
 //   await dv.view("_meta/dashboard/assignment")
 //   ```
@@ -62,7 +62,7 @@ else meta.textContent = "set a deadline";
 meta.classList.add("is-edit"); meta.title = "Change the deadline";
 meta.addEventListener("click", () => {
   const save = async (d, t) => { await setProp("deadline", d || ""); await setProp("deadline_time", `"${t || "23:59"}"`); };
-  if (window.knutPickDate) { window.knutPickDate(meta, { date: dl, time: dt, withTime: true, title: "Deadline" }, save); return; }
+  if (window.kvtPickDate) { window.kvtPickDate(meta, { date: dl, time: dt, withTime: true, title: "Deadline" }, save); return; }
   // without the dashboard's picker: a small field in place of the line
   const box = document.createElement("div"); box.className = "kv-asg-dledit"; meta.replaceWith(box);
   const inp = el("input", "kv-asg-input", box); inp.value = `${dl} ${dt}`.trim(); inp.placeholder = "YYYY-MM-DD HH:MM";
@@ -161,7 +161,7 @@ if (topics.length) {
     el("div", "kv-gc-courses", c, (Array.isArray(cm.courses) ? cm.courses : []).map(linkName).join(" · ") || course);
     c.addEventListener("click", (e) => { e.preventDefault(); if (cf) app.workspace.openLinkText(cf.path, file.path, e.metaKey || e.ctrlKey); });
     const state = cm.interest === "starred" ? "starred" : cm.interest === "less" ? "less" : cm.frontier ? "frontier" : cm.review_count ? "reviewed" : "normal";
-    window.knut?.decorate?.(c, t, state, corner);
+    window.kvt?.decorate?.(c, t, state, corner);
   }
   // one row: the cards overlap more as the row gets narrower (as under a lecture), the leftmost on top
   [...row.children].forEach((c, i) => c.style.setProperty("--i", i));
@@ -198,10 +198,10 @@ const pr = el("button", "kv-asg-pill" + ((fm.processed === true || String(fm.pro
       await setProp("slides", JSON.stringify([`[[${file.basename} - deliverable.pdf]]`]));
     } catch (e) { toast("Couldn't copy the deliverable into the vault"); pr.textContent = "Process"; return; }
     const cmd = `/process ${file.basename}`;
-    // the same feedback as everywhere else: Knut's pill with the command, else a toast
-    if (window.knut?.copy) await window.knut.copy(cmd, "paste into Claude Code");
+    // the same feedback as everywhere else: the vault's pill with the command, else a toast
+    if (window.kvt?.copy) await window.kvt.copy(cmd, "paste into Claude Code");
     else { try { await navigator.clipboard.writeText(cmd); toast(`Copied ${cmd} — paste it into Claude Code`); } catch (e) { toast("Couldn't copy to the clipboard"); } }
-    (() => { if (window.knut?.openAgent) return; try { const p = app.plugins?.plugins?.["claude-sidebar"]; p?.activateView?.(); } catch (e) {} })(); // and the Claude Code sidebar opens, ready to paste
+    (() => { if (window.kvt?.openAgent) return; try { const p = app.plugins?.plugins?.["claude-sidebar"]; p?.activateView?.(); } catch (e) {} })(); // and the Claude Code sidebar opens, ready to paste
     pr.textContent = "Copied ✓"; pr.classList.add("is-done"); setTimeout(() => { pr.textContent = (fm.processed === true || String(fm.processed) === "true") ? "Process again" : "Process"; pr.classList.remove("is-done"); }, 2500);
   });
 }
