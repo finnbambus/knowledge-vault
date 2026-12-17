@@ -1,0 +1,34 @@
+{
+  "_comment": "Copy to <vault>/_meta/kv-config.json (deploy.py does it once) and fill in. Everything personal lives here, not in the code.",
+  "name": "",
+  "author": "",
+  "degreeLabels": {
+    "B.Sc.": "Your bachelor's programme",
+    "M.Sc.": "Your master's programme"
+  },
+  "degreeOrder": [
+    "M.Sc.",
+    "B.Sc."
+  ],
+  "categories": [
+    {
+      "name": "Methods",
+      "courses": [
+        "Statistics I",
+        "Statistics II"
+      ]
+    },
+    {
+      "name": "Climate",
+      "courses": [],
+      "match": "climat|warming|carbon"
+    }
+  ],
+  "domains": {
+    "methods": [
+      "Statistics I",
+      "Statistics II"
+    ]
+  },
+  "stopwords": []
+}

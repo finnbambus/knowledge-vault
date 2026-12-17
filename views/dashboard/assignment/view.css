@@ -1,0 +1,133 @@
+/* Knut · assignment view (loaded by dv.view next to view.js) */
+.kv-asg { --asg-accent: var(--interactive-accent); --asg-border: var(--background-modifier-border); --asg-pill-h: 28px;
+  display: flex; flex-direction: column; gap: 14px; margin: 4px 0 18px; font-size: var(--font-ui-small); }
+.kv-asg button { box-shadow: none !important; cursor: pointer; }
+.kv-asg-head { display: flex; align-items: center; gap: 16px; }
+.kv-asg-left { flex: 1 1 auto; min-width: 0; }
+.kv-asg-eyebrow { font-size: 10.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--text-faint); }
+.kv-asg-meta { margin-top: 4px; color: var(--text-muted); }
+.kv-asg-count { display: flex; flex-direction: column; align-items: flex-end; }
+.kv-asg-count-v { font-family: var(--knut-font-dots, var(--font-monospace)); font-weight: 800; font-size: 2.2em; line-height: 1; color: var(--asg-accent); font-variant-numeric: tabular-nums; }
+.kv-asg-count-l { margin-top: 4px; font-size: 10.5px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--text-faint); }
+.kv-asg-count.is-close .kv-asg-count-v { color: var(--knut-clay, #d97757); }
+.kv-asg-count.is-late .kv-asg-count-v { color: var(--color-red); }
+.kv-asg-pill { flex: 0 0 auto; box-sizing: border-box; height: var(--asg-pill-h) !important; padding: 0 14px !important; border-radius: 999px !important; font-size: var(--font-ui-small);
+  border: 1px solid var(--asg-border) !important; background: transparent !important; color: var(--text-normal); white-space: nowrap; }
+.kv-asg-pill:hover { border-color: var(--asg-accent) !important; }
+.kv-asg-pill.is-on, .kv-asg-pill.is-main { background: var(--asg-accent) !important; border-color: var(--asg-accent) !important; color: var(--text-on-accent); font-weight: 600; }
+.kv-asg-folder { display: flex; align-items: center; gap: 8px; padding: 8px 8px 8px 14px; border: 1px dashed var(--asg-border); border-radius: 999px; transition: border-color .12s ease, background .12s ease; }
+.kv-asg-folder.is-over { border-color: var(--asg-accent); border-style: solid; background: color-mix(in srgb, var(--asg-accent) 10%, transparent); }
+.kv-asg-path { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text-muted); font-family: var(--font-monospace); font-size: var(--font-ui-smaller); }
+.kv-asg-hint { color: var(--text-faint); font-size: var(--font-ui-smaller); }
+.kv-asg-groups { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+.kv-asg-group { border: 1px solid var(--asg-border); border-radius: 12px; padding: 10px 12px; background: var(--background-primary-alt); }
+.kv-asg-group-h { font-size: 10.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--text-faint); margin-bottom: 6px; }
+.kv-asg-file { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "n m" "d b"; column-gap: 8px; padding: 5px 6px; margin: 0 -6px; border-radius: 8px; cursor: pointer; }
+.kv-asg-file:hover { background: var(--background-modifier-hover); }
+.kv-asg-file-n { grid-area: n; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text-normal); }
+.kv-asg-file-d { grid-area: d; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text-faint); font-size: var(--font-ui-smaller); }
+.kv-asg-file-d:empty { display: none; }
+.kv-asg-file-m { grid-area: m; color: var(--text-faint); font-size: var(--font-ui-smaller); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.kv-asg-file.is-deliv .kv-asg-file-n { color: var(--asg-accent); font-weight: 600; }
+.kv-asg-file.is-deliv .kv-asg-file-n::before { content: "★ "; }
+.kv-asg-mini { grid-area: b; justify-self: end; height: auto !important; padding: 0 8px !important; border-radius: 999px !important; font-size: 10px !important; border: 1px solid var(--asg-border) !important; background: transparent !important; color: var(--text-faint); opacity: 0; }
+.kv-asg-file:hover .kv-asg-mini { opacity: 1; }
+.kv-asg-more { color: var(--text-faint); font-size: var(--font-ui-smaller); margin-top: 4px; }
+.kv-asg-deliv { display: flex; align-items: center; gap: 12px; padding: 10px 10px 10px 14px; border-radius: 999px; background: color-mix(in srgb, var(--asg-accent) 9%, transparent); border: 1px solid color-mix(in srgb, var(--asg-accent) 35%, transparent); }
+.kv-asg-deliv-l { font-size: 10.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--asg-accent); }
+.kv-asg-deliv-n { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; cursor: pointer; }
+.kv-asg-notes { display: flex; flex-direction: column; gap: 2px; }
+.kv-asg-notes-h { display: flex; align-items: center; gap: 12px; margin-bottom: 6px; font-size: 10.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--text-faint); }
+.kv-asg-ask { display: flex; gap: 8px; flex: 1 1 auto; }
+.kv-asg-input { flex: 1 1 auto; box-sizing: border-box; height: var(--asg-pill-h) !important; border-radius: 999px !important; padding: 0 14px !important; font-size: var(--font-ui-small) !important; text-transform: none; letter-spacing: 0; font-weight: 400;
+  border: 1px solid var(--asg-border) !important; background: transparent !important; box-shadow: none !important; outline: none !important; }
+.kv-asg-input:focus { border-color: var(--asg-accent) !important; box-shadow: none !important; }
+.kv-asg-note { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 6px 0; border-top: 1px solid var(--asg-border); }
+.kv-asg-note-n { color: var(--text-normal) !important; text-decoration: none !important; }
+
+/* the folder tiles: one per folder, as tall as its files (8 rows, then they scroll), big folders two columns wide */
+.kv-asg-groups { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); grid-auto-flow: row dense; gap: 12px; align-items: start; }
+.kv-asg-group.is-wide { grid-column: span 2; }
+@media (max-width: 620px) { .kv-asg-group.is-wide { grid-column: auto; } }
+.kv-asg-group-h { display: flex; justify-content: space-between; gap: 8px; }
+.kv-asg-group-n { color: var(--text-faint); font-weight: 600; letter-spacing: 0; }
+.kv-asg-group-b { display: flex; flex-direction: column; }
+.kv-asg-group.is-scroll .kv-asg-group-b { max-height: calc(var(--rows, 8) * 34px); overflow-y: auto; padding-right: 4px; }
+.kv-asg-group.is-wide .kv-asg-group-b { display: grid; grid-template-columns: 1fr 1fr; column-gap: 14px; align-content: start; }
+.kv-asg-meta.is-edit { cursor: pointer; } .kv-asg-meta.is-edit:hover { color: var(--text-normal); text-decoration: underline dotted; }
+.kv-asg-dledit { display: flex; gap: 8px; margin-top: 4px; } .kv-asg-dledit .kv-asg-input { flex: 0 0 180px; }
+.kv-asg-groups { display: block !important; column-width: 250px; column-gap: 12px; }
+.kv-asg-group, .kv-asg-group.is-wide { display: block; box-sizing: border-box; break-inside: avoid; margin: 0 0 12px; width: 100%; grid-column: auto; }
+.kv-asg-group.is-wide .kv-asg-group-b { display: flex; }
+
+/* assignment head: one row — course, deadline and folder on the left; countdown (or ✓) and two actions on the right */
+.kv-asg-head { display: flex; align-items: center; gap: 22px; }
+.kv-asg-left { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 5px; }
+a.kv-asg-eyebrow { display: block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text-faint) !important; text-decoration: none !important; }
+a.kv-asg-eyebrow:hover { color: var(--text-muted) !important; }
+.kv-asg-meta { margin: 0; color: var(--text-normal); }
+.kv-asg-folder.is-linked { border: 0 !important; padding: 0 !important; background: transparent !important; border-radius: 0; gap: 10px; }
+.kv-asg-folder:not(.is-linked) { margin-top: 4px; padding: 6px 6px 6px 14px; }
+.kv-asg-folder.is-linked .kv-asg-path { font-family: inherit; font-size: var(--font-ui-small); color: var(--text-muted) !important; text-decoration: none !important; flex: 0 1 auto; }
+.kv-asg-folder.is-linked .kv-asg-path:hover { color: var(--asg-accent) !important; }
+.kv-asg-folder:not(.is-linked) .kv-asg-path { font-family: inherit; white-space: normal; }
+.kv-asg-mini.kv-asg-change { opacity: 1; flex: 0 0 auto; height: 20px !important; line-height: 18px; }
+.kv-asg-change:hover { border-color: var(--asg-accent) !important; color: var(--text-normal); }
+.kv-asg-right { flex: 0 0 auto; display: flex; align-items: center; gap: 18px; }
+.kv-asg-count { align-items: flex-end; min-width: 64px; }
+.kv-asg-count.is-done .kv-asg-count-v { font-family: var(--font-interface); font-weight: 700; color: var(--asg-accent); }
+.kv-asg-acts { display: flex; flex-direction: column; gap: 6px; }
+.kv-asg-acts > .kv-asg-pill { width: 100%; }
+.kv-asg { --asg-accent: var(--knut-accent, var(--interactive-accent)); }
+@media (max-width: 560px) { .kv-asg-head { flex-wrap: wrap; } .kv-asg-right { width: 100%; justify-content: space-between; } }
+/* assignment head, tidied: every pill 28 px, the right block as tall as two pills, more air between the left lines,
+   the folder path back in its own field (monospace) with Change inside it */
+.kv-asg-head { align-items: center; gap: 28px; }
+.kv-asg-left { gap: 0; }
+.kv-asg-left > a.kv-asg-eyebrow { margin-bottom: 6px; }
+.kv-asg-left > .kv-asg-meta { margin-bottom: 14px; font-size: var(--font-ui-medium, 15px); }
+.kv-asg-folder, .kv-asg-folder.is-linked, .kv-asg-folder:not(.is-linked) { box-sizing: border-box; display: flex; align-items: center; gap: 8px; height: calc(var(--asg-pill-h) + 10px);
+  margin: 0; padding: 0 4px 0 16px !important; border: 1px solid var(--asg-border) !important; border-radius: 999px !important; background: var(--background-primary-alt) !important; }
+.kv-asg-folder:not(.is-linked) { border-style: dashed !important; background: transparent !important; }
+.kv-asg-folder .kv-asg-path, .kv-asg-folder.is-linked .kv-asg-path { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  font-family: var(--font-monospace) !important; font-size: var(--font-ui-smaller) !important; color: var(--text-muted) !important; text-decoration: none !important; }
+.kv-asg-folder.is-linked .kv-asg-path:hover { color: var(--text-normal) !important; }
+.kv-asg-folder > .kv-asg-pill.kv-asg-change { flex: 0 0 auto; opacity: 1; height: var(--asg-pill-h) !important; line-height: 1; padding: 0 14px !important; font-size: var(--font-ui-small) !important; }
+.kv-asg-right { align-self: stretch; align-items: center; gap: 22px; }
+.kv-asg-count { justify-content: center; align-items: center; min-width: 72px; height: calc(2 * var(--asg-pill-h) + 8px); }
+.kv-asg-count-v { line-height: 1; }
+.kv-asg-count-l { margin-top: 6px; }
+.kv-asg-acts { gap: 8px; width: 128px; }
+.kv-asg-acts > .kv-asg-pill { width: 100%; height: var(--asg-pill-h) !important; padding: 0 12px !important; font-size: var(--font-ui-small) !important; display: inline-flex; align-items: center; justify-content: center; }
+.kv-asg-group-h > span:first-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.kv-asg-group-h { align-items: baseline; }
+/* assignment head on a grid, so the lines meet: row 1 the course; row 2 the deadline · the ✓ or number · + Note;
+   row 3 the folder field · its label · Reopen / Mark submitted */
+.kv-asg-head { display: grid !important; grid-template-columns: minmax(0, 1fr) auto 128px; grid-template-rows: auto var(--asg-pill-h) calc(var(--asg-pill-h) + 10px);
+  column-gap: 24px; row-gap: 10px; align-items: center; }
+.kv-asg-left, .kv-asg-right, .kv-asg-count, .kv-asg-acts { display: contents !important; }
+.kv-asg-head a.kv-asg-eyebrow { grid-row: 1; grid-column: 1 / -1; margin: 0 !important; }
+.kv-asg-head .kv-asg-meta, .kv-asg-head .kv-asg-dledit { grid-row: 2; grid-column: 1; margin: 0 !important; align-self: center; }
+.kv-asg-head .kv-asg-folder { grid-row: 3; grid-column: 1; }
+.kv-asg-head .kv-asg-count-v { grid-row: 2; grid-column: 2; justify-self: center; align-self: center; margin: 0; line-height: 1; }
+.kv-asg-head .kv-asg-count-l { grid-row: 3; grid-column: 2; justify-self: center; align-self: center; margin: 0 !important; }
+.kv-asg-head .kv-asg-note-btn { grid-row: 2; grid-column: 3; }
+.kv-asg-head .kv-asg-status-btn { grid-row: 3; grid-column: 3; }
+.kv-asg-head .kv-asg-acts > .kv-asg-pill, .kv-asg-head .kv-asg-pill.kv-asg-note-btn, .kv-asg-head .kv-asg-pill.kv-asg-status-btn { width: 100%; align-self: center; }
+/* rows 2 and 3 as close as the two buttons used to be (8 px between the buttons; the path field is 10 px taller) */
+.kv-asg-head { row-gap: 3px !important; }
+.kv-asg-head a.kv-asg-eyebrow { margin-bottom: 5px !important; }
+/* the cards made from the assignment, between the deliverable and the folders */
+.kv-asg-cards { display: flex; flex-direction: column; gap: 8px; }
+.kv-asg-cards-h { font-size: 10.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--text-faint); }
+.kv-asg-cardrow { display: flex; flex-wrap: wrap; gap: 12px; }
+.kv-asg-cardrow > .kv-fan-card.kv-gc { width: 128px; }
+/* the assignment cards: one row, overlapping to fit (leftmost on top), like the cards under a lecture */
+.kv-asg-cardrow { display: flex !important; flex-wrap: nowrap !important; gap: 0 !important; align-items: flex-end; padding: 2px 0 6px; }
+.kv-asg-cardrow > .kv-fan-card.kv-gc { flex: 0 0 auto; position: relative; z-index: calc(100 - var(--i, 0)); }
+.kv-asg-cardrow.is-tight > .kv-fan-card.kv-gc.knut-card:not(.is-tilting):not(:hover) { box-shadow: 6px 0 12px -8px rgba(0,0,0,.55), 0 8px 20px -14px rgba(0,0,0,.5); }
+.kv-asg-cardrow > .kv-fan-card.kv-gc:hover, .kv-asg-cardrow > .kv-fan-card.kv-gc.is-tilting { z-index: 200; }
+/* the deliverable bar: the same field as the folder path — pill height + 10 px, Process a normal 28 px pill inside */
+.kv-asg-deliv { box-sizing: border-box; height: calc(var(--asg-pill-h) + 10px); padding: 0 4px 0 16px !important; gap: 10px; }
+.kv-asg-deliv > .kv-asg-pill { height: var(--asg-pill-h) !important; padding: 0 14px !important; font-size: var(--font-ui-small) !important; display: inline-flex; align-items: center; }
+.kv-asg-deliv-n { font-size: var(--font-ui-small); }

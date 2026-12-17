@@ -1,0 +1,29 @@
+{
+  "permissions": {
+    "defaultMode": "acceptEdits",
+    "allow": [
+      "Bash(python3 _meta/scripts/*)",
+      "Bash(python3 ./_meta/scripts/*)",
+      "Bash(grep *)",
+      "Bash(ls *)",
+      "Bash(cat *)",
+      "Bash(head *)",
+      "Bash(tail *)",
+      "Bash(wc *)",
+      "Bash(find *)",
+      "Bash(mkdir *)",
+      "Bash(cp *)",
+      "Bash(mv *)",
+      "Bash(pandoc *)",
+      "Bash(typst *)",
+      "Bash(open *)",
+      "WebSearch",
+      "WebFetch",
+      "Read(/**)",
+      "Edit(/_meta/tmp/**)",
+      "Edit(/_meta/process/work/**)",
+      "Edit(/_meta/mock-exams/**)",
+      "Edit(/_meta/thesis/**)"
+    ]
+  }
+}
