@@ -252,7 +252,13 @@ async function setup(stage) {
   // Pace
   { const c = col("Pace"); c.classList.add("is-" + N.pace.k); el("div", "kv-th-v", c, N.pace.v); el("div", "kv-th-n", c, N.pace.n); }
   // Done
-  { const c = col("Done"); el("div", "kv-th-v", c, `${N.pct}%`); el("div", "kv-th-n", c, N.nT ? `${N.kT} of ${N.nT} to dos` : "no to dos yet"); ledGauge(el("div", "kv-th-foot", c), N.pct); }
+  { const c = col("Done"); el("div", "kv-th-v", c, `${N.pct}%`);
+    const key = el("div", "kv-th-n kv-th-key", c), bar = el("div", "kv-cbar kv-th-cbar", el("div", "kv-th-foot", c));
+    const parts = [["done", N.kT, "done"], ["late", N.nLate, "late"], ["running", N.nRun, "running"], ["later", N.nT - N.kT - N.nLate - N.nRun, "later"]].filter((x) => x[1] > 0);
+    for (const [k, v] of parts) el("span", "kv-cbar-seg kv-th-seg is-" + k, bar).style.flexGrow = v;
+    if (!parts.length) key.textContent = "no to dos yet";
+    for (const [k, v, l] of parts) { const kk = el("span", "kv-cbar-k", key); el("span", "kv-cbar-sw kv-th-seg is-" + k, kk); kk.appendChild(document.createTextNode(`${v} ${l}`)); }
+    tip(bar, `${N.kT} of ${N.nT} to dos done`); }
   manuscriptCol(el("div", "kv-th-col kv-th-mscol", top), th, N);
   gantt(screen, th, secs);
 })();
@@ -286,7 +292,8 @@ function numbers(th, secs, time, words) {
   const most = secs.filter((s) => s.inManuscript).sort((a, b) => b.words - a.words)[0];
   const delivLeft = secs.filter((s) => s.deadline && s.deadline >= TODAY && !(s.n && s.k === s.n)).length;
   const running = all.filter((x) => !x.done && x.start && x.start <= TODAY && x.due >= TODAY).length;
-  return { nT, kT, pct, pace, next, wordsAll, wordsWeek, timeAll, streak, best, busy, most, delivLeft, running, pages: pdfPages(), th };
+  const nLate = all.filter((x) => !x.done && x.due && x.due < TODAY).length, nRun = all.filter((x) => !x.done && x.start && x.start <= TODAY && !(x.due && x.due < TODAY)).length;
+  return { nT, kT, nLate, nRun, pct, pace, next, wordsAll, wordsWeek, timeAll, streak, best, busy, most, delivLeft, running, pages: pdfPages(), th };
 }
 function ticker(N) {
   const th = N.th, items = [];
@@ -305,11 +312,6 @@ function ticker(N) {
   const t = el("div", "kv-ticker kv-sem-ticker kv-th-ticker"); head.after(t);
   const track = el("div", "kv-ticker-track", t);
   for (const half of [0, 1]) { const run = el("div", "kv-ticker-run", track); if (half) run.setAttribute("aria-hidden", "true"); for (const [v, l] of items) { const it = el("span", "kv-ticker-item", run); el("span", "kv-ticker-v", it, v); el("span", "kv-ticker-l", it, l); } }
-}
-function ledGauge(host, pct) {
-  const g = el("div", "kv-th-gauge", host); const lit = Math.round(pct / 5);
-  for (let i = 0; i < 20; i++) { const d = el("span", "kv-th-gd" + (i < lit ? " is-on" : ""), g); d.style.setProperty("--i", i); }
-  tip(g, `${pct}% of the to dos done`);
 }
 
 // ---------- the manuscript: the PDF as a 2.5D stack of pages (one sheet per page, up to six) as tall as the band, its
@@ -376,7 +378,8 @@ async function drawCover(sheet) {
 // other sections are thin rows. A click on a row's empty time line focuses it; a second click goes back to "now".
 function weekOf(d) { const x = new Date(d + "T12:00"); x.setDate(x.getDate() - ((x.getDay() + 6) % 7)); return localISO(x.getTime()); }
 function focusOf(secs) {
-  const pick = I.store.get("th-focus", ""), f = pick && secs.find((s) => s.id === pick);
+  let pick = ""; try { const v = JSON.parse(I.store.get("th-focus", "null")); if (v && v.day === TODAY) pick = v.id; } catch (e) {}
+  const f = pick && secs.find((s) => s.id === pick);
   if (f) return { s: f, auto: false };
   const open = secs.filter((s) => s.deadline && !(s.n && s.k === s.n));
   const now = open.filter((s) => s.start <= TODAY && s.deadline >= TODAY).sort((a, b) => a.deadline.localeCompare(b.deadline))[0];
@@ -404,7 +407,9 @@ function gantt(host, th, secs) {
   // the ruler: the title and + Section in the name column; months everywhere, week dates only in the focus
   const ruler = el("div", "kv-th-row kv-th-ruler", wrap);
   const rn = el("div", "kv-th-name", ruler);
-  el("div", "kv-th-l", rn, "Plan");
+  const pl = el("div", "kv-th-l", rn, "Plan");
+  if (F && !F.auto) { const back = el("button", "kv-th-add kv-th-now", pl, "↺ now"); tip(back, "Back to the section you are in now");
+    back.addEventListener("click", () => { I.store.set("th-focus", ""); I.render(); }); }
   const add = el("button", "kv-th-add", rn, "+ Section"); tip(add, "Add a section");
   add.addEventListener("click", (e) => { e.stopPropagation(); addSection(wrap, secs); });
   const axis = el("div", "kv-th-tl kv-th-axis", ruler);
@@ -467,7 +472,7 @@ function ganttRow(box, s, r, X, Xe, focus, F) {
   cnt.addEventListener("click", (e) => { e.stopPropagation(); if (s.n) toggleTodos(row, s); else openNote(s.f.path, e); });
   const tl = el("div", "kv-th-tl", row);
   tip(tl, focus ? (F.auto ? "In focus: the section you are in now" : "In focus · click to go back to the section you are in now") : `Click to focus ${s.name}`);
-  tl.addEventListener("click", () => { I.store.set("th-focus", focus && !F.auto ? "" : s.id); I.render(); });
+  tl.addEventListener("click", () => { I.store.set("th-focus", focus && !F.auto ? "" : JSON.stringify({ id: s.id, day: TODAY })); I.render(); });
   if (s.deadline) {
     const x0 = X(s.start <= s.deadline ? s.start : s.deadline), x1 = Xe(s.deadline);
     const band = el("div", "kv-th-band", tl); band.style.left = x0 + "%"; band.style.width = Math.max(0.5, x1 - x0) + "%";

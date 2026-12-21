@@ -206,3 +206,13 @@
 .kv-th-stage.is-narrow .kv-th-col:nth-child(even) { padding-right: 0; }
 .kv-th-stage.is-tight { --name: 118px; }
 .kv-th-stage.is-tight .kv-th-msacts .kv-th-file { display: none; }
+
+/* Done: the course's progress bar, its key as the note line */
+.kv-th-foot .kv-th-cbar { flex: 1 1 auto; min-width: 0; }
+.kv-th-key { display: flex; gap: 10px; }
+.kv-th-key .kv-cbar-k { flex: none; }
+.kv-th-seg.is-done { background: var(--kv-accent); }
+.kv-th-seg.is-running { background: color-mix(in srgb, var(--kv-accent) 50%, transparent); }
+.kv-th-seg.is-later { background: color-mix(in srgb, var(--kv-accent) 14%, transparent); }
+.kv-th-seg.is-late { background: var(--clay); }
+.kv-dash button.kv-th-now { margin-left: 6px; height: 16px; padding: 0 6px; font-size: 10px; text-transform: none; letter-spacing: 0; color: var(--kv-accent); border-color: var(--kv-accent); }
