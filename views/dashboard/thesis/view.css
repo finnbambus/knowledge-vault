@@ -77,9 +77,8 @@
 .kv-th-sec.is-focus { --lane: var(--lane-f, 28px); --dot: 12px; }
 .kv-th-sec > .kv-th-tl { height: calc(max(var(--lanes) * var(--lane), var(--lane) + 26px) + var(--pad) * 2); cursor: zoom-in; transition: height .3s ease; }
 .kv-th-sec.is-focus > .kv-th-tl { cursor: default; }
-.kv-th-sec:not(.is-focus) .kv-th-bar { --h: 14px; border-width: 1px; }
+.kv-th-sec:not(.is-focus) .kv-th-bar { --h: 12px; border-width: 1px; }
 .kv-th-sec:not(.is-focus) .kv-th-bar-t { font-size: 9.5px; padding: 0 6px; }
-.kv-th-sec:not(.is-focus) .kv-th-pill { width: 11px; height: 20px; font-size: 0; }
 .kv-th-sec:not(.is-focus) .kv-th-link { font-weight: 500; color: var(--text-muted); }
 .kv-th-sec.is-focus .kv-th-link { font-size: 1.15em; }
 .kv-th-sec.is-focus .kv-th-band { background: color-mix(in srgb, var(--kv-accent) 9%, transparent); }
@@ -100,13 +99,15 @@
 .kv-th-band { position: absolute; top: calc(var(--pad) / 2); bottom: calc(var(--pad) / 2); border-radius: 8px; background: color-mix(in srgb, var(--kv-accent) 6%, transparent); }
 .kv-th-sec.is-plan-only .kv-th-band { background: color-mix(in srgb, var(--text-faint) 7%, transparent); }
 /* the deadline: an orange pill at the band's end, dragged sideways by weeks */
-.kv-th-pill { position: absolute; top: 50%; transform: translate(-50%, -50%); width: 13px; height: 24px; box-sizing: border-box; border: 1.4px solid var(--clay); border-radius: 999px; background: color-mix(in srgb, var(--clay) 18%, var(--background-primary));
-  color: var(--clay); font-size: 7px; display: grid; place-items: center; cursor: ew-resize; z-index: 3; box-shadow: 0 0 6px color-mix(in srgb, var(--clay) 35%, transparent); }
-.kv-th-sec.is-done .kv-th-pill { border-color: var(--color-green); color: var(--color-green); background: color-mix(in srgb, var(--color-green) 18%, var(--background-primary)); box-shadow: none; }
+/* the deadline: a slim clay post at the band's end, in the gap after the last bar; drag it sideways by weeks */
+.kv-th-pill { position: absolute; top: calc(var(--pad) / 2); bottom: calc(var(--pad) / 2); width: 3px; transform: translateX(-50%); box-sizing: border-box; border-radius: 2px; background: var(--clay);
+  font-size: 0; cursor: ew-resize; z-index: 3; box-shadow: 0 0 6px color-mix(in srgb, var(--clay) 45%, transparent); }
+.kv-th-pill::before { content: ""; position: absolute; inset: 0 -6px; }
+.kv-th-sec.is-done .kv-th-pill { background: var(--color-green); box-shadow: none; }
 .kv-th-pill.is-drag { z-index: 6; }
 .kv-th-pill.is-drag[data-k]:not([data-k=""])::after { content: attr(data-k); position: absolute; bottom: calc(100% + 6px); left: 50%; transform: translateX(-50%); white-space: nowrap; font-size: 10.5px; padding: 2px 7px; border-radius: 6px; background: var(--background-primary); border: 1px solid var(--kv-border); color: var(--text-normal); }
 /* a to do: a bar of LEDs from its start to its due date */
-.kv-th-bar { --h: calc(var(--lane) - 6px); position: absolute; top: calc(var(--pad) + var(--lane) * var(--li, 0) + (var(--lane) - var(--h)) / 2); height: var(--h); box-sizing: border-box; border-radius: calc(var(--h) / 2); cursor: pointer; z-index: 2;
+.kv-th-bar { --h: 18px; position: absolute; top: calc(var(--pad) + var(--lane) * var(--li, 0) + (var(--lane) - var(--h)) / 2); height: var(--h); box-sizing: border-box; border-radius: 4px; cursor: pointer; z-index: 2;
   display: flex; align-items: center; min-width: var(--h); overflow: hidden;
   border: 1.3px solid color-mix(in srgb, var(--kv-accent) 60%, transparent);
   background: radial-gradient(circle, color-mix(in srgb, var(--kv-accent) 30%, transparent) 1px, transparent 1.6px) 0 50% / 6px 6px, color-mix(in srgb, var(--background-primary) 85%, transparent); }
@@ -117,7 +118,7 @@
 .kv-th-bar.is-done .kv-th-bar-t { color: #fff; text-shadow: none; }
 .kv-th-bar.is-late { border-color: var(--clay); background: radial-gradient(circle, color-mix(in srgb, var(--clay) 40%, transparent) 1px, transparent 1.6px) 0 50% / 6px 6px, color-mix(in srgb, var(--background-primary) 85%, transparent); }
 .kv-th-bar.is-late .kv-th-bar-t { color: var(--clay); }
-.kv-th-bar.is-one { --h: var(--dot) !important; width: var(--h); transform: translateX(-50%); background: color-mix(in srgb, var(--background-primary) 85%, transparent); }
+.kv-th-bar.is-one { width: var(--h); border-radius: 50%; transform: translateX(-50%); background: color-mix(in srgb, var(--background-primary) 85%, transparent); }
 .kv-th-bar.is-one.is-done { background: var(--kv-accent); }
 .kv-th-bar:hover { filter: brightness(1.2); z-index: 4; }
 .kv-th-sec.is-open { background: color-mix(in srgb, var(--background-modifier-hover) 50%, transparent); }
@@ -216,3 +217,13 @@
 .kv-th-seg.is-later { background: color-mix(in srgb, var(--kv-accent) 14%, transparent); }
 .kv-th-seg.is-late { background: var(--clay); }
 .kv-dash button.kv-th-now { margin-left: 6px; height: 16px; padding: 0 6px; font-size: 10px; text-transform: none; letter-spacing: 0; color: var(--kv-accent); border-color: var(--kv-accent); }
+
+/* the bar system: one height per row (18 px in focus, 12 px elsewhere), 4 px corners, 3 px gap at the end so bars
+   never touch; one-day to dos are circles of the same height; writing to dos have the manuscript's paper fill */
+.kv-th-bar.is-writing { border-color: color-mix(in srgb, #ebe5d8 70%, transparent);
+  background: repeating-linear-gradient(180deg, transparent 0 3px, color-mix(in srgb, #b9b1a1 35%, transparent) 3px 4px), color-mix(in srgb, #ebe5d8 16%, var(--background-primary)); }
+.kv-th-bar.is-writing .kv-th-bar-t { color: #ebe5d8; }
+.kv-th-bar.is-writing.is-now { border-color: #f3efe6; box-shadow: 0 0 6px color-mix(in srgb, #f3efe6 35%, transparent); }
+.kv-th-bar.is-writing.is-done { background: linear-gradient(180deg, #f3efe6, #ebe5d8); border-color: #f3efe6; }
+.kv-th-bar.is-writing.is-done .kv-th-bar-t { color: #3b372f; }
+.kv-th-bar.is-writing.is-late { border-color: var(--clay); }

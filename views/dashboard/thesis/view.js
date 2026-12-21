@@ -435,7 +435,8 @@ function gantt(host, th, secs) {
     el("div", "kv-th-empty-t", em, "No sections yet");
     el("div", "kv-th-empty-s", em, "Add the parts of your thesis with the date each should be finished.");
   }
-  secs.forEach((s, r) => ganttRow(rows, s, r, X, Xe, s === fs, F));
+  const px = 100 / Math.max(300, ltl.clientWidth || body.clientWidth || 900); // one pixel, in % of the time line
+  secs.forEach((s, r) => ganttRow(rows, s, r, X, Xe, s === fs, F, px));
   dragOrder(rows, secs);
   // the focus row takes the height that is left (its lanes up to 34 px each)
   const fitLanes = () => {
@@ -448,14 +449,19 @@ function gantt(host, th, secs) {
   // a section is bigger only while it is in focus: the chart can move it back
   wrap.__span = T1 - T0;
 }
-function ganttRow(box, s, r, X, Xe, focus, F) {
+// writing to dos (drafts, feedback rounds, revisions, or tagged #writing) get the paper fill of the manuscript
+const WRITING = /#writing\b|\b(draft|write|writing|feedback|revis|polish|proofread|merge drafts)/i;
+function ganttRow(box, s, r, X, Xe, focus, F, px = 0.1) {
   const done = s.n && s.k === s.n;
   const items = s.todos.filter((x) => x.due).sort((a, b) => a.start.localeCompare(b.start) || a.due.localeCompare(b.due));
   const ends = [];
+  // lanes: a bar takes its days, but never less than its own height, plus a 6 px gap; nothing may touch or overlap
+  const H = focus ? 18 : 12, GAP = 6 * px;
   for (const t of items) {
-    const end = Math.max(Xe(t.due), X(t.start) + (focus ? 7 : 0.6)); // in focus a bar keeps room for its text
-    let k = ends.findIndex((e) => e <= X(t.start) + 0.01); if (k < 0) { k = ends.length; ends.push(0); }
-    ends[k] = end; t.lane = k;
+    const one = t.start === t.due, mid = (X(t.due) + Xe(t.due)) / 2;
+    const x0 = one ? mid - (H / 2) * px : X(t.start), x1 = one ? mid + (H / 2) * px : Math.max(Xe(t.due), x0 + H * px);
+    let k = ends.findIndex((e) => e <= x0 + 0.001); if (k < 0) { k = ends.length; ends.push(0); }
+    ends[k] = x1 + GAP; t.lane = k;
   }
   s.lanes = Math.max(1, ends.length);
   const row = el("div", "kv-th-row kv-th-sec" + (done ? " is-done" : "") + (s.inManuscript ? "" : " is-plan-only") + (focus ? " is-focus" : ""), box);
@@ -482,9 +488,10 @@ function ganttRow(box, s, r, X, Xe, focus, F) {
   }
   items.forEach((t, i) => {
     const late = !t.done && t.due < TODAY, one = t.start === t.due;
-    const b = el("div", "kv-th-bar" + (t.done ? " is-done" : late ? " is-late" : t.start <= TODAY ? " is-now" : "") + (one ? " is-one" : ""), tl);
+    const b = el("div", "kv-th-bar" + (WRITING.test(t.text) ? " is-writing" : "") + (t.done ? " is-done" : late ? " is-late" : t.start <= TODAY ? " is-now" : "") + (one ? " is-one" : ""), tl);
     b.style.left = X(t.start) + "%"; b.style.setProperty("--li", t.lane); b.style.setProperty("--i", i);
-    if (!one) { const w = Xe(t.due) - X(t.start); b.style.width = w + "%"; if (focus || w >= 7) el("span", "kv-th-bar-t", b, t.text); }
+    if (one) b.style.left = (X(t.due) + Xe(t.due)) / 2 + "%";
+    else { const w = Xe(t.due) - X(t.start); b.style.width = `max(calc(${w}% - 3px), var(--h))`; if (w > 60 * px) el("span", "kv-th-bar-t", b, t.text); }
     tip(b, `${t.done ? "✓ " : ""}${t.text}\n${one ? fmtD(t.due) : `${fmtD(t.start)} → ${fmtD(t.due)}`}${t.done ? "" : ` · ${inDays(daysTo(t.due))}`}`);
     b.addEventListener("click", (e) => { e.stopPropagation(); toggleTodos(row, s, t); });
   });
