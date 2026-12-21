@@ -20,6 +20,8 @@ const BASE = app.vault.adapter.getBasePath ? app.vault.adapter.getBasePath() : "
 const abs = (p) => (NODE ? NODE.path.join(BASE, p) : p);
 const DIR = CFG.thesis.folder, SEC_DIR = DIR + "/Sections", MS_DIR = DIR + "/Manuscript", NOTE = DIR + "/Thesis.md";
 const TIME_JSON = "_meta/thesis/time.json", WORDS_JSON = "_meta/thesis/words.json";
+const LANES_JSON = "_meta/thesis/lanes.json"; // { sectionId: { to do text: lane } }: where you dragged the bars
+let LANES = {};
 const alive = () => head.isConnected; // the dashboard was redrawn meanwhile: stop
 
 // ---------- small helpers
@@ -224,7 +226,8 @@ async function setup(stage) {
   if (!th) { stage.classList.add("is-setup"); await setup(stage); return; }
   const kv = app.plugins?.plugins?.["kv-tools"];
   try { await kv?.flushThesis?.(); } catch (e) {}
-  const [secs, time, words] = await Promise.all([loadSections(), readJSON(TIME_JSON, {}), readJSON(WORDS_JSON, {})]);
+  const [secs, time, words, lanes] = await Promise.all([loadSections(), readJSON(TIME_JSON, {}), readJSON(WORDS_JSON, {}), readJSON(LANES_JSON, {})]);
+  LANES = lanes || {};
   if (!alive()) return;
   const N = numbers(th, secs, time, words);
 
@@ -462,16 +465,19 @@ const DELIV = /→\s*(D\d+)\b/; // "→ D1": the to do hands in a deliverable
 function ganttRow(box, s, r, X, Xe, focus, F, px = 0.1) {
   const done = s.n && s.k === s.n;
   const items = s.todos.filter((x) => x.due).sort((a, b) => a.start.localeCompare(b.start) || a.due.localeCompare(b.due));
-  const ends = [];
-  // lanes: a bar takes its days, but never less than its own height, plus a 6 px gap; nothing may touch or overlap
-  const H = focus ? 18 : 12, GAP = 6 * px;
+  // lanes: a bar takes its days, but never less than its own height, plus a 6 px gap; nothing may touch or overlap.
+  // Bars you dragged keep their lane (lanes.json) as long as it is free; the rest fill the first free lane.
+  const H = focus ? 18 : 12, GAP = 6 * px, lanes = [], pins = LANES[s.id] || {};
+  const free = (k, a, b, not) => !(lanes[k] || []).some((o) => o !== not && a < o.x1 && o.x0 < b);
+  const put = (t, k) => { (lanes[k] = lanes[k] || []).push(t); t.lane = k; };
   for (const t of items) {
     const one = t.start === t.due, mid = (X(t.due) + Xe(t.due)) / 2;
-    const x0 = one ? mid - (H / 2) * px : X(t.start), x1 = one ? mid + (H / 2) * px : Math.max(Xe(t.due), x0 + H * px);
-    let k = ends.findIndex((e) => e <= x0 + 0.001); if (k < 0) { k = ends.length; ends.push(0); }
-    ends[k] = x1 + GAP; t.lane = k;
+    t.x0 = one ? mid - (H / 2) * px : X(t.start); t.x1 = (one ? mid + (H / 2) * px : Math.max(Xe(t.due), t.x0 + H * px)) + GAP;
   }
-  s.lanes = Math.max(1, ends.length);
+  const rest = [];
+  for (const t of items) { const k = pins[t.text]; if (Number.isInteger(k) && k >= 0 && k < 12 && free(k, t.x0, t.x1)) put(t, k); else rest.push(t); }
+  for (const t of rest) { let k = 0; while (!free(k, t.x0, t.x1)) k++; put(t, k); }
+  s.lanes = Math.max(1, lanes.length);
   const row = el("div", "kv-th-row kv-th-sec" + (done ? " is-done" : "") + (s.inManuscript ? "" : " is-plan-only") + (focus ? " is-focus" : ""), box);
   row.dataset.i = r; row.style.setProperty("--lanes", s.lanes); row.style.setProperty("--r", r);
   const nm = el("div", "kv-th-name", row);
@@ -502,7 +508,36 @@ function ganttRow(box, s, r, X, Xe, focus, F, px = 0.1) {
     if (one) b.style.left = (X(t.due) + Xe(t.due)) / 2 + "%";
     else { const w = Xe(t.due) - X(t.start); b.style.width = `max(calc(${w}% - 3px), var(--h))`; if (focus) el("span", "kv-th-bar-t", b, t.text); }
     tip(b, `${t.done ? "✓ " : ""}${t.text}\n${one ? fmtD(t.due) : `${fmtD(t.start)} → ${fmtD(t.due)}`}${t.done ? "" : ` · ${inDays(daysTo(t.due))}`}`);
-    b.addEventListener("click", (e) => { e.stopPropagation(); toggleTodos(row, s, t); });
+    b.addEventListener("click", (e) => { e.stopPropagation(); if (b.__dragged) { b.__dragged = false; return; } toggleTodos(row, s, t); });
+    if (focus) dragLane(b, t, row, s, items, free);
+  });
+}
+// in the focus row a bar can be dragged up or down into another lane (or a new one below), only where it overlaps nothing
+function dragLane(b, t, row, s, items, free) {
+  b.addEventListener("pointerdown", (e) => {
+    if (e.button !== 0) return;
+    const y0 = e.clientY, lh = parseFloat(getComputedStyle(row).getPropertyValue("--lane")) || 28;
+    let on = false, k = t.lane, ok = true;
+    const move = (ev) => {
+      const dy = ev.clientY - y0;
+      if (!on && Math.abs(dy) < 4) return;
+      if (!on) { on = true; b.classList.add("is-lifting"); try { b.setPointerCapture(e.pointerId); } catch (x) {} }
+      k = Math.max(0, Math.min(s.lanes, Math.round(t.lane + dy / lh)));
+      ok = k === t.lane || free(k, t.x0, t.x1, t);
+      b.style.transform = `translateY(${(k - t.lane) * lh}px)` + (t.start === t.due ? " translateX(-50%)" : "");
+      b.classList.toggle("is-blocked", !ok);
+    };
+    const up = async () => {
+      window.removeEventListener("pointermove", move); window.removeEventListener("pointerup", up);
+      if (!on) return;
+      b.__dragged = true; b.classList.remove("is-lifting", "is-blocked"); b.style.transform = "";
+      if (!ok || k === t.lane) { if (!ok) toast("That lane is taken there"); return; }
+      const pins = LANES[s.id] = {}; for (const o of items) pins[o.text] = o.lane; // keep the others where they are
+      pins[t.text] = k;
+      try { await writeJSON(LANES_JSON, LANES); } catch (x) {}
+      I.render();
+    };
+    window.addEventListener("pointermove", move); window.addEventListener("pointerup", up);
   });
 }
 // the to dos of one section, unfolded under its row (one at a time), ticked off right here
