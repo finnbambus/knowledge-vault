@@ -465,14 +465,14 @@ const DELIV = /→\s*(D\d+)\b/; // "→ D1": the to do hands in a deliverable
 function ganttRow(box, s, r, X, Xe, focus, F, px = 0.1) {
   const done = s.n && s.k === s.n;
   const items = s.todos.filter((x) => x.due).sort((a, b) => a.start.localeCompare(b.start) || a.due.localeCompare(b.due));
-  // lanes: a bar takes its days, but never less than its own height, plus a 6 px gap; nothing may touch or overlap.
+  // lanes: a bar takes its days (3 px short of its end, so back-to-back to dos share a lane), never less than its own height.
   // Bars you dragged keep their lane (lanes.json) as long as it is free; the rest fill the first free lane.
-  const H = focus ? 18 : 12, GAP = 6 * px, lanes = [], pins = LANES[s.id] || {};
+  const H = focus ? 18 : 12, lanes = [], pins = LANES[s.id] || {};
   const free = (k, a, b, not) => !(lanes[k] || []).some((o) => o !== not && a < o.x1 && o.x0 < b);
   const put = (t, k) => { (lanes[k] = lanes[k] || []).push(t); t.lane = k; };
   for (const t of items) {
     const one = t.start === t.due, mid = (X(t.due) + Xe(t.due)) / 2;
-    t.x0 = one ? mid - (H / 2) * px : X(t.start); t.x1 = (one ? mid + (H / 2) * px : Math.max(Xe(t.due), t.x0 + H * px)) + GAP;
+    t.x0 = one ? mid - (H / 2) * px : X(t.start); t.x1 = one ? mid + (H / 2) * px : Math.max(Xe(t.due) - 3 * px, t.x0 + H * px);
   }
   const rest = [];
   for (const t of items) { const k = pins[t.text]; if (Number.isInteger(k) && k >= 0 && k < 12 && free(k, t.x0, t.x1)) put(t, k); else rest.push(t); }
