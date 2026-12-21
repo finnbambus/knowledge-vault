@@ -512,7 +512,7 @@ function ganttRow(box, s, r, X, Xe, focus, F, px = 0.1) {
     if (focus) dragLane(b, t, row, s, items, free);
   });
 }
-// in the focus row a bar can be dragged up or down into another lane (or a new one below), only where it overlaps nothing
+// in the focus row a bar can be dragged up or down into another lane, or a new one above or below, only where it overlaps nothing
 function dragLane(b, t, row, s, items, free) {
   b.addEventListener("pointerdown", (e) => {
     if (e.button !== 0) return;
@@ -522,8 +522,8 @@ function dragLane(b, t, row, s, items, free) {
       const dy = ev.clientY - y0;
       if (!on && Math.abs(dy) < 4) return;
       if (!on) { on = true; b.classList.add("is-lifting"); try { b.setPointerCapture(e.pointerId); } catch (x) {} }
-      k = Math.max(0, Math.min(s.lanes, Math.round(t.lane + dy / lh)));
-      ok = k === t.lane || free(k, t.x0, t.x1, t);
+      k = Math.max(-1, Math.min(s.lanes, Math.round(t.lane + dy / lh)));
+      ok = k === t.lane || k < 0 || free(k, t.x0, t.x1, t);
       b.style.transform = `translateY(${(k - t.lane) * lh}px)` + (t.start === t.due ? " translateX(-50%)" : "");
       b.classList.toggle("is-blocked", !ok);
     };
@@ -532,8 +532,9 @@ function dragLane(b, t, row, s, items, free) {
       if (!on) return;
       b.__dragged = true; b.classList.remove("is-lifting", "is-blocked"); b.style.transform = "";
       if (!ok || k === t.lane) { if (!ok) toast("That lane is taken there"); return; }
-      const pins = LANES[s.id] = {}; for (const o of items) pins[o.text] = o.lane; // keep the others where they are
-      pins[t.text] = k;
+      const sh = k < 0 ? 1 : 0; // a new lane on top moves the others one down
+      const pins = LANES[s.id] = {}; for (const o of items) pins[o.text] = o.lane + sh; // keep the others where they are
+      pins[t.text] = k + sh;
       try { await writeJSON(LANES_JSON, LANES); } catch (x) {}
       I.render();
     };
