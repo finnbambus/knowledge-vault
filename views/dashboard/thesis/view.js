@@ -428,6 +428,13 @@ function gantt(host, th, secs) {
   const ltl = el("div", "kv-th-tl", lines);
   for (const m of months) el("span", "kv-th-vl", ltl).style.left = X(m) + "%";
   el("span", "kv-th-vl is-today", ltl).style.left = X(TODAY) + "%";
+  // deliverables: a tag on the ruler and a dashed line down the chart at each due date
+  for (const s of secs) for (const t of s.todos) {
+    const d = t.due && (t.text.match(DELIV) || [])[1]; if (!d) continue;
+    el("span", "kv-th-vl is-deliv" + (t.done ? " is-done" : ""), ltl).style.left = Xe(t.due) + "%";
+    const tag = el("span", "kv-th-mark is-deliv" + (t.done ? " is-done" : ""), axis, d); tag.style.left = Xe(t.due) + "%";
+    tip(tag, `${d}: ${t.text.replace(DELIV, "").trim()} · ${fmtD(t.due, true)}${t.done ? " · handed in" : ` · ${inDays(daysTo(t.due))}`}`);
+  }
   if (th.submission) el("span", "kv-th-vl is-sub", ltl).style.left = X(th.submission) + "%";
   const rows = el("div", "kv-th-rows", body);
   if (!secs.length) {
@@ -449,8 +456,9 @@ function gantt(host, th, secs) {
   // a section is bigger only while it is in focus: the chart can move it back
   wrap.__span = T1 - T0;
 }
-// writing to dos (drafts, feedback rounds, revisions, or tagged #writing) get the paper fill of the manuscript
-const WRITING = /#writing\b|\b(draft|write|writing|feedback|revis|polish|proofread|merge drafts)/i;
+// writing to dos (drafting a section, or tagged #writing) are drawn in the manuscript's paper white
+const WRITING = /#writing\b|^\s*(draft|write)\b/i; // drafting a section (or #writing); feedback rounds are not
+const DELIV = /→\s*(D\d+)\b/; // "→ D1": the to do hands in a deliverable
 function ganttRow(box, s, r, X, Xe, focus, F, px = 0.1) {
   const done = s.n && s.k === s.n;
   const items = s.todos.filter((x) => x.due).sort((a, b) => a.start.localeCompare(b.start) || a.due.localeCompare(b.due));
@@ -488,10 +496,11 @@ function ganttRow(box, s, r, X, Xe, focus, F, px = 0.1) {
   }
   items.forEach((t, i) => {
     const late = !t.done && t.due < TODAY, one = t.start === t.due;
-    const b = el("div", "kv-th-bar" + (WRITING.test(t.text) ? " is-writing" : "") + (t.done ? " is-done" : late ? " is-late" : t.start <= TODAY ? " is-now" : "") + (one ? " is-one" : ""), tl);
+    const dv = (t.text.match(DELIV) || [])[1];
+    const b = el("div", "kv-th-bar" + (WRITING.test(t.text) ? " is-writing" : "") + (dv ? " is-deliv" : "") + (t.done ? " is-done" : late ? " is-late" : t.start <= TODAY ? " is-now" : "") + (one ? " is-one" : ""), tl);
     b.style.left = X(t.start) + "%"; b.style.setProperty("--li", t.lane); b.style.setProperty("--i", i);
     if (one) b.style.left = (X(t.due) + Xe(t.due)) / 2 + "%";
-    else { const w = Xe(t.due) - X(t.start); b.style.width = `max(calc(${w}% - 3px), var(--h))`; if (w > 60 * px) el("span", "kv-th-bar-t", b, t.text); }
+    else { const w = Xe(t.due) - X(t.start); b.style.width = `max(calc(${w}% - 3px), var(--h))`; if (focus) el("span", "kv-th-bar-t", b, t.text); }
     tip(b, `${t.done ? "✓ " : ""}${t.text}\n${one ? fmtD(t.due) : `${fmtD(t.start)} → ${fmtD(t.due)}`}${t.done ? "" : ` · ${inDays(daysTo(t.due))}`}`);
     b.addEventListener("click", (e) => { e.stopPropagation(); toggleTodos(row, s, t); });
   });

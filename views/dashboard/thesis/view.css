@@ -220,10 +220,14 @@
 
 /* the bar system: one height per row (18 px in focus, 12 px elsewhere), 4 px corners, 3 px gap at the end so bars
    never touch; one-day to dos are circles of the same height; writing to dos have the manuscript's paper fill */
-.kv-th-bar.is-writing { border-color: color-mix(in srgb, #ebe5d8 70%, transparent);
-  background: repeating-linear-gradient(180deg, transparent 0 3px, color-mix(in srgb, #b9b1a1 35%, transparent) 3px 4px), color-mix(in srgb, #ebe5d8 16%, var(--background-primary)); }
-.kv-th-bar.is-writing .kv-th-bar-t { color: #ebe5d8; }
+.kv-th-bar.is-writing { border-color: color-mix(in srgb, #f3efe6 75%, transparent); }
+.kv-th-bar.is-writing .kv-th-bar-t { color: #f3efe6; }
 .kv-th-bar.is-writing.is-now { border-color: #f3efe6; box-shadow: 0 0 6px color-mix(in srgb, #f3efe6 35%, transparent); }
-.kv-th-bar.is-writing.is-done { background: linear-gradient(180deg, #f3efe6, #ebe5d8); border-color: #f3efe6; }
+.kv-th-bar.is-writing.is-done { background: #f3efe6; border-color: #f3efe6; }
 .kv-th-bar.is-writing.is-done .kv-th-bar-t { color: #3b372f; }
 .kv-th-bar.is-writing.is-late { border-color: var(--clay); }
+/* deliverables: a clay end cap on the bar, a tag on the ruler, a dashed line down the chart */
+.kv-th-bar.is-deliv { box-shadow: inset -4px 0 0 var(--clay); }
+.kv-th-mark.is-deliv { background: var(--background-primary); color: var(--clay); box-shadow: inset 0 0 0 1.2px var(--clay); font-family: var(--kvt-font-dots, monospace); letter-spacing: .04em; z-index: 3; }
+.kv-th-mark.is-deliv.is-done { background: var(--clay); color: #1e1e1e; }
+.kv-th-vl.is-deliv { border-left: 1px dashed color-mix(in srgb, var(--clay) 40%, transparent); }
