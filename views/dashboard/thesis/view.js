@@ -535,6 +535,8 @@ function dragLane(b, t, row, s, items, free) {
       const sh = k < 0 ? 1 : 0; // a new lane on top moves the others one down
       const pins = LANES[s.id] = {}; for (const o of items) pins[o.text] = o.lane + sh; // keep the others where they are
       pins[t.text] = k + sh;
+      const used = [...new Set(Object.values(pins))].sort((x, y) => x - y); // no empty lanes left behind
+      for (const key in pins) pins[key] = used.indexOf(pins[key]);
       try { await writeJSON(LANES_JSON, LANES); } catch (x) {}
       I.render();
     };
