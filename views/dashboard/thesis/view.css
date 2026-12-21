@@ -71,22 +71,22 @@
 .kv-th-rows { position: relative; z-index: 2; flex: 1 1 auto; min-height: 0; overflow-y: auto; overflow-x: hidden; }
 
 /* one section: the row is as tall as its lanes */
-.kv-th-sec { --lane: 20px; border-top: 1px solid color-mix(in srgb, var(--kv-border) 30%, transparent); }
-.kv-th-sec.is-focus { --lane: var(--lane-f, 28px); }
-.kv-th-sec > .kv-th-tl { height: calc(var(--lanes) * var(--lane) + 16px); cursor: zoom-in; transition: height .3s ease; }
+/* the row system: every row = padding + its lanes, at least as tall as the name block (title + meta);
+   the title sits on lane 0's centre line, so names and first bars line up in every row */
+.kv-th-sec { --lane: 20px; --pad: 10px; --dot: 10px; border-top: 1px solid color-mix(in srgb, var(--kv-border) 30%, transparent); }
+.kv-th-sec.is-focus { --lane: var(--lane-f, 28px); --dot: 12px; }
+.kv-th-sec > .kv-th-tl { height: calc(max(var(--lanes) * var(--lane), var(--lane) + 26px) + var(--pad) * 2); cursor: zoom-in; transition: height .3s ease; }
 .kv-th-sec.is-focus > .kv-th-tl { cursor: default; }
 .kv-th-sec:not(.is-focus) .kv-th-bar { --h: 14px; border-width: 1px; }
-.kv-th-sec:not(.is-focus) .kv-th-bar.is-one { --h: 10px; }
 .kv-th-sec:not(.is-focus) .kv-th-bar-t { font-size: 9.5px; padding: 0 6px; }
 .kv-th-sec:not(.is-focus) .kv-th-pill { width: 11px; height: 20px; font-size: 0; }
 .kv-th-sec:not(.is-focus) .kv-th-link { font-weight: 500; color: var(--text-muted); }
-.kv-th-sec:not(.is-focus) .kv-th-cnt { display: none; }
-.kv-th-sec:not(.is-focus):hover .kv-th-cnt { display: inline-block; }
 .kv-th-sec.is-focus .kv-th-link { font-size: 1.15em; }
 .kv-th-sec.is-focus .kv-th-band { background: color-mix(in srgb, var(--kv-accent) 9%, transparent); }
 .kv-th-fband { position: absolute; top: 16px; bottom: 0; border-radius: 6px 6px 0 0; background: color-mix(in srgb, var(--kv-accent) 7%, transparent); }
-.kv-th-sec .kv-th-name { flex-direction: column; align-items: flex-start; justify-content: center; gap: 3px; padding-left: 14px; position: relative; }
-.kv-th-grip { position: absolute; left: 0; top: 50%; transform: translateY(-50%); cursor: grab; color: var(--text-faint); opacity: 0; font-size: 12px; user-select: none; }
+.kv-th-sec .kv-th-name { flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 4px; padding: var(--pad) 0 var(--pad) 14px; position: relative; }
+.kv-th-sec .kv-th-link { line-height: var(--lane); }
+.kv-th-grip { position: absolute; left: 0; top: calc(var(--pad) + var(--lane) / 2); transform: translateY(-50%); cursor: grab; color: var(--text-faint); opacity: 0; font-size: 12px; user-select: none; }
 .kv-th-sec:hover .kv-th-grip { opacity: .8; }
 .kv-th-link { max-width: 100%; font-weight: 600; color: var(--text-normal); text-decoration: none; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .kv-th-link:hover { color: var(--kv-accent); }
@@ -97,7 +97,7 @@
 .kv-dash button.kv-th-cnt:hover, .kv-th-sec.is-open button.kv-th-cnt { border-color: var(--kv-accent); color: var(--kv-accent); }
 .kv-dash button.kv-th-more { opacity: 0; background: none; border: 0; box-shadow: none; padding: 0 4px; height: 17px; color: var(--text-muted); }
 .kv-th-sec:hover .kv-th-more { opacity: 1; }
-.kv-th-band { position: absolute; top: 4px; bottom: 4px; border-radius: 8px; background: color-mix(in srgb, var(--kv-accent) 6%, transparent); }
+.kv-th-band { position: absolute; top: calc(var(--pad) / 2); bottom: calc(var(--pad) / 2); border-radius: 8px; background: color-mix(in srgb, var(--kv-accent) 6%, transparent); }
 .kv-th-sec.is-plan-only .kv-th-band { background: color-mix(in srgb, var(--text-faint) 7%, transparent); }
 /* the deadline: an orange pill at the band's end, dragged sideways by weeks */
 .kv-th-pill { position: absolute; top: 50%; transform: translate(-50%, -50%); width: 13px; height: 24px; box-sizing: border-box; border: 1.4px solid var(--clay); border-radius: 999px; background: color-mix(in srgb, var(--clay) 18%, var(--background-primary));
@@ -106,7 +106,7 @@
 .kv-th-pill.is-drag { z-index: 6; }
 .kv-th-pill.is-drag[data-k]:not([data-k=""])::after { content: attr(data-k); position: absolute; bottom: calc(100% + 6px); left: 50%; transform: translateX(-50%); white-space: nowrap; font-size: 10.5px; padding: 2px 7px; border-radius: 6px; background: var(--background-primary); border: 1px solid var(--kv-border); color: var(--text-normal); }
 /* a to do: a bar of LEDs from its start to its due date */
-.kv-th-bar { --h: calc(var(--lane) - 6px); position: absolute; top: calc(8px + var(--lane) * var(--li, 0) + (var(--lane) - var(--h)) / 2); height: var(--h); box-sizing: border-box; border-radius: calc(var(--h) / 2); cursor: pointer; z-index: 2;
+.kv-th-bar { --h: calc(var(--lane) - 6px); position: absolute; top: calc(var(--pad) + var(--lane) * var(--li, 0) + (var(--lane) - var(--h)) / 2); height: var(--h); box-sizing: border-box; border-radius: calc(var(--h) / 2); cursor: pointer; z-index: 2;
   display: flex; align-items: center; min-width: var(--h); overflow: hidden;
   border: 1.3px solid color-mix(in srgb, var(--kv-accent) 60%, transparent);
   background: radial-gradient(circle, color-mix(in srgb, var(--kv-accent) 30%, transparent) 1px, transparent 1.6px) 0 50% / 6px 6px, color-mix(in srgb, var(--background-primary) 85%, transparent); }
@@ -117,7 +117,7 @@
 .kv-th-bar.is-done .kv-th-bar-t { color: #fff; text-shadow: none; }
 .kv-th-bar.is-late { border-color: var(--clay); background: radial-gradient(circle, color-mix(in srgb, var(--clay) 40%, transparent) 1px, transparent 1.6px) 0 50% / 6px 6px, color-mix(in srgb, var(--background-primary) 85%, transparent); }
 .kv-th-bar.is-late .kv-th-bar-t { color: var(--clay); }
-.kv-th-bar.is-one { width: var(--h); transform: translateX(-50%); background: color-mix(in srgb, var(--background-primary) 85%, transparent); }
+.kv-th-bar.is-one { --h: var(--dot) !important; width: var(--h); transform: translateX(-50%); background: color-mix(in srgb, var(--background-primary) 85%, transparent); }
 .kv-th-bar.is-one.is-done { background: var(--kv-accent); }
 .kv-th-bar:hover { filter: brightness(1.2); z-index: 4; }
 .kv-th-sec.is-open { background: color-mix(in srgb, var(--background-modifier-hover) 50%, transparent); }

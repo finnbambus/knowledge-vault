@@ -442,7 +442,7 @@ function gantt(host, th, secs) {
     if (!rows.isConnected || !fs) return;
     const others = [...rows.querySelectorAll(".kv-th-sec:not(.is-focus)")].reduce((a, r) => a + r.offsetHeight, 0);
     const h = body.clientHeight - others - 24;
-    wrap.style.setProperty("--lane-f", Math.max(26, Math.min(36, Math.floor(h / fs.lanes))) + "px");
+    wrap.style.setProperty("--lane-f", Math.max(24, Math.min(30, Math.floor(h / fs.lanes))) + "px");
   };
   new ResizeObserver(() => requestAnimationFrame(fitLanes)).observe(body); requestAnimationFrame(fitLanes);
   // a section is bigger only while it is in focus: the chart can move it back
